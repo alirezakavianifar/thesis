@@ -304,11 +304,18 @@ TERM_RULES = [
     (r"تنزیل\s+آتی\s+پاداش[\u200c ]*ها", "تنزیل پاداش‌های آتی", "Inverted modifier تنزیل آتی پاداش‌ها; use تنزیل پاداش‌های آتی"),
     (r"عامل[\s\u200c]*های?\s+انطباقی", "عامل وفقی / عامل‌های وفقی", "Use relative adjective وفقی for adaptive agent: عامل وفقی"),
     (r"انطباق\s+مقید(?:\s+شبکه)?", "بهینه‌سازی مقید انطباق / مسئله انطباق شبکه تحت قیود کیفی", "Opaque phrase انطباق مقید; use بهینه‌سازی مقید انطباق"),
-    (r"(?<![آ-ی\u200c])بی[\s\u200c]*بدیل[آ-ی\u200c]*", "محوری / استاندارد و مرسوم", "Promotional hyperbole بی‌بدیل banned; state exact technical role"),
+    (r"(?<![آ-ی\u200c])بی[\s\u200c]*بدیل[آ-ی\u200c]*", "مرجع و محوری / مرسوم", "Promotional hyperbole بی‌بدیل banned; state exact technical role"),
     (r"مقیاس[\s\u200c]*وسیع|شبکه[\s\u200c]*های\s+حسگر\s+بی[\s\u200c]*سیم\s+وسیع", "در مقیاس بزرگ / فضای وفقی بزرگ", "Avoid stacked مقیاس‌وسیع or bare وسیع on networks/spaces; use در مقیاس بزرگ / بزرگ"),
     (r"مداوم[\s\u200c]+زمان[\s\u200c]*اجرا", "مستمر در زمان اجرا", "Unprepositioned مداوم زمان اجرا; restore preposition در زمان اجرا"),
     (r"(?<![آ-ی\u200c])مستحکم[آ-ی\u200c]*", "منسجم / دقیق و اثبات‌پذیر / دقیق و قابل اعتماد", "Promotional/vague مستحکم banned on frameworks and formal tools"),
     (r"(?<![آ-ی\u200c])پی[\s\u200c]*ریزی(?![آ-ی\u200c])", "تبیین (مبانی) / طراحی و تدوین (معماری)", "Avoid metaphorical پی‌ریزی; distinguish background exposition from original design"),
+    (r"تابع\s+هزینه\s+لایه[\s\u200c]*ای", "تابع هزینه خطای تفاضل زمانی", "تابع هزینه لایه‌ای is technically incorrect for DQN TD-error loss; use تابع هزینه خطای تفاضل زمانی"),
+    (r"سازوکارهای\s+تثبیت(?![\s\u200c]+(?:آموزش|یادگیری|وزن))|معماری[\s\u200c]*های\s+تثبیت", "سازوکارهای پایدارسازی آموزش / سازوکارهای پایدارسازی", "Unqualified تثبیت is ambiguous; specify پایدارسازی آموزش"),
+    (r"(?:یادگیری\s+تقویتی(?:\s+عمیق)?|الگوریتم(?:[\s\u200c]*های)?\s+یادگیری\s+تقویتی)\s+استاندارد", "یادگیری تقویتی (عمیق) متعارف", "Casual استاندارد calque banned on RL; use متعارف or omit"),
+    (r"(?:\\lr\{(?:DQN|MDP)\}|حلقه|بازه|پاداش\s+ایمن|سناریوی)\s+استاندارد|استاندارد\s+(?:\\lr\{(?:SEAMS|DeltaIoT)\}|تفاضل\s+زمانی)", "متعارف / مرجع / منتشرشده / نرمال‌شده / ثابت / پایه (یا حذف)", "Avoid casual استاندارد outside formal standards and خطای استاندارد"),
+    (r"بخش[ااً][\s\u200c]+مشاهده[\s\u200c]*پذیر", "با مشاهده‌پذیری جزئی", "Stiff tanvin calque بخشاً مشاهده‌پذیر; use با مشاهده‌پذیری جزئی"),
+    (r"حالت[\s\u200c]+باور", "توزیع احتمال وضعیت‌های پنهان", "Opaque literal calque حالت باور (Belief State); use توزیع احتمال وضعیت‌های پنهان"),
+    (r"هسته[\s\u200c]+تقریب[\s\u200c]*گر", "تقریب‌گر عصبی عمیق / شبکه عصبی عمیق", "Avoid هسته تقریب‌گر (kernel ambiguity + noun stack); use تقریب‌گر عصبی عمیق"),
 ]
 
 COMPILED_RULES = [(re.compile(p), repl, desc) for p, repl, desc in TERM_RULES]

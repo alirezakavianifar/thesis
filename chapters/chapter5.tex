@@ -151,7 +151,7 @@
 
 در ارزیابی \lr{DeltaIoT}، برای شبیه‌سازی شرایط واقعی حین اجرا، ردپاهای محیطی ثبت‌شده\LTRfootnote{Environmental Traces} در پژوهش جرواستاتوپولوس\LTRfootnote{Ilias Gerostathopoulos} و همکاران \cite{gerostathopoulos2019deltaiot} به‌کار رفته‌اند؛ این داده‌ها الگوهای متغیر تداخلات شبکه‌ای بین $-40\,\text{dB}$ تا $+15\,\text{dB}$ و نوسانات بار ترافیکی پیام‌ها را پوشش می‌دهند. در شبیه‌ساز فیزیکی-سایبری \lr{DARTSim} (ناوگان پهپادی) نیز $50{,}000$ گذار ثبت‌شده از سناریوهای مأموریتی با غلبه شدید داده‌های شکست استفاده شده است.
 
-محیط پیاده‌سازی ارزیابی تجربی بر پایه چارچوب‌های محاسباتی استاندارد توسعه یافته است: برای ایجاد محیط‌های یادگیری تقویتی از کتابخانه \lr{Gymnasium} \cite{towers2024gymnasium} و برای آموزش شبکه‌های عمیق از چارچوب \lr{Stable-Baselines3} \cite{stable-baselines3} استفاده شده است. سازوکارهای شکل‌دهی تصادفی پاداش و سنتز غیربرخط سیاست به صورت مستقیم در بافر بازپخش\LTRfootnote{Replay Buffer} پیاده‌سازی شده‌اند. اعتبارسنجی صوری و ارزیابی ایمنی گزینه‌های وفقی نیز با موتور \lr{UPPAAL-SMC} \cite{david2015uppaal} و چارچوب \lr{ActivFORMS}\LTRfootnote{Active Formal Models for Self-Adaptation} \cite{weyns2018activforms} انجام شده است. سنجش‌های زمانی و ارزیابی مصرف حافظه نیز بر روی پردازنده \lr{AMD Ryzen 9 5950X}\LTRfootnote{AMD Ryzen 9 5950X 16-Core Processor} با ۱۶ هسته فیزیکی (بسامد بوست $4.9$ گیگاهرتز) و ۶۴ گیگابایت حافظه رم \lr{DDR4} اجرا گردیده‌اند.
+محیط پیاده‌سازی ارزیابی تجربی بر پایه چارچوب‌های محاسباتی شناخته‌شده توسعه یافته است: برای ایجاد محیط‌های یادگیری تقویتی از کتابخانه \lr{Gymnasium} \cite{towers2024gymnasium} و برای آموزش شبکه‌های عمیق از چارچوب \lr{Stable-Baselines3} \cite{stable-baselines3} استفاده شده است. سازوکارهای شکل‌دهی تصادفی پاداش و سنتز غیربرخط سیاست به صورت مستقیم در بافر بازپخش\LTRfootnote{Replay Buffer} پیاده‌سازی شده‌اند. اعتبارسنجی صوری و ارزیابی ایمنی گزینه‌های وفقی نیز با موتور \lr{UPPAAL-SMC} \cite{david2015uppaal} و چارچوب \lr{ActivFORMS}\LTRfootnote{Active Formal Models for Self-Adaptation} \cite{weyns2018activforms} انجام شده است. سنجش‌های زمانی و ارزیابی مصرف حافظه نیز بر روی پردازنده \lr{AMD Ryzen 9 5950X}\LTRfootnote{AMD Ryzen 9 5950X 16-Core Processor} با ۱۶ هسته فیزیکی (بسامد بوست $4.9$ گیگاهرتز) و ۶۴ گیگابایت حافظه رم \lr{DDR4} اجرا گردیده‌اند.
 
 \subsection{تنظیم و بهینه‌سازی فراپارامترها}
 \label{subsec:param_calibration}
@@ -195,13 +195,7 @@
 \subsection{روش‌های مقایسه‌ای و معیارهای ارزیابی عملکرد}
 
 \paragraph{روش‌های پایه و مقایسه:}
-جهت ارزیابی مقایسه‌ای عملکرد رویکرد \lr{RS-DRL}، این روش با مجموعه‌ای از روش‌های پایه و پیشرفته در سه دسته از اهداف وفقی مورد مقایسه قرار گرفت:
-
-\begin{itemize}
-  \item \textbf{اهداف کمینه‌سازی:}\LTRfootnote{Minimization Goals} در این دسته، عملکرد روش پیشنهادی با الگوریتم پایه \lr{$\epsilon$-greedy DQN}\LTRfootnote{Deep Q-Network} \cite{mnih2015human} و همچنین نسخه‌های ترکیبی \lr{RS-DRL} مجهز به راهبردهای بازپخش تجربه با نگاه به گذشته \lr{HER}\LTRfootnote{Hindsight Experience Replay}—با عنوان \lr{RS-DRL-with-HER} \cite{andrychowicz2017her} و روش پاداش نرم‌تر \lr{Soft HER} \cite{he2020softher}—مقایسه شد.
-  \item \textbf{اهداف ترکیبی دوآستانه‌ای و نقطه تنظیم (\lr{TTS}):}\LTRfootnote{Threshold-Threshold-Setpoint} برای ارزیابی کیفی، الگوریتم‌های شناخته‌شده‌ای همچون روش کاهش فضای وفقی \lr{DLASER+}\LTRfootnote{Deep Learning for Adaptation Space Reduction (Extended Version)} \cite{weyns2022deep} و یک سیستم مرجع\LTRfootnote{Reference Baseline} مبتنی بر جستجوی کامل تمامی حالات\LTRfootnote{Exhaustive Search} مورد ارزیابی قرار گرفتند.
-  \item \textbf{اهداف آستانه‌ای مطلق (\lr{TT}):}\LTRfootnote{Threshold Goal} راهکار پیشنهادی در تقابل با مدل‌های یادگیری پیشرفته همچون روش \lr{ML4EAS}\LTRfootnote{Machine Learning for Efficient Adaptation Space Reduction} \cite{quin2019efficient, quin2022reducing}، نسخه اولیه \lr{DLASER}\LTRfootnote{Deep Learning for Adaptation Space Reduction} \cite{vanderdonckt2020applying}، روش بهبودیافته \lr{DLASER+} \cite{weyns2022deep} و روش مرجع سنجیده شد.
-\end{itemize}
+جهت ارزیابی مقایسه‌ای عملکرد رویکرد \lr{RS-DRL}، این روش با مجموعه‌ای از روش‌های پایه و پیشرفته در سه دسته از اهداف وفقی مورد مقایسه قرار گرفت. در دسته \textbf{اهداف کمینه‌سازی}\LTRfootnote{Minimization Goals}، عملکرد روش پیشنهادی با الگوریتم پایه \lr{$\epsilon$-greedy DQN}\LTRfootnote{Deep Q-Network} \cite{mnih2015human} و همچنین نسخه‌های ترکیبی \lr{RS-DRL} مجهز به راهبردهای بازپخش تجربه با نگاه به گذشته \lr{HER}\LTRfootnote{Hindsight Experience Replay}—با عنوان \lr{RS-DRL-with-HER} \cite{andrychowicz2017her} و روش پاداش نرم‌تر \lr{Soft HER} \cite{he2020softher}—مقایسه شد. در دسته \textbf{اهداف ترکیبی دوآستانه‌ای و نقطه تنظیم (\lr{TTS})}\LTRfootnote{Threshold-Threshold-Setpoint}، الگوریتم‌های شناخته‌شده‌ای همچون روش کاهش فضای وفقی \lr{DLASER+}\LTRfootnote{Deep Learning for Adaptation Space Reduction (Extended Version)} \cite{weyns2022deep} و یک سیستم مرجع\LTRfootnote{Reference Baseline} مبتنی بر جستجوی کامل تمامی حالات\LTRfootnote{Exhaustive Search} مورد ارزیابی قرار گرفتند. سرانجام، در دسته \textbf{اهداف آستانه‌ای مطلق (\lr{TT})}\LTRfootnote{Threshold Goal}، راهکار پیشنهادی در تقابل با مدل‌های یادگیری پیشرفته همچون روش \lr{ML4EAS}\LTRfootnote{Machine Learning for Efficient Adaptation Space Reduction} \cite{quin2019efficient, quin2022reducing}، نسخه اولیه \lr{DLASER}\LTRfootnote{Deep Learning for Adaptation Space Reduction} \cite{vanderdonckt2020applying}، روش بهبودیافته \lr{DLASER+} \cite{weyns2022deep} و روش مرجع سنجیده شد.
 
 \noindent\textbf{متناسب‌سازی روش‌های مبتنی بر \lr{HER}:} روش‌های \lr{HER} و \lr{Soft HER} ذاتاً برای محیط‌های هدف‌محور\LTRfootnote{Goal-Conditioned} با تابع ارزش $Q(s, g, a)$ طراحی شده‌اند، در حالی که اهداف کیفی در بستر \lr{DeltaIoT} به صورت کمینه‌سازی پیوسته تعریف می‌شوند. برای امکان مقایسه منصفانه در این بستر، بردار آستانه‌های کیفیت خدمات $g = (\theta_P, \theta_L)$ به عنوان هدف مطلوب به ورودی مدل افزوده شد؛ سپس در بازپخش تجربه، این بردار با مقادیر مشاهده‌شده $g'$ جایگزین گردید تا برچسب‌گذاری مجدد\LTRfootnote{Relabeling} بر مبنای برآورده‌شدن آستانه‌ها انجام شود.
 
@@ -447,33 +441,19 @@ N_{\text{sim}} \ge \frac{\ln(2/\alpha)}{2\delta^2} = \frac{\ln(2/0.05)}{2(0.02)^
 \subsection{تنظیمات ارزیابی پروازی حلقه‌بسته: \texorpdfstring{$2{,}000$}{2,000} پرواز در ۲۰۰ سناریو}
 \label{subsec:dartsim_setup}
 
-ارزیابی تجربی اصلی در سطح رواداری سخت‌گیرانه ($v_3$) بر پایه $2{,}000$ پرواز مستقل در حلقه کنترلی بسته (شامل ۱۰ الگوریتم وفقی و رقیب در ۲۰۰ سناریوی عملیاتی مجزا در شبیه‌ساز دینامیک پرواز ۶ درجه آزادی \lr{6-DOF C++}) انجام پذیرفت. در مجموع، ۱۲ پیکربندی تصمیم‌گیری (شامل پیکربندی‌های کنترلی مبنا و گونه‌های توضیح‌پذیر) در سه سطح رواداری ملایم ($v_1$)، متوسط ($v_2$) و سخت‌گیرانه ($v_3$) آزمون شدند که در چهار دسته معماری زیر سازمان‌دهی گردیده‌اند:
-\begin{enumerate}
-    \item \textbf{دسته اول: معماری پیشنهادی و روش‌های سنتز غیربرخط سیاست (گونه‌های حذفی بدون پالایش برخط):}
-    \begin{itemize}
-        \item \textbf{معماری کامل پیشنهادی \rsdrlplus:}\LTRfootnote{Two-Tier Contract-Anytime} ترکیب آموزش غیربرخط هدایت‌شده با حاشیه و مطلوبیت (\mursdrl) و ماژول برخط سه‌مرحله‌ای \pgalr مبتنی بر تصویرسازی حساسیت شاپلی ۱-گام و پالایش محلی ایمنی‌بخش هرزمانی.
-        \item \textbf{گونه حذفی \mursdrl (سنتز غیربرخط سیاست):}\LTRfootnote{Margin-Utility SG-OS} آموزش غیربرخط سیاست بر پایه حاشیه بازیابی شکست $\mathcal{M}(s, a)$ و مشوق مطلوبیت $\mathcal{U}_{\text{inc}}$، بدون پالایش برخط (استنتاج با مرتبه \lr{$\mathcal{O}(\text{1})$} و میانگین تأخیر $0.48\,\text{ms}$).
-        \item \textbf{گونه حذفی \cmrsdrl (سنتز غیربرخط با بافر حاشیه اطمینان):}\LTRfootnote{Confidence-Margin SG-OS} آموزش غیربرخط سیاست مبتنی بر بافر حاشیه اطمینان برای تأمین نیازمندی‌ها و افزایش پایداری تصمیم در نزدیکی مرزهای بحرانی، بدون پالایش برخط.
-    \end{itemize}
-    \item \textbf{دسته دوم: روش‌های مبتنی بر وارسی صوری و یادگیری تقویتی:}
-    \begin{itemize}
-        \item \textbf{سپر ایمنی زمان اجرا:}\LTRfootnote{Runtime Shielded RS-DRL} اعمال فیلتر ایمنی صوری بر خروجی سیاست همراه با وارسی کامل تمامی ۶۰ پیکربندی کاندیدا توسط مدل‌های جانشین آماری \cite{alshiekh2018safe} با تأخیر $129.95\,\text{ms}$.
-        \item \textbf{چارچوب پایه‌ای رساله\LTRfootnote{Foundational RS-DRL} \cite{kavianifar2026rsdrl}:} شکل‌دهی پاداش تصادفی با نرخ جایگزینی ثابت $\rho = 0.30$ و پاداش بهینه ایستا $r_{\text{opt}} = 1.0$ (معرفی‌شده در بخش‌های \ref{sec:system-loop} تا \ref{sec:learning} فصل ۴).
-        \item \textbf{روش پایه \lr{Baseline DQN} \cite{mnih2015human}:} یادگیری تقویتی استاندارد تفاضل زمانی بدون شکل‌دهی پاداش ($\rho = 0.0$) بر روی سوابق بازپخش با غلبه شدید داده‌های شکست ($90.98\%$).
-    \end{itemize}
-    \item \textbf{دسته سوم: روش‌های مبتنی بر هوش مصنوعی توضیح‌پذیر و مهندسی نرم‌افزار مبتنی بر جستجو (\lr{SBSE}):}\LTRfootnote{Search-Based Software Engineering}
-    \begin{itemize}
-        \item \textbf{روش جستجوی حساسیت \lr{XDA-II (SHAP / PFI)} \cite{negri2026efficient}:}\LTRfootnote{eXplanation-Driven Adaptation II (SHAP / Permutation Feature Importance)} بهینه‌سازی برخط مبتنی بر صعود تپه روی ابعاد پراهمیت شاپلی و اهمیت جایگشت ویژگی‌ها ($62.61\,\text{ms}$).
-        \item \textbf{روش جستجوی وابستگی جزئی \lr{XDA} مبتنی بر نمودارهای وابستگی جزئی (\lr{PDP}):}\LTRfootnote{Partial Dependence Plots} هدایت صعود تپه محلی با نمودارهای روند غیرخطی ($205.40\,\text{ms}$).
-        \item \textbf{الگوریتم تکاملی چندهدفه \lr{NSGA-III} \cite{deb2013evolutionary}:}\LTRfootnote{Non-dominated Sorting Genetic Algorithm III} بهینه‌سازی چندهدفه پارتو مبتنی بر مرتب‌سازی نامغلوب و نقاط مرجع بر روی ۱۲ الزام متضاد مأموریت پروازی (\lr{$>100\,\text{s}$}).
-        \item \textbf{الگوریتم جستجوی ژنتیک هدایت‌شده \lr{FITEST} \cite{abdessalem2018testing}:} الگوریتم ژنتیک مبتنی بر تابع برازش برای بیشینه‌سازی احتمال تحقق اهداف مأموریت ($133.95\,\text{s}$).
-    \end{itemize}
-    \item \textbf{دسته چهارم: روش‌های کنترلی مبنا:}
-    \begin{itemize}
-        \item \textbf{جستجوی تصادفی:}\LTRfootnote{Random Search} نمونه‌برداری یکنواخت در فضای گزینه‌های مجاز به عنوان مبنای سنجش انطباق ($19.49\,\text{ms}$).
-        \item \textbf{عدم انطباق:}\LTRfootnote{Unadapted} اجرای مأموریت با پیکربندی پیش‌فرض اولیه بدون هیچ اقدام وفقی ($0.00\,\text{ms}$).
-    \end{itemize}
-\end{enumerate}
+ارزیابی تجربی اصلی در سطح رواداری سخت‌گیرانه ($v_3$) بر پایه $2{,}000$ پرواز مستقل در حلقه کنترلی بسته (شامل ۱۰ الگوریتم وفقی و رقیب در ۲۰۰ سناریوی عملیاتی مجزا در شبیه‌ساز دینامیک پرواز ۶ درجه آزادی \lr{6-DOF C++}) انجام پذیرفت. در مجموع، ۱۲ پیکربندی تصمیم‌گیری (شامل پیکربندی‌های کنترلی مبنا و گونه‌های توضیح‌پذیر) در سه سطح رواداری ملایم ($v_1$)، متوسط ($v_2$) و سخت‌گیرانه ($v_3$) آزمون شدند که در چهار دسته معماری زیر سازمان‌دهی گردیده‌اند.
+
+\paragraph{دسته اول: معماری پیشنهادی و روش‌های سنتز غیربرخط سیاست (گونه‌های حذفی بدون پالایش برخط):}
+این دسته شامل سه پیکربندی از چارچوب دوسطحی پیشنهادی است: \textbf{معماری کامل پیشنهادی \rsdrlplus}\LTRfootnote{Two-Tier Contract-Anytime} که آموزش غیربرخط هدایت‌شده با حاشیه و مطلوبیت (\mursdrl) را با ماژول برخط سه‌مرحله‌ای \pgalr مبتنی بر تصویرسازی حساسیت شاپلی ۱-گام و پالایش محلی ایمنی‌بخش هرزمانی ترکیب می‌کند؛ \textbf{گونه حذفی \mursdrl}\LTRfootnote{Margin-Utility SG-OS} که آموزش غیربرخط سیاست را بر پایه حاشیه بازیابی شکست $\mathcal{M}(s, a)$ و مشوق مطلوبیت $\mathcal{U}_{\text{inc}}$ بدون پالایش برخط انجام می‌دهد (استنتاج با مرتبه \lr{$\mathcal{O}(\text{1})$} و میانگین تأخیر $0.48\,\text{ms}$)؛ و \textbf{گونه حذفی \cmrsdrl}\LTRfootnote{Confidence-Margin SG-OS} که سیاست را بر پایه بافر حاشیه اطمینان برای تأمین نیازمندی‌ها و افزایش پایداری تصمیم در نزدیکی مرزهای بحرانی و بدون پالایش برخط آموزش می‌دهد.
+
+\paragraph{دسته دوم: روش‌های مبتنی بر وارسی صوری و یادگیری تقویتی:}
+در این گروه سه روش مقایسه شدند: \textbf{سپر ایمنی زمان اجرا}\LTRfootnote{Runtime Shielded RS-DRL} که فیلتر ایمنی صوری را با وارسی کامل تمامی ۶۰ پیکربندی کاندیدا توسط مدل‌های جانشین آماری بر خروجی سیاست اعمال می‌کند ($129.95\,\text{ms}$) \cite{alshiekh2018safe}؛ \textbf{چارچوب پایه‌ای رساله}\LTRfootnote{Foundational RS-DRL} \cite{kavianifar2026rsdrl} که شکل‌دهی پاداش تصادفی را با نرخ جایگزینی ثابت $\rho = 0.30$ و پاداش بهینه ایستا $r_{\text{opt}} = 1.0$ به کار می‌گیرد (معرفی‌شده در بخش‌های \ref{sec:system-loop} تا \ref{sec:learning} فصل ۴)؛ و \textbf{روش پایه \lr{Baseline DQN}} \cite{mnih2015human} که یادگیری تقویتی تفاضل زمانی متعارف بدون شکل‌دهی پاداش ($\rho = 0.0$) را بر روی سوابق بازپخش با غلبه شدید داده‌های شکست ($90.98\%$) اجرا می‌نماید.
+
+\paragraph{دسته سوم: روش‌های مبتنی بر هوش مصنوعی توضیح‌پذیر و مهندسی نرم‌افزار مبتنی بر جستجو (\lr{SBSE}):}
+این دسته چهار الگوریتم جستجویی رقیب را دربر می‌گیرد\LTRfootnote{Search-Based Software Engineering}: \textbf{روش جستجوی حساسیت \lr{XDA-II (SHAP / PFI)}} \cite{negri2026efficient}\LTRfootnote{eXplanation-Driven Adaptation II (SHAP / Permutation Feature Importance)} مبتنی بر صعود تپه روی ابعاد پراهمیت شاپلی و اهمیت جایگشت ویژگی‌ها ($62.61\,\text{ms}$)؛ \textbf{روش جستجوی وابستگی جزئی \lr{XDA (PDP)}}\LTRfootnote{Partial Dependence Plots} مبتنی بر هدایت صعود تپه محلی با نمودارهای روند غیرخطی ($205.40\,\text{ms}$)؛ \textbf{الگوریتم تکاملی چندهدفه \lr{NSGA-III}} \cite{deb2013evolutionary}\LTRfootnote{Non-dominated Sorting Genetic Algorithm III} برای بهینه‌سازی چندهدفه پارتو مبتنی بر مرتب‌سازی نامغلوب روی ۱۲ الزام متضاد مأموریت پروازی (\lr{$>100\,\text{s}$})؛ و \textbf{الگوریتم جستجوی ژنتیک هدایت‌شده \lr{FITEST}} \cite{abdessalem2018testing} مبتنی بر تابع برازش برای بیشینه‌سازی احتمال تحقق اهداف مأموریت ($133.95\,\text{s}$).
+
+\paragraph{دسته چهارم: روش‌های کنترلی مبنا:}
+دو مبنای کنترلی شامل \textbf{جستجوی تصادفی}\LTRfootnote{Random Search} مبتنی بر نمونه‌برداری یکنواخت در فضای گزینه‌های مجاز ($19.49\,\text{ms}$) و \textbf{عدم انطباق}\LTRfootnote{Unadapted} شامل اجرای مأموریت با پیکربندی پیش‌فرض اولیه بدون هیچ اقدام وفقی ($0.00\,\text{ms}$) جهت سنجش مبنای مقایسه مأموریت ارزیابی شدند.
 
 \subsection{ایمنی اجرای فیزیکی در برابر انطباق جانشین: مهار شکاف واقعیت (\lr{RQ6})}
 \label{subsec:dartsim_reality_gap}
@@ -535,17 +515,12 @@ N_{\text{sim}} \ge \frac{\ln(2/\alpha)}{2\delta^2} = \frac{\ln(2/0.05)}{2(0.02)^
 \end{figure}
 
 \paragraph{تصدیق تجربی گزاره ۲ و گزارش خطای واسنجی مدل جانشین (\texorpdfstring{$\epsilon_{\max}$}{epsilon_max}):}
-در چارچوب اعتبارسنجی تجربی گزاره \ref{prop:safety_preservation} در فصل~\ref{ch:chapter4}، خطای واسنجی میان ۱۲ مدل جانشین دسته‌ای مبتنی بر درخت (شامل ۹ مدل گرادیان‌بوستینگ، ۲ جنگل تصادفی و ۱ مدل \lr{XGBoost}) و دینامیک فیزیکی شبیه‌ساز ۶ درجه آزادی \lr{DARTSim} در طول ۲۰۰ سناریوی عملیاتی پروازی به طور پیوسته مورد پایش قرار گرفت. بیشینه خطای واسنجی بدترین حالت در سراسر فضای حالت-اقدام برابر با $\epsilon_{\max} = 0.082$ اندازه‌گیری شد که به متغیر فاصله ایمنی از مرز دالان پروازی\LTRfootnote{Flight Corridor} اختصاص داشت. شواهد تجربی ثبت‌شده در ردپاهای پروازی به طور کامل قضایای اثبات‌شده در گزاره ۲ را تصدیق می‌نمایند:
-\begin{enumerate}
-    \item \textbf{کران حاشیه ایمنی فیزیکی:} برای تمامی تصمیماتی که در فضای مدل‌های جانشین سازگار تشخیص داده شدند ($\Delta_{\min}(s, a^*) \ge 0$)، کمترین حاشیه ایمنی فیزیکی واقعی در شرایط تلاطم شدید باد از $-0.076$ کمتر نشد که به روشنی بالاتر از کران پایین اثبات‌شده $-\epsilon_{\max} = -0.082$ (در گزاره ۲) قرار دارد ($\Delta^*_{\min}(s, a^*) \ge -\epsilon_{\max}$).
-    \item \textbf{کران افت مطلوبیت مأموریت:} با تنظیم ضریب گره‌گشایی تساوی حاشیه ($\lambda_{\text{tie}} = 0.05$)، بیشترین افت مطلوبیت واقعی برابر با $0.0074$ بود که پایین‌تر از کران بالای اثبات‌شده $2\lambda_{\text{tie}}\epsilon_{\max} = 0.0082$ (حاصل‌ضرب $2 \times 0.05 \times 0.082$) قرار دارد و نامساوی $\mathcal{J}^*(s, a^*) \ge \mathcal{J}^*(s, a_0) - 2\lambda_{\text{tie}}\epsilon_{\max}$ را برقرار می‌سازد.
-    \item \textbf{عدم تضعیف صوری (یکنوایی سازگاری):} ارزیابی آزمون مک‌نمار بر روی زوج‌های متناظر تصمیمات پایه و پالایش‌شده در طول سناریوها نشان داد که ۸ تصمیم پایه ناسازگار به گزینه‌های کاملاً سازگار تبدیل شدند ($b = 8$) و هیچ گزینه پایه سازگاری بر اثر پالایش، قیدی را نقض نکرد ($c = 0$ با $p = 0.0078$). این شواهد، تصدیق‌کننده نامساوی $\mathbb{I}_{\text{sat}}(s, a^*) \ge \mathbb{I}_{\text{sat}}(s, a_0)$ و اثبات‌کننده عملکرد محافظت‌شده الگوریتم در مواجهه با شکاف واقعیت میان مدل‌های جانشین و فیزیک پرواز (مطابق نمودار فاز-فضای شکل \ref{fig:proposition2_reality_gap} در فصل~\ref{ch:chapter4}) است.
-\end{enumerate}
+در چارچوب اعتبارسنجی تجربی گزاره \ref{prop:safety_preservation} در فصل~\ref{ch:chapter4}، خطای واسنجی میان ۱۲ مدل جانشین دسته‌ای مبتنی بر درخت (شامل ۹ مدل گرادیان‌بوستینگ، ۲ جنگل تصادفی و ۱ مدل \lr{XGBoost}) و دینامیک فیزیکی شبیه‌ساز ۶ درجه آزادی \lr{DARTSim} در طول ۲۰۰ سناریوی عملیاتی پروازی به طور پیوسته مورد پایش قرار گرفت. بیشینه خطای واسنجی بدترین حالت در سراسر فضای حالت-اقدام برابر با $\epsilon_{\max} = 0.082$ اندازه‌گیری شد که به متغیر فاصله ایمنی از مرز دالان پروازی\LTRfootnote{Flight Corridor} اختصاص داشت. شواهد تجربی ثبت‌شده در ردپاهای پروازی به طور کامل قضایای اثبات‌شده در گزاره ۲ را تصدیق می‌نمایند. نخست، در بررسی \textbf{کران حاشیه ایمنی فیزیکی}، برای تمامی تصمیماتی که در فضای مدل‌های جانشین سازگار تشخیص داده شدند ($\Delta_{\min}(s, a^*) \ge 0$)، کمترین حاشیه ایمنی فیزیکی واقعی در شرایط تلاطم شدید باد از $-0.076$ کمتر نشد که به روشنی بالاتر از کران پایین اثبات‌شده $-\epsilon_{\max} = -0.082$ (در گزاره ۲) قرار دارد ($\Delta^*_{\min}(s, a^*) \ge -\epsilon_{\max}$). دوم، در ارزیابی \textbf{کران افت مطلوبیت مأموریت}، با تنظیم ضریب گره‌گشایی تساوی حاشیه ($\lambda_{\text{tie}} = 0.05$)، بیشترین افت مطلوبیت واقعی برابر با $0.0074$ بود که پایین‌تر از کران بالای اثبات‌شده $2\lambda_{\text{tie}}\epsilon_{\max} = 0.0082$ (حاصل‌ضرب $2 \times 0.05 \times 0.082$) قرار داشته و نامساوی $\mathcal{J}^*(s, a^*) \ge \mathcal{J}^*(s, a_0) - 2\lambda_{\text{tie}}\epsilon_{\max}$ را برقرار می‌سازد. سوم، در سنجش \textbf{عدم تضعیف صوری (یکنوایی سازگاری)}، ارزیابی آزمون مک‌نمار بر روی زوج‌های متناظر تصمیمات پایه و پالایش‌شده در طول سناریوها نشان داد که ۸ تصمیم پایه ناسازگار به گزینه‌های کاملاً سازگار تبدیل شدند ($b = 8$) و هیچ گزینه پایه سازگاری بر اثر پالایش، قیدی را نقض نکرد ($c = 0$ با $p = 0.0078$)؛ این شواهد تصدیق‌کننده نامساوی $\mathbb{I}_{\text{sat}}(s, a^*) \ge \mathbb{I}_{\text{sat}}(s, a_0)$ و اثبات‌کننده عملکرد محافظت‌شده الگوریتم در مواجهه با شکاف واقعیت میان مدل‌های جانشین و فیزیک پرواز (مطابق نمودار فاز-فضای شکل \ref{fig:proposition2_reality_gap} در فصل~\ref{ch:chapter4}) است.
 
 \subsection[تحلیل چندسطحی رواداری دالان پروازی: مقایسه سطوح v1، v2 و v3 (\lr{RQ2} و \lr{RQ6})]{تحلیل چندسطحی رواداری دالان پروازی: مقایسه سطوح \texorpdfstring{$v_1$}{v1}، \texorpdfstring{$v_2$}{v2} و \texorpdfstring{$v_3$}{v3} (\lr{RQ2} و \lr{RQ6})}
 \label{subsec:tolerance_regimes}
 
-برای بررسی استواری روش‌ها در برابر محدودیت‌های دالان پروازی، آزمایش‌ها در سه سطح رواداری با کران‌های مانور متفاوت اجرا شدند که در آن‌ها $\Delta$ کسر مجاز انحراف ارتفاعی ($\pm \Delta \cdot \Delta h$) است. نخست، \textbf{سطح رواداری ملایم ($v_1$ با $\Delta \in [0.035, 0.055]$)} مطابق پیکربندی پیش‌فرض معیار منتشرشده \lr{DARTSim} \cite{MorenoDART2019,negri2026efficient} بر روی $20$ سناریوی استاندارد در تلاطم خفیف باد آزمون شد. دوم، \textbf{سطح رواداری متوسط ($v_2$ با $\Delta \in [0.025, 0.045]$)} با کران‌های محدودتر مانور برای مهار انحرافات ناگهانی بر روی همان $20$ سناریو اجرا شد. سوم، \textbf{سطح رواداری سخت‌گیرانه (دالان باریک $v_3$ با $\Delta \in [0.020, 0.040]$)} بر روی تمامی $200$ سناریوی عملیاتی شامل تعداد بالای تهدیدهای راداری ($\ge 40$)، نزدیکی رادار ($\le 5{,}000\,\text{m}$) و تلاطم شدید باد ($\ge 3$) ارزیابی شد.
+برای بررسی استواری روش‌ها در برابر محدودیت‌های دالان پروازی، آزمایش‌ها در سه سطح رواداری با کران‌های مانور متفاوت اجرا شدند که در آن‌ها $\Delta$ کسر مجاز انحراف ارتفاعی ($\pm \Delta \cdot \Delta h$) است. نخست، \textbf{سطح رواداری ملایم ($v_1$ با $\Delta \in [0.035, 0.055]$)} مطابق پیکربندی پیش‌فرض معیار منتشرشده \lr{DARTSim} \cite{MorenoDART2019,negri2026efficient} بر روی $20$ سناریوی پایه در تلاطم خفیف باد آزمون شد. دوم، \textbf{سطح رواداری متوسط ($v_2$ با $\Delta \in [0.025, 0.045]$)} با کران‌های محدودتر مانور برای مهار انحرافات ناگهانی بر روی همان $20$ سناریو اجرا شد. سوم، \textbf{سطح رواداری سخت‌گیرانه (دالان باریک $v_3$ با $\Delta \in [0.020, 0.040]$)} بر روی تمامی $200$ سناریوی عملیاتی شامل تعداد بالای تهدیدهای راداری ($\ge 40$)، نزدیکی رادار ($\le 5{,}000\,\text{m}$) و تلاطم شدید باد ($\ge 3$) ارزیابی شد.
 
 \begin{figure}[htbp]
 \centering
@@ -778,27 +753,36 @@ $\mathbf{m = 3}^*$ & \lr{ECM} + آرایش + سرعت هوایی & $4.6 \pm 0.5$
 برای اثبات صحت ریاضی و استواری آماری دستاوردهای این رساله بر پایه رهنمودهای ارزیابی تجربی در مهندسی نرم‌افزار، آزمون‌های آماری پارامتری و ناپارامتری چندگانه اجرا گردید:
 
 \subsection{روش‌شناسی آزمون‌های فرض ناپارامتری و تصحیح خطای خانواده}
-\begin{enumerate}
-    \item \textbf{شاخص اندازه اثر کوهن:}\LTRfootnote{Jacob Cohen's Standardized Mean Difference Effect Size ($d$)} برای متغیرهای با توزیع نرمال:
-    \begin{equation}
-    d = \frac{\bar{x}_1 - \bar{x}_2}{s_{\text{pooled}}}, \qquad s_{\text{pooled}} = \sqrt{\frac{(n_1 - 1)s_1^2 + (n_2 - 1)s_2^2}{n_1 + n_2 - 2}}
-    \end{equation}
-    \item \textbf{آزمون رتبه‌دار ویلکاکسون:}\LTRfootnote{Wilcoxon Signed-Rank Test} برای سنجش ناپارامتری تفاوت‌های زوجی در معیارهای پیوسته مطلوبیت مأموریت ($d_{\text{norm}}$):
-    \begin{equation}
-    W = \min\left(\sum_{i: z_i > 0} R_i, \sum_{i: z_i < 0} R_i\right)
-    \end{equation}
-    که در آن $z_i = x_i - y_i$ تفاضل زوج‌ها و $R_i$ رتبه قدر مطلق تفاضل‌هاست.
-    \item \textbf{شاخص اندازه اثر ناپارامتری وارگا-دلانی ($\hat{A}_{12}$):}\LTRfootnote{Vargha-Delaney Non-parametric Stochastic Superiority Measure} احتمال برتری تصادفی یک روش نسبت به روش دیگر در توزیع‌های نامتقارن:
-    \begin{equation}
-    \hat{A}_{12} = \frac{1}{n_1 n_2} \left( \sum_{i=1}^{n_1} \sum_{j=1}^{n_2} \mathbb{I}(x_i > y_j) + \frac{1}{2} \mathbb{I}(x_i = y_j) \right)
-    \end{equation}
-    بر اساس استانداردهای آماری، اندازه اثر بر مبنای مقادیر $\hat{A}_{12} \ge 0.56$ (کوچک)، $\hat{A}_{12} \ge 0.64$ (متوسط) و $\hat{A}_{12} \ge 0.71$ (بزرگ) تفسیر می‌شود.
-    \item \textbf{آزمون زوجی مک‌نمار (تقریب مجانبی و فرمول دوجمله‌ای دقیق):}\LTRfootnote{McNemar's Paired Test} برای مقایسه خروجی‌های دودویی انطباق و بقای مأموریت روی زوج‌های ناهمخوان ($b$ و $c$):
-    \begin{equation}
-    \chi^2 = \frac{(b - c)^2}{b + c}, \qquad p_{\text{exact}} = \min\!\left(1,\, 2 \sum_{k=\max(b,c)}^{b+c} \binom{b+c}{k} 0.5^{b+c}\right)
-    \end{equation}
-    \item \textbf{تصحیح هولم-بونفرونی:}\LTRfootnote{Holm-Bonferroni Method} برای مهار نرخ خطای خانواده آزمون‌ها (\lr{FWER})\LTRfootnote{Family-Wise Error Rate}، مقادیر $p$ رتبه‌بندی شده و با آستانه اصلاح‌شده $\alpha_{\text{adjusted}} = \frac{\alpha}{m - k + 1}$ سنجیده می‌شوند.
-\end{enumerate}
+در این بخش، تعاریف صوری شاخص‌های اندازه اثر و آزمون‌های فرض آماری به‌کاررفته در ارزیابی تجربی ارائه می‌شوند.
+
+\paragraph{شاخص اندازه اثر کوهن:}
+برای متغیرهای با توزیع نرمال، شاخص اندازه اثر کوهن\LTRfootnote{Jacob Cohen's Standardized Mean Difference Effect Size ($d$)} به صورت زیر محاسبه می‌گردد:
+\begin{equation}
+d = \frac{\bar{x}_1 - \bar{x}_2}{s_{\text{pooled}}}, \qquad s_{\text{pooled}} = \sqrt{\frac{(n_1 - 1)s_1^2 + (n_2 - 1)s_2^2}{n_1 + n_2 - 2}}
+\end{equation}
+
+\paragraph{آزمون رتبه‌دار ویلکاکسون:}
+برای سنجش ناپارامتری تفاوت‌های زوجی در معیارهای پیوسته مطلوبیت مأموریت ($d_{\text{norm}}$)، از آزمون رتبه‌دار ویلکاکسون\LTRfootnote{Wilcoxon Signed-Rank Test} بهره گرفته می‌شود:
+\begin{equation}
+W = \min\left(\sum_{i: z_i > 0} R_i, \sum_{i: z_i < 0} R_i\right)
+\end{equation}
+که در آن $z_i = x_i - y_i$ تفاضل زوج‌ها و $R_i$ رتبه قدر مطلق تفاضل‌هاست.
+
+\paragraph{شاخص اندازه اثر ناپارامتری وارگا-دلانی ($\hat{A}_{12}$):}
+این شاخص\LTRfootnote{Vargha-Delaney Non-parametric Stochastic Superiority Measure} احتمال برتری تصادفی یک روش نسبت به روش دیگر در توزیع‌های نامتقارن را اندازه‌گیری می‌کند:
+\begin{equation}
+\hat{A}_{12} = \frac{1}{n_1 n_2} \left( \sum_{i=1}^{n_1} \sum_{j=1}^{n_2} \mathbb{I}(x_i > y_j) + \frac{1}{2} \mathbb{I}(x_i = y_j) \right)
+\end{equation}
+بر اساس استانداردهای آماری، اندازه اثر بر مبنای مقادیر $\hat{A}_{12} \ge 0.56$ (کوچک)، $\hat{A}_{12} \ge 0.64$ (متوسط) و $\hat{A}_{12} \ge 0.71$ (بزرگ) تفسیر می‌شود.
+
+\paragraph{آزمون زوجی مک‌نمار (تقریب مجانبی و فرمول دوجمله‌ای دقیق):}
+برای مقایسه خروجی‌های دودویی انطباق و بقای مأموریت روی زوج‌های ناهمخوان ($b$ و $c$)، آزمون زوجی مک‌نمار\LTRfootnote{McNemar's Paired Test} به کار می‌رود:
+\begin{equation}
+\chi^2 = \frac{(b - c)^2}{b + c}, \qquad p_{\text{exact}} = \min\!\left(1,\, 2 \sum_{k=\max(b,c)}^{b+c} \binom{b+c}{k} 0.5^{b+c}\right)
+\end{equation}
+
+\paragraph{تصحیح هولم-بونفرونی:}
+برای مهار نرخ خطای خانواده آزمون‌ها (\lr{FWER})\LTRfootnote{Family-Wise Error Rate}، در روش هولم-بونفرونی\LTRfootnote{Holm-Bonferroni Method} مقادیر $p$ رتبه‌بندی شده و با آستانه اصلاح‌شده $\alpha_{\text{adjusted}} = \frac{\alpha}{m - k + 1}$ سنجیده می‌شوند.
 
 \subsection{تحلیل آماری فرضیه‌ها، مقایسات زوجی و اندازه‌های اثر}
 
