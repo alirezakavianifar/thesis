@@ -331,7 +331,15 @@ TERM_RULES = [
     (r"سیر\s+تکاملی|معماری\s+دوسطحی\s+تکاملی", "سیر تحول / معماری دوسطحی پیشرفته", "Avoid تکاملی outside Evolutionary Algorithms to prevent confusion"),
 ]
 
+# Rules evaluated against the unstripped LaTeX line (before \lr{...} stripping)
+RAW_LINE_RULES = [
+    (r"چارچوب(?:\s+پایه‌ای|\s+پیشنهادی)?\s*\\lr\{RS-DRL\}", "روش \\lr{RS-DRL}", "RS-DRL is a method (روش), not a framework (چارچوب)"),
+    (r"(?:روش|چارچوب|الگوریتم|رویکرد|معماری)\s+پایه‌ای\s*\\lr\{RS-DRL\}|\\lr\{RS-DRL\}\s+پایه‌ای", "روش \\lr{RS-DRL} / روش سطح نخست \\lr{RS-DRL}", "Remove Foundational/پایه‌ای qualifier from RS-DRL"),
+    (r"(?<!-)\b[Ff]oundational\s+(?:Randomized\s+Reward-Shaped\s+DRL\s*\()?RS-DRL", "RS-DRL (method)", "Remove Foundational qualifier from RS-DRL in prose/tables"),
+]
+
 COMPILED_RULES = [(re.compile(p), repl, desc) for p, repl, desc in TERM_RULES]
+COMPILED_RAW_RULES = [(re.compile(p), repl, desc) for p, repl, desc in RAW_LINE_RULES]
 
 def audit_file(file_path: Path):
     with open(file_path, "r", encoding="utf-8", errors="ignore") as f:
@@ -342,13 +350,21 @@ def audit_file(file_path: Path):
         stripped = line.strip()
         if stripped.startswith("%"):
             continue
+        raw_no_comment = re.sub(r"(?<!\\)%.*$", "", line)
         # Strip \lr{...} blocks to avoid flagging English references or package names
-        clean_line = re.sub(r"\\lr\{[^}]*\}", "", line)
-        # Strip comment tails
-        clean_line = re.sub(r"(?<!\\)%.*$", "", clean_line)
+        clean_line = re.sub(r"\\lr\{[^}]*\}", "", raw_no_comment)
 
         for pattern, repl, desc in COMPILED_RULES:
             for match in pattern.finditer(clean_line):
+                violations.append({
+                    "line": line_idx,
+                    "matched": match.group(0),
+                    "replacement": repl,
+                    "desc": desc,
+                    "context": stripped[:120]
+                })
+        for pattern, repl, desc in COMPILED_RAW_RULES:
+            for match in pattern.finditer(raw_no_comment):
                 violations.append({
                     "line": line_idx,
                     "matched": match.group(0),

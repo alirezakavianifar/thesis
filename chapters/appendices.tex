@@ -181,13 +181,13 @@ s_t = \big\langle &E = [0.3,\, 0.3,\, 0.25,\, 0.25], \\
 
 این پیوست متن صوری و شبه‌کد یکپارچه الگوریتم‌های پیشنهادی رساله را برای بازتولید مستقیم در زبان‌های برنامه‌نویسی رایج ارائه می‌نماید.
 
-\section{الگوریتم جامع آموزش چارچوب پایه‌ای \texorpdfstring{\lr{RS-DRL}}{RS-DRL}}
+\section{الگوریتم جامع آموزش روش \texorpdfstring{\lr{RS-DRL}}{RS-DRL}}
 \label{sec:app_algo_rsdrl}
 
-الگوریتم \ref{alg:app_rs_drl_full} شبه‌کد کامل آموزش برخط چارچوب پایه‌ای \lr{RS-DRL} را همراه با تزریق تصادفی پاداش خوش‌بینانه و ذخیره‌سازی تمامی انتقال‌ها در بافر بازپخش تجربه نمایش می‌دهد.
+الگوریتم \ref{alg:app_rs_drl_full} شبه‌کد کامل آموزش برخط روش \lr{RS-DRL} را همراه با تزریق تصادفی پاداش خوش‌بینانه و ذخیره‌سازی تمامی انتقال‌ها در بافر بازپخش تجربه نمایش می‌دهد.
 
 \begin{algorithm}[htbp]
-\caption{الگوریتم آموزش چارچوب پایه‌ای \lr{RS-DRL} با شکل‌دهی تصادفی پاداش}
+\caption{الگوریتم آموزش روش \lr{RS-DRL} با شکل‌دهی تصادفی پاداش}
 \label{alg:app_rs_drl_full}
 \begin{latin}
 \small
@@ -345,9 +345,9 @@ s_t = \big\langle &E = [0.3,\, 0.3,\, 0.25,\, 0.25], \\
 \hline
 \textbf{پرسش پژوهش و جفت مقایسه} & \textbf{نوع آزمون و نمونه} & \textbf{آماره / اختلاف} & \textbf{مقدار دقیق $p$} & \textbf{اندازه اثر} & \textbf{وضعیت معناداری ($\alpha_{\text{adj}}=0.005$)} \\ \hline
 \lr{RQ1} — مقدار $Q$: \\ \lr{MU-RS-DRL vs. Baseline DQN} & ویلکاکسون / $t$ روی همگرایی \mbox{($N=5$)} & $Q: +0.64$ در برابر $-5.8$ & $0.0397$ & $d = 3.75$ (استثنایی) & معنادار در مهار افت مقادیر $Q$ \\ \hline
-\lr{RQ2} — مطلوبیت \lr{DARTSim}: \\ \lr{MU-RS-DRL vs. Foundational / XDA-II} & ویلکاکسون زوجی \mbox{($N=200$)} & $\Delta d_{\text{norm}} = +0.0385$ / $+0.0595$ & $2.37 \times 10^{-10}$ / $4.12 \times 10^{-10}$ & $\hat{A}_{12} = 0.778$ / $0.795$ & رد فرض صفر \mbox{($p \ll \alpha_{\text{adj}}$)} \\ \hline
+\lr{RQ2} — مطلوبیت \lr{DARTSim}: \\ \lr{MU-RS-DRL vs. RS-DRL / XDA-II} & ویلکاکسون زوجی \mbox{($N=200$)} & $\Delta d_{\text{norm}} = +0.0385$ / $+0.0595$ & $2.37 \times 10^{-10}$ / $4.12 \times 10^{-10}$ & $\hat{A}_{12} = 0.778$ / $0.795$ & رد فرض صفر \mbox{($p \ll \alpha_{\text{adj}}$)} \\ \hline
 \lr{RQ3} / \lr{RQ5} — تأخیر برخط و مهار به زیر \lr{$3.5\,\text{ms}$} & ویلکاکسون / نسبت سرعت \mbox{($N=200$)} & $0.485\,\text{ms}$ در برابر $62.61\,\text{ms}$ (\lr{XDA-II}) & \lr{$< 10^{-15}$} & $129\times\text{--}267\times$ سریع‌تر & برآورده‌سازی قطعی مهلت \lr{$<50\,\text{ms}$} \\ \hline
-\lr{RQ4} — انتقال به \lr{DeltaIoTv2} ۴۰۹۶تایی: \\ \lr{RS-DRL\textsuperscript{+} vs. Foundational RS-DRL} & آزمون مقایسه‌ای پیوسته \mbox{($N=30$)} & اتلاف بسته: $8.32\%$ در برابر $10.49\%$ & $4.96 \times 10^{-18}$ & $d = 1.96$ (بزرگ) & رد فرض صفر \mbox{($p \ll \alpha_{\text{adj}}$)} \\ \hline
+\lr{RQ4} — انتقال به \lr{DeltaIoTv2} ۴۰۹۶تایی: \\ \lr{RS-DRL\textsuperscript{+} vs. RS-DRL} & آزمون مقایسه‌ای پیوسته \mbox{($N=30$)} & اتلاف بسته: $8.32\%$ در برابر $10.49\%$ & $4.96 \times 10^{-18}$ & $d = 1.96$ (بزرگ) & رد فرض صفر \mbox{($p \ll \alpha_{\text{adj}}$)} \\ \hline
 \lr{RQ6} — انطباق جانشین $v_3$: \\ \lr{MU-RS-DRL vs. FITEST / Random} & مک‌نمار زوجی \mbox{($N=200$)} & $b=137, c=0$ / $b=138, c=0$ & $1.21 \times 10^{-31}$ / $7.29 \times 10^{-32}$ & $\hat{A}_{12} = 0.843$ / $0.845$ & برتری قطعی انطباق \mbox{($p \ll \alpha_{\text{adj}}$)} \\ \hline
 \lr{RQ6} — بقای فیزیکی بدون سپر $v_3$: \\ \lr{RS-DRL\textsuperscript{+} vs. Shielded} & مک‌نمار دقیق \mbox{($N=200$)} & $b=49, c=38$ \mbox{($\text{OR}=1.29$)} & $0.284$ & $d = 0.24$ (تناسب) & برابری ایمنی با کاهش $267\times$ تأخیر \\ \hline
 \end{tabular}%
