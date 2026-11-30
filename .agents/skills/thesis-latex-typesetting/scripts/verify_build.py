@@ -79,8 +79,8 @@ def verify_log(log_path: str, single_chapter: bool = False, fast_mode: bool = Fa
             print(f"Total PDF pages: {page_count} (Single Chapter Mode)")
         else:
             print(f"Total PDF pages: {page_count}")
-            if page_count < 150 or page_count > 180:
-                print(f"  [!] Warning: Page count ({page_count}) deviated significantly from baseline (164-165).")
+            if page_count < 180 or page_count > 195:
+                print(f"  [!] Warning: Page count ({page_count}) deviated significantly from baseline (183-190).")
 
     if errors > 0:
         print(f"\n[FAIL] Verification failed with {errors} issue(s).")

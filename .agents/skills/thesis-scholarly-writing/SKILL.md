@@ -48,6 +48,15 @@ Strip away conversational throat-clearing:
   3. Formal mathematical induction and proof steps (Propositions 1 & 2).
   4. Formal baseline algorithm taxonomies and empirical threats to validity.
 
+### 6. Verb Simplification & Anti-Bureaucratic Prose
+- Replace ornate, bureaucratic, or needlessly compound Persian verbs with crisp, standard forms:
+  - `می‌گردد / گردید` $\rightarrow$ `می‌شود / شد` (never `نگردید`; use `نشد`).
+  - `می‌نماید / نمود` $\rightarrow$ `می‌کند / کرد` (or direct simple verbs like `نشان می‌دهد`, `محاسبه می‌کند`).
+  - `می‌سازد` (when used as a generic auxiliary) $\rightarrow$ `می‌کند` / `فراهم می‌کند` / `ایجاد می‌کند`.
+  - Heavy compounds (`انجام می‌پذیرد`, `تحقق می‌یابد`, `بهره می‌گیرد`, `به تصویر می‌کشد`, `مورد استفاده قرار می‌گیرد`, `دارا هستند`, `به طول می‌انجامد`, `بدل شود`) $\rightarrow$ `انجام می‌شود`, `استفاده می‌کند`, `نشان می‌دهد`, `استفاده می‌شود`, `دارند`, `طول می‌کشد`, `تبدیل شود`.
+- Use simple copulas (`است`, `هستند`, `دارد`, `دارند`) instead of `می‌باشد`, `محسوب می‌شود`, or `قرار دارد` **with care so sentence meaning and aspect are preserved**.
+- In Persian CS dissertations, use simple impersonal passive (`می‌شود`, `شده است`) for methodological steps and proofs, and simple active (`نشان می‌دهد`, `خلاصه می‌کند`, `ارزیابی می‌کند`) when the grammatical subject is a figure, table, algorithm, or module/component.
+
 ---
 
 ## Automated Prose Audit Runbook

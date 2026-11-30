@@ -189,8 +189,8 @@ TERM_RULES = [
     (r"بنچ[\s\u200c]*مارک(?:[\s\u200c]*های)?\b", "محک / آزمون‌های محک", "Unassimilated loanword بنچ‌مارک; use محک / آزمون‌های محک"),
     (r"بقای[\s\u200c]+دودویی", "نرخ بقای مأموریت", "بقای دودویی is an awkward literal calque of binary survival; use نرخ بقای مأموریت"),
     (r"مزیت[\s\u200c]+قاطع[\s\u200c]+پایداری", "پایداری پروازی بسیار بالاتر", "مزیت قاطع پایداری is stiff/hyperbolic; use پایداری پروازی بسیار بالاتر"),
-    (r"تله[\s\u200c]*متری", "داده‌های دورسنجی / داده‌های ثبت‌شده پروازی", "Unassimilated loanword تله‌متری; use داده‌های دورسنجی / ثبت‌شده پروازی"),
-    (r"(?:^|[\s(«])مد(?:ها|های)?(?:\s+تهاجمی)?\b", "حالت / حالت‌ها / پیکربندی‌های پرسرعت و پرریسک", "مد (Mode) is banned by terminology_dictionary.md; use حالت / پیکربندی"),
+    (r"تله[\s\u200c]*متری|دورسنجی[\s\u200c]+پروازی", "داده‌های ثبت‌شده پروازی", "Avoid تله‌متری and دورسنجی پروازی in DARTSim simulations; use داده‌های ثبت‌شده پروازی"),
+    (r"(?:^|[\s(«])مد(?:ها|های)?(?:\s+تهاجمی)?\b", "حالت / حالت‌ها / پیکربندی‌هایی با سرعت هوایی بالا و حاشیه ایمنی اندک", "مد (Mode) is banned by terminology_dictionary.md; use حالت / پیکربندی"),
     (r"دالان[\s\u200c]+(?:پروازی[\s\u200c]+)?ملایم", "سطح رواداری ملایم", "Mildness modifies tolerance level, not flight corridor; use سطح رواداری ملایم"),
     (r"ماتریس[\s\u200c]+(?:ارزیابی[\s\u200c]+\$?2\{?,\}?000|بنچ[\s\u200c]*مارک)", "آزمایش جامع / آزمایش محک اصلی", "Avoid ماتریس for flight experiment suite; reserve ماتریس for math/2D tables"),
     (r"(?:^|[\s(«])(?:در[\s\u200c]+)?حضور(?:$|[\s)».,:;،؛])", "در شرایط / تحت / در مواجهه با / بر روی", "Avoid translationese calque در حضور (in the presence of); use natural Persian"),
@@ -316,6 +316,14 @@ TERM_RULES = [
     (r"بخش[ااً][\s\u200c]+مشاهده[\s\u200c]*پذیر", "با مشاهده‌پذیری جزئی", "Stiff tanvin calque بخشاً مشاهده‌پذیر; use با مشاهده‌پذیری جزئی"),
     (r"حالت[\s\u200c]+باور", "توزیع احتمال وضعیت‌های پنهان", "Opaque literal calque حالت باور (Belief State); use توزیع احتمال وضعیت‌های پنهان"),
     (r"هسته[\s\u200c]+تقریب[\s\u200c]*گر", "تقریب‌گر عصبی عمیق / شبکه عصبی عمیق", "Avoid هسته تقریب‌گر (kernel ambiguity + noun stack); use تقریب‌گر عصبی عمیق"),
+    (r"پرسرعت[\s\u200c]+و[\s\u200c]+پرریسک", "با سرعت هوایی بالا و حاشیه ایمنی اندک", "Avoid vague/colliding پرسرعت و پرریسک on configurations; state airspeed and safety margin"),
+    (r"پنجره[\s\u200c]+آیرودینامیکی", "بازه ایمن آیرودینامیکی", "Reserve پنجره for time windows; use بازه ایمن آیرودینامیکی for numeric speed intervals"),
+    (r"تصدیق[\s\u200c]+(?:تجربی|می[\u200c]*نمایند|کننده)", "تأیید تجربی / تأیید می‌کنند / مؤید برقراری", "Avoid legal/colloquial polysemy of تصدیق; use تأیید تجربی / مؤید برقراری"),
+    (r"دو[\s\u200c]+طیف[\s\u200c]+متمایز", "دو رده عملیاتی متمایز", "A spectrum is continuous; use دو رده عملیاتی متمایز before discrete system classes"),
+    (r"دانش[\s\u200c]+صریح[\s\u200c]+دامنه", "دانش تخصصی دامنه / دانش خبرگان حوزه کاربرد", "Literal calque of explicit domain knowledge; standardize on دانش تخصصی دامنه"),
+    (r"الگو(?:ی|های)[\s\u200c]+معماری[\s\u200c]+مهندسی[\s\u200c]+نرم[\s\u200c ]*افزار", "الگو(های) معماری نرم‌افزار", "4-noun Ezafe stack; use الگوی معماری نرم‌افزار"),
+    (r"تغذیه[\s\u200c]+(?:می[\s\u200c]*کند|می[\s\u200c]*کنند|می[\s\u200c]*شود|شده)", "به ورودی اعمال می‌شود / سیگنال ... را فراهم می‌آورد", "Literal calque of feeds/fed into; describe signal supply or neural input directly"),
+    (r"سربار[\s\u200c]+مسدودکننده", "تأخیر مسدودکننده / مسدودسازی مسیر کنترل برخط", "Category clash between overhead and blocking execution mode; use مسدودسازی مسیر کنترل برخط"),
 ]
 
 COMPILED_RULES = [(re.compile(p), repl, desc) for p, repl, desc in TERM_RULES]
