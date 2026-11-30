@@ -324,6 +324,11 @@ TERM_RULES = [
     (r"الگو(?:ی|های)[\s\u200c]+معماری[\s\u200c]+مهندسی[\s\u200c]+نرم[\s\u200c ]*افزار", "الگو(های) معماری نرم‌افزار", "4-noun Ezafe stack; use الگوی معماری نرم‌افزار"),
     (r"تغذیه[\s\u200c]+(?:می[\s\u200c]*کند|می[\s\u200c]*کنند|می[\s\u200c]*شود|شده)", "به ورودی اعمال می‌شود / سیگنال ... را فراهم می‌آورد", "Literal calque of feeds/fed into; describe signal supply or neural input directly"),
     (r"سربار[\s\u200c]+مسدودکننده", "تأخیر مسدودکننده / مسدودسازی مسیر کنترل برخط", "Category clash between overhead and blocking execution mode; use مسدودسازی مسیر کنترل برخط"),
+    (r"شبکه[\s\u200c]*های\s+عصبی\s+فشرده", "شبکه‌های عصبی در یادگیری تقویتی عمیق", "فشرده falsely implies compressed/pruned or DenseNet networks"),
+    (r"فضا(?:ی|های)\s+(?:پیکربندی\s+)?وسیع", "فضاهای وفقی بزرگ / فضاهای پیکربندی بزرگ", "Avoid spatial وسیع for discrete configuration spaces; standardize on بزرگ"),
+    (r"فروکاهش", "کاهش می‌یابد / تبدیل می‌شود", "Avoid philosophical calque فروکاهش in mathematical limit reductions"),
+    (r"تعاریف\s+صوری", "تعاریف دقیق ریاضی / تعاریف ریاضی", "Avoid تعاریف صوری outside Formal Methods; use تعاریف ریاضی"),
+    (r"سیر\s+تکاملی|معماری\s+دوسطحی\s+تکاملی", "سیر تحول / معماری دوسطحی پیشرفته", "Avoid تکاملی outside Evolutionary Algorithms to prevent confusion"),
 ]
 
 COMPILED_RULES = [(re.compile(p), repl, desc) for p, repl, desc in TERM_RULES]

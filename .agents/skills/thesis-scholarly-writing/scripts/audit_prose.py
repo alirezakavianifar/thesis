@@ -29,6 +29,7 @@ HYPE_WORDS = [
     (r"\bفوق‌العاده\b", "فوق‌العاده (Banned hype intensifier)"),
     (r"\bفوق‌سریع\b", "فوق‌سریع (Banned; use زیر میلی‌ثانیه‌ای / بلادرنگ)"),
     (r"تا[\s\u200c]+پیش[\s\u200c]+از[\s\u200c]+این[\s\u200c]+رساله[\s\u200c]+ناممکن", "تا پیش از این رساله ناممکن (Promotional rhetoric; state limitation of prior methods objectively)"),
+    (r"\bموشکافانه\b", "موشکافانه (Promotional/journalistic intensifier; use دقیق و انتقادی / بررسی انتقادی)"),
 ]
 
 def audit_file(file_path: Path):
