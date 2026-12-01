@@ -329,6 +329,13 @@ TERM_RULES = [
     (r"فروکاهش", "کاهش می‌یابد / تبدیل می‌شود", "Avoid philosophical calque فروکاهش in mathematical limit reductions"),
     (r"تعاریف\s+صوری", "تعاریف دقیق ریاضی / تعاریف ریاضی", "Avoid تعاریف صوری outside Formal Methods; use تعاریف ریاضی"),
     (r"سیر\s+تکاملی|معماری\s+دوسطحی\s+تکاملی", "سیر تحول / معماری دوسطحی پیشرفته", "Avoid تکاملی outside Evolutionary Algorithms to prevent confusion"),
+    (r"حساس\s+برتر", "با بالاترین حساسیت", "Avoid literal calque حساس برتر; use با بالاترین حساسیت"),
+    (r"سیستم\s+مرجع", "روش جستجوی جامع", "Exhaustive search baseline is a method, not a system; use روش جستجوی جامع"),
+    (r"جستجوی\s+کامل\s+تمامی\s+حالات", "جستجوی جامع (بررسی تمامی گزینه‌های وفقی)", "Pleonastic and conflates adaptation options with MDP states"),
+    (r"پیکربندی[\s\u200c]*های\s+انطباق", "پیکربندی‌های وفقی", "Use relative adjective وفقی for configurations: پیکربندی‌های وفقی"),
+    (r"اتلاف\s+پاداش", "افت پاداش انباشته", "Avoid colliding اتلاف with اتلاف بسته (Packet Loss); use افت پاداش انباشته"),
+    (r"شبیه‌سازی\s+شرایط\s+واقعی\s+حین\s+اجرا", "بازآفرینی شرایط متغیر محیط در زمان اجرا", "Clarify trace replay and avoid واقعی in simulated runtime descriptions"),
+    (r"اهداف\s+ترکیبی\s+دوآستانه[\s\u200c]*ای\s+و\s+نقطه\s+تنظیم", "اهداف ترکیبی شامل دو آستانه و یک نقطه تنظیم", "Avoid unbalanced adjective+noun coordination"),
 ]
 
 # Rules evaluated against the unstripped LaTeX line (before \lr{...} stripping)
