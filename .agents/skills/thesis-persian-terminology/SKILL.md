@@ -20,7 +20,7 @@ Any deviation from the standardized terminology is strictly prohibited across al
 | **Real-Time** | **`بلادرنگ`** | ❌ `زمان‌حقیقی`, `زمان واقعی`, `بی‌درنگ` |
 | **Self-Adaptive Systems** | **`سیستم‌های خودوفق`** | ❌ `سیستم‌های خودتطبیق‌پذیر`, `سامانه‌های خودسازگار` |
 | **Self-Adaptation (Capability)** | **`خودوفقی`** | ❌ `خودتطبیقی`, `خودسازگاری` |
-| **Adaptation (Process / Space)** | **`انطباق`** | ❌ `تطبیق` (in this context) |
+| **Adaptation (Execution vs. Structural Compounds)** | **`انجام تطبیق` / `تطبیق`** (کنش و اجرا)؛ **`انطباق`** (چرخه/طرح/سیاست) | ❌ `ضرورت انطباق`, `عدم/بدون انطباق` (برای *Unadapted*) |
 | **Conformance / Verification** | **`انطباق با مشخصه‌ها`** | ❌ `تطابق` |
 | **Comparative Analysis** | **`تحلیل تطبیقی`** | ❌ `تحلیل انطباقی` |
 | **Context / Testbed** | **`بستر / زمینه`** | ❌ `بافتار` |
