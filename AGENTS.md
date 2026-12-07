@@ -442,7 +442,7 @@ Each chapter has an immutable scientific nature. For detailed contracts, see [ch
 3. **Strict Ban on Wrapping Cross-References in `\lr{...}`**:
    - Cross-references must remain bare: `شکل \ref{fig:...}`, `جدول \ref{tab:...}`, `بخش \ref{sec:...}`. Wrapping in `\lr{...}` forces Latin numbers and breaks Persian layout.
 4. **Table Sizing**: Always use explicit column widths (`p{...}`), `\small` or `\footnotesize`, preventing overfull `\hbox`.
-5. **Footnotes**: Move non-acronym English equivalents to `\LTRfootnote{...}` on first chapter mention. Strip redundant parentheticals on later mentions. Never place `\LTRfootnote` inside headings, captions, or tables.
+5. **Footnotes**: Move non-acronym English equivalents, foreign author names, and tool URLs to `\LTRfootnote{...}` or `\footnote{...}` on **first mention globally across the entire dissertation** (not per chapter). Never repeat identical or equivalent footnotes across chapters or pages. Strip redundant parentheticals on later mentions. Never place `\LTRfootnote` inside headings, captions, or tables.
 6. **Mandatory Build Pipeline (`compile_thesis.ps1`)**:
    > [!IMPORTANT]
    > **Mandatory PowerShell Compilation Invariant**: For compiling the LaTeX dissertation (`thesis_full_toc_persian_v3.tex`), AI agents and authors **MUST ALWAYS use the PowerShell script (`compile_thesis.ps1`)**. Never invoke `xelatex` or `bibtex` manually or in an uncoordinated manner.

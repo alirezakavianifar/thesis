@@ -25,18 +25,24 @@ This skill manages bibliographic references and citations across `thesis_full_to
 - Every citation key used in any `.tex` file must resolve to a valid BibTeX entry with 0 undefined citation warnings.
 
 ### 3. Footnote Conventions
-- **Prose Non-Acronym English Terms**: Move English equivalents to `\LTRfootnote{...}` on **first mention per chapter**. Omit duplicate parentheticals within the same chapter.
-- **Active Uppercase Acronyms**: Reused uppercase acronyms keep `(\lr{ACRONYM})\LTRfootnote{Full Expansion}` on first chapter mention; strip redundant parentheticals on later mentions in that chapter.
-- **Foreign Author Names**: Place `\LTRfootnote{First Last [et al.]}` on first mention.
-- **Tool URLs**: Use `\footnote{<Short Persian label>: \lr{\url{...}}}` on first mention.
+- **Global First-Mention Invariant**: Footnote each English equivalent, acronym expansion, foreign author name, tool URL, or explanatory note **only on its first occurrence across the entire dissertation** (`thesis_full_toc_persian_v3.tex` reading order: `chapter1` $\rightarrow$ `chapter6` $\rightarrow$ `appendices`). Never repeat the same footnote in subsequent chapters or on different pages.
+- **Prose Non-Acronym English Terms**: Move English equivalents to `\LTRfootnote{...}` on **first mention globally**. Omit duplicate parentheticals and footnotes on later mentions.
+- **Active Uppercase Acronyms**: Reused uppercase acronyms keep `(\lr{ACRONYM})\LTRfootnote{Full Expansion}` on first global mention; strip redundant parentheticals on later mentions unless the acronym itself is used directly in prose (e.g., `\lr{DQN}`).
+- **Foreign Author Names**: Place `\LTRfootnote{First Last [et al.]}` on first global mention.
+- **Tool URLs**: Use `\footnote{<Short Persian label>: \lr{\url{...}}}` on first global mention.
 - **Strict Prohibition**: Never place `\LTRfootnote` inside `\section`, `\subsection`, `\subsubsection`, `\paragraph`, `\caption`, or `tabular`.
 
 ---
 
-## Automated Citation Audit Runbook
+## Automated Citation & Footnote Audit Runbooks
 
 To scan all `.tex` files for unresolved `\cite{...}` keys or orphaned BibTeX entries:
 ```powershell
 python .agents/skills/thesis-bibliography-manager/scripts/audit_citations.py
+```
+
+To scan all `.tex` files for duplicate footnotes (intra-chapter, cross-chapter, duplicate URLs, cross-command definitions) or forbidden footnote contexts:
+```powershell
+python .agents/skills/thesis-bibliography-manager/scripts/audit_footnotes.py
 ```
 

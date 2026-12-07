@@ -40,8 +40,8 @@ Wrap math expressions, custom algorithm macros (`\rsdrlplus`, `\sgos`, etc.), or
 - Use `\small` or `\footnotesize` inside tables.
 
 ### 5. Footnote Conventions
-- Move non-acronym English equivalents to `\LTRfootnote{...}` on **first mention per chapter**.
-- Never place `\LTRfootnote` inside `\section`, `\caption`, `\paragraph`, or `tabular`.
+- Move non-acronym English equivalents, acronym expansions, author names, and tool URLs to `\LTRfootnote{...}` or `\footnote{...}` on **first mention globally across the entire dissertation** (not per chapter).
+- Never repeat identical footnotes across chapters or pages, and never place `\LTRfootnote` inside `\section`, `\caption`, `\paragraph`, or `tabular`.
 
 ### 6. Figure Resolution & Size Optimization Standards
 To prevent multi-megabyte PDF bloat while maintaining pristine publication quality:
