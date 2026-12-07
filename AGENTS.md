@@ -62,6 +62,11 @@ This automatically verifies file sizes, stages changes, generates an inferred se
      - `انجام می‌پذیرد` / `تحقق می‌یابد` / `بهره می‌گیرد` / `به تصویر می‌کشد` / `مورد استفاده قرار می‌گیرد` / `دارا هستند` / `به طول می‌انجامد` $\rightarrow$ `انجام می‌شود` / `استفاده می‌کند` / `نشان می‌دهد` / `استفاده می‌شود` / `دارند` / `طول می‌کشد` (or `است`).
    - Prefer simple copulas (`است`, `هستند`, `دارد`, `دارند`) over stiff `می‌باشد` or verbose `محسوب می‌شود` / `قرار دارد` **only when the sentence meaning and aspect remain unchanged**; retain `می‌شود`, `به دست می‌آید`, or `قرار دارد` whenever process, causation, or bounds would otherwise be altered.
    - Voice convention for Persian CS dissertations: use simple impersonal passive (`می‌شود`, `شده است`) for methodological steps and proofs, and simple active (`نشان می‌دهد`, `خلاصه می‌کند`, `محاسبه می‌کند`) when the subject is a figure, table, algorithm, or component.
+6. **Anti-Redundant Demonstrative (`این`) Discipline**:
+   - Eliminate English-calque anaphoric shell fillers (`این امر`, `این موضوع`, `این کار`, `این ویژگی`, `این قابلیت`) when merging clauses (`که...`, `؛ وضعیتی که...`, `؛ قابلیتی که...`) or naming a concrete subject yields tighter Persian prose.
+   - Avoid stacking meta-structural self-references (`این رساله`, `این پژوهش`, `این فصل`, `این بخش`) within the same paragraph or roadmap; retain one anchoring reference and vary with `رساله حاضر`, `پژوهش حاضر`, `بخش اول/دوم`, or direct chapter/figure names.
+   - Eliminate consecutive sentence-starter echoes (`این ...` / `در این ...`) and repeated `این <noun>` determiners when the entity is already uniquely identified (`معماری \rsdrlplus`, `روش \lr{RS-DRL}`, `مسیر استنتاج`).
+   - Preserve idiomatic connectives (`با این حال،`, `با این وجود،`, `از این رو،`, `در غیر این صورت`, `علاوه بر این،`, `افزون بر این،`) and genuine numerical/contrastive deixis (`این دو`, `این سه`, `این سه‌گانه`).
 
 ---
 

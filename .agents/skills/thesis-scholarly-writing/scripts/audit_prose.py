@@ -32,11 +32,17 @@ HYPE_WORDS = [
     (r"\bموشکافانه\b", "موشکافانه (Promotional/journalistic intensifier; use دقیق و انتقادی / بررسی انتقادی)"),
 ]
 
+REDUNDANT_SHELLS = [
+    (r"(?<![\u0600-\u06FF\u200c])این\s+(?:امر|موضوع|کار|ویژگی|قابلیت)(?![\u0600-\u06FF\u200c])",
+     "Redundant anaphoric shell phrase (این امر/موضوع/کار/ویژگی/قابلیت); merge clause or use concrete noun"),
+]
+
 def audit_file(file_path: Path):
     with open(file_path, "r", encoding="utf-8", errors="ignore") as f:
         lines = f.readlines()
 
     issues = []
+    warnings = []
     itemize_count = 0
     enumerate_count = 0
 
@@ -57,18 +63,28 @@ def audit_file(file_path: Path):
             if re.search(p, clean_line):
                 issues.append((idx, "Hype Word", desc))
 
+        # Check redundant demonstrative shell fillers & high-density clusters
+        for p, desc in REDUNDANT_SHELLS:
+            if re.search(p, clean_line):
+                warnings.append((idx, "Demonstrative Shell", desc))
+
+        in_count = len(re.findall(r"(?<![\u0600-\u06FF\u200c])این(?![\u0600-\u06FF\u200c])", clean_line))
+        if in_count >= 4:
+            warnings.append((idx, "Demonstrative Cluster", f"{in_count} occurrences of این in single paragraph"))
+
         if r"\begin{itemize}" in clean_line:
             itemize_count += 1
         if r"\begin{enumerate}" in clean_line:
             enumerate_count += 1
 
-    return issues, itemize_count, enumerate_count
+    return issues, warnings, itemize_count, enumerate_count
 
 def main():
     root_dir = Path("e:/projects/thesis")
     tex_files = sorted(list(root_dir.glob("chapters/*.tex")) + [root_dir / "thesis_full_toc_persian_v3.tex"])
 
     total_issues = 0
+    total_warnings = 0
     print("=" * 70)
     print(" " * 15 + "SCHOLARLY PROSE & HYPE AUDIT REPORT")
     print("=" * 70)
@@ -76,17 +92,25 @@ def main():
     for f in tex_files:
         if not f.exists():
             continue
-        issues, item_cnt, enum_cnt = audit_file(f)
+        issues, warnings, item_cnt, enum_cnt = audit_file(f)
         if issues or item_cnt > 2:
-            print(f"\n[!] {f.name}: {len(issues)} stylistic issue(s) | {item_cnt} itemize, {enum_cnt} enumerate")
+            print(f"\n[!] {f.name}: {len(issues)} stylistic issue(s), {len(warnings)} warning(s) | {item_cnt} itemize, {enum_cnt} enumerate")
             for line_idx, kind, desc in issues:
                 print(f"  Line {line_idx}: [{kind}] {desc}")
+            for line_idx, kind, desc in warnings:
+                print(f"  Line {line_idx}: [WARN:{kind}] {desc}")
             total_issues += len(issues)
+            total_warnings += len(warnings)
+        elif warnings:
+            print(f"[PASS*] {f.name}: 0 style violations, {len(warnings)} advisory warning(s) | {item_cnt} itemize, {enum_cnt} enumerate")
+            for line_idx, kind, desc in warnings:
+                print(f"  Line {line_idx}: [WARN:{kind}] {desc}")
+            total_warnings += len(warnings)
         else:
             print(f"[PASS] {f.name}: Clean (0 style violations, {item_cnt} itemize, {enum_cnt} enumerate)")
 
     print("\n" + "=" * 70)
-    print(f"TOTAL STYLE VIOLATIONS: {total_issues}")
+    print(f"TOTAL STYLE VIOLATIONS: {total_issues} | ADVISORY WARNINGS: {total_warnings}")
     print("=" * 70)
 
     return 1 if total_issues > 0 else 0

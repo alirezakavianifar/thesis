@@ -57,6 +57,12 @@ Strip away conversational throat-clearing:
 - Use simple copulas (`است`, `هستند`, `دارد`, `دارند`) instead of `می‌باشد`, `محسوب می‌شود`, or `قرار دارد` **with care so sentence meaning and aspect are preserved**.
 - In Persian CS dissertations, use simple impersonal passive (`می‌شود`, `شده است`) for methodological steps and proofs, and simple active (`نشان می‌دهد`, `خلاصه می‌کند`, `ارزیابی می‌کند`) when the grammatical subject is a figure, table, algorithm, or module/component.
 
+### 7. Anti-Redundant Demonstrative (`این`) Discipline
+- Eliminate English-calque anaphoric shell fillers (`این امر`, `این موضوع`, `این کار`, `این ویژگی`, `این قابلیت`) by merging clauses (`که...`, `؛ وضعیتی که...`) or using a concrete subject.
+- Avoid stacking meta-structural self-references (`این رساله`, `این پژوهش`, `این فصل`, `این بخش`) within the same paragraph; retain a single anchor and vary with `رساله حاضر`, `پژوهش حاضر`, `بخش اول/دوم`, or direct chapter/figure names.
+- Break consecutive sentence-starter echoes (`این ...` / `در این ...`) and repeated `این <noun>` determiners (`این مسیر`, `این بردار`, `این روش`) when the referent is already explicit.
+- Preserve idiomatic connectives (`با این حال،`, `با این وجود،`, `از این رو،`, `در غیر این صورت`) and genuine numerical/contrastive deixis (`این دو`, `این سه`, `این سه‌گانه`).
+
 ---
 
 ## Automated Prose Audit Runbook
