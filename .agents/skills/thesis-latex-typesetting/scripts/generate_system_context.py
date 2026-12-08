@@ -131,7 +131,7 @@ def create_system_context(output_path):
     knowledge_lines = (
         "• Replay Buffer $\\mathcal{D}$ (Transitions $(s, a, r, s'))$\n"
         "• Neural Weights $\\theta, \\theta'$ (Atomic Pointer Swap)\n"
-        "• Formal Models & Specs ($\\psi \\in \\mathrm{PCTL}$)\n"
+        "• Formal STA Models & Specs ($\\psi \\in \\mathrm{MITL}$)\n"
         "• SLA Targets & QoS Thresholds $\\tau$\n"
         "• Operational Telemetry & State History"
     )

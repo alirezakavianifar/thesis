@@ -146,7 +146,12 @@ $\gamma$ & نرخ تنزیل پاداش‌های آتی ($\gamma \in [0, 1)$) \\
 $V^\pi(s)$ & تابع ارزش حالت تحت سیاست $\pi$ \\ \hline
 $Q(s, a)$ & تابع ارزش عمل (مقدار $Q$) \\ \hline
 $\theta$ & پارامترها و وزن‌های شبکه عصبی عمیق تقریب‌گر \\ \hline
-$\alpha$ & نرخ یادگیری شبکه در شکل‌دهی پایه (الگوریتم \ref{alg:rs_drl_final})، سطح خطای معناداری آماری در وارسی \lr{UPPAAL-SMC} (رابطه \ref{eq:pctl_query}) و توان جریمه شکست در \mursdrl (رابطه \ref{eq:recoverability_margin}) \\ \hline
+$\alpha$ & نرخ یادگیری شبکه در روش \lr{RS-DRL} (الگوریتم \ref{alg:rs_drl_final})، سطح خطای معناداری آماری در وارسی \lr{UPPAAL-SMC} (رابطه \ref{eq:chernoff_bound}) و توان جریمه شکست در \mursdrl (رابطه \ref{eq:recoverability_margin}) \\ \hline
+$p_{\min}$ & حداقل احتمال ارضای مورد انتظار در ناورداهای ایمنی \lr{UPPAAL-SMC} (روابط \ref{eq:pctl_query} تا \ref{eq:smc_acceptance_rule}) \\ \hline
+$T$ & افق زمانی متناهی اعتبارسنجی صوری در \lr{UPPAAL-SMC} \\ \hline
+$r_{\text{smc}}$ & سیگنال دودویی اعتبارسنجی صوری خروجی از \lr{UPPAAL-SMC} ($r_{\text{smc}} \in \{0, 1\}$، رابطه \ref{eq:r_smc_conjunction}) \\ \hline
+$\delta$ & حاشیه خطای مجاز برآورد احتمال در کران چرنوف-هوفدینگ (رابطه \ref{eq:chernoff_bound}) \\ \hline
+$N_{\text{sim}}$ & حداقل تعداد شبیه‌سازی‌های تصادفی مونت‌کارلو در \lr{UPPAAL-SMC} (رابطه \ref{eq:chernoff_bound}) \\ \hline
 $\eta$ & نرخ یادگیری شبکه عصبی بهینه‌ساز \lr{Adam} در جدول تنظیمات تجربی (جدول ۵-۴) \\ \hline
 $\epsilon$ & احتمال کاوش تصادفی در راهبرد \lr{$\epsilon$-greedy} \\ \hline
 $\mathcal{D}$ & بافر بازپخش تجربه عامل \\ \hline
@@ -194,6 +199,8 @@ $K$ & تعداد کل الزامات کیفی و ایمنی هم‌زمان \\ \
 \lr{SAS} & \lr{Self-Adaptive Systems} & سیستم‌های خودوفق \\ \hline
 \lr{MAPE-K} & \lr{Monitor, Analyze, Plan, Execute over Shared Knowledge} & حلقه مدیریت خودمختار \\ \hline
 \lr{UPPAAL-SMC} & \lr{UPPAAL Statistical Model Checker} & ابزار وارسی مدل آماری آپال \\ \hline
+\lr{STA} & \lr{Stochastic Timed Automata} & اتوماتای زمان‌دار تصادفی \\ \hline
+\lr{MITL} & \lr{Metric Interval Temporal Logic} & منطق زمانی بازه‌های متریک \\ \hline
 \lr{SMC} & \lr{Statistical Model Checking} & وارسی مدل آماری \\ \hline
 \lr{DQN} & \lr{Deep Q-Network} & شبکه $Q$ عمیق \\ \hline
 \lr{HER} & \lr{Hindsight Experience Replay} & بازپخش تجربه با نگاه به گذشته (هدف‌محور) \\ \hline

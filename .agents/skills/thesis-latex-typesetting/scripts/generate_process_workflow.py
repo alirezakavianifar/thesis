@@ -190,7 +190,7 @@ def create_process_workflow(output_path):
     # -------------------------------------------------------------
     draw_card(12.6, 4.25, 4.2, 1.25, c_purple_fill, c_purple_border)
     ax.text(12.6, 4.50, "UPPAAL-SMC Verification", ha='center', va='center', fontsize=9.0, fontweight='bold', color=c_purple_title)
-    ax.text(12.6, 4.05, r"Simulate $(s_t, a^*) \rightarrow r_{\mathrm{smc}} \in [0, 1]$", ha='center', va='center', fontsize=8.2, color=c_slate_dark)
+    ax.text(12.6, 4.05, r"Simulate $(s_t, a^*) \rightarrow r_{\mathrm{smc}} \in \{0, 1\}$", ha='center', va='center', fontsize=8.2, color=c_slate_dark)
 
     # Arrow Verifier -> Composite Reward Synthesizer
     ax.annotate('', xy=(17.4, 4.25), xytext=(14.72, 4.25),

@@ -182,8 +182,8 @@ def create_planner_internal(output_path):
     ax.text(cx2, 9.45, "UPPAAL-SMC VERIFIER", ha='center', va='center', fontsize=9.2, fontweight='bold', color=c_purple_title)
     ax.text(cx2, 8.90, "Parallel Background Thread\n$N_{\\mathrm{sim}} = 4{,}612$ via Chernoff Bound\nNon-blocking Execution",
             ha='center', va='center', fontsize=7.6, color=c_slate_dark, linespacing=1.3)
-    ax.text(cx2, 7.75, r"Returns $r_{\mathrm{smc}} = \mathbb{I}[\hat{P}(\mathrm{□}_{\leq T}\, \phi) \geq 1-\alpha] \in \{0, 1\}$",
-            ha='center', va='center', fontsize=7.6, fontweight='bold', color='#4C1D95')
+    ax.text(cx2, 7.75, r"Returns $r_{\mathrm{smc}} = \prod_j \mathbb{I}[\hat{P}(\mathrm{□}_{\leq T}\,\phi_j) \geq p_{\min,j}] \in \{0, 1\}$",
+            ha='center', va='center', fontsize=7.1, fontweight='bold', color='#4C1D95')
 
     # Arrow -> Composite Reward
     ax.annotate('', xy=(cx2, 6.15), xytext=(cx2, 7.35),

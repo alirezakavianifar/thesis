@@ -33,6 +33,18 @@ The term **سنتز** (*Synthesis*) possesses multiple distinct technical meanin
 - **`ترکیب‌بندی`** (*Composition / Choreography*): Structural arrangement of microservices, patterns, or architectural layers.
 - **`تلفیق`** (*Integration / Fusion*): Harmonious fusion of distinct paradigms (e.g., `تلفیق روش‌های صوری و یادگیری تقویتی`).
 
+### 2.3 «روش» vs «رویکرد» vs «معماری / چارچوب / الگو»
+These four levels are **strictly non-interchangeable** across the dissertation:
+- **`رویکرد`** (*Approach / Paradigm / Strategy Family*): Broad conceptual paradigms, research orientations, or taxonomy families grouping multiple concrete algorithms (e.g., `رویکرد سیستم‌های خودوفق`, `رویکردهای مبتنی بر یادگیری ماشین نظارت‌شده`, `رویکردهای مبتنی بر جستجوی برخط`, `رویکردهای پایه یادگیری تقویتی`, `رویکردهای ترکیبی متوالی`, `دو رویکرد اصلی مدل‌سازی`, `رویکرد ارزیابی و معیارهای تجربی`), plus the mandated safety-shielding paradigm **`رویکرد فیلتر ایمنی زمان اجرا`** (*Runtime Safety Shielding*).
+- **`روش`** (*Method / Concrete Algorithm*): Specific, operationalized algorithms, named techniques, or concrete benchmarked competitors/baselines (e.g., `روش \lr{RS-DRL}`, `روش‌های \mursdrl و \cmrsdrl`, `روش پایه \lr{$\epsilon$-greedy DQN}`, `روش‌های \lr{HER} و \lr{Soft HER}`, `روش \lr{PBRS}`, `روش \lr{DLASER+}`, `روش \lr{ML4EAS}`, `روش \lr{XDA-II}`, `روش جستجوی جامع`, `روش هولم-بونفرونی`). Never call named algorithms (`RS-DRL`, `MU-RS-DRL`, `CM-RS-DRL`, `Soft HER`, `$\epsilon$-greedy DQN`) `رویکرد`, and never attach `پایه‌ای`, `پایه`, `Foundational`, or `سطح نخست/اول` qualifiers to `RS-DRL`.
+- **`معماری` / `چارچوب` / `الگو`** (*Architecture / Framework / Pattern*): Specifically reserved per `terminology_dictionary.md` (rows 26–29, 45) for **`معماری دوسطحی \rsdrlplus`** (never `روش \rsdrlplus` or `رویکرد \rsdrlplus`), **`الگوهای معماری \sgos و \caepv`**, and the overarching **`چارچوب معماری دوسطحی`**. For collective references spanning both `روش \lr{RS-DRL}` and `معماری \rsdrlplus`, use **`راهکار دوسطحی` / `راهکارهای پیشنهادی`** (or `روش و معماری پیشنهادی`).
+
+### 2.4 «تبادل» vs «جابه‌جایی» vs «انتقال / گذار / موازنه»
+- **`تبادل`** (*Exchange / Atomic Swap*): Reserved for two-way data exchange interfaces (`رابط‌های تبادل داده`) and lock-free pointer swapping (`تبادل تجزیه‌ناپذیر اشاره‌گر` / `تبادل تجزیه‌ناپذیر اشاره‌گر وزن‌ها`). Never confuse pointer exchange with weight copying (`انتقال وزن‌ها`) or coordinate moves (`جابه‌جایی`).
+- **`جابه‌جایی`** (*Coordinate Move / Displacement*): Reserved for discrete $\pm 1$ steps along coordinate axes in the local search neighborhood (`جابه‌جایی ۱-گامی`, `جابه‌جایی‌های محلی`). Do not rotate interchangeably with `انحراف` (reserved for constraint/estimation deviations) or `حرکت`, and never use `جابه‌جایی` for statistical *Distribution Shift* (`تغییرات توزیع داده‌ها`).
+- **`انتقال` vs `گذار`** (*Transfer / Transmission / Markov Probability* vs *RL Experience Tuple*): Use `گذار` exclusively for RL experience tuples $(s, a, r, s')$ stored in replay buffers; reserve `انتقال` for Markov transition probability (`تابع احتمال انتقال حالت`), packet transmission (`انتقال پیام`), periodic target-network copying (`انتقال به شبکه هدف`), and cross-domain transfer (`انتقال بین‌دامنه‌ای`).
+- **`موازنه` vs `مصالحه`** (*Trade-off*): Standardize 100% on **`موازنه`** (`موازنه‌های مهندسی`, `منحنی موازنه پارتو`, `تحلیل موازنه`), eliminating `مصالحه` across all chapters.
+
 ---
 
 ## 3. Automated Arbitration Workflow with Academic MCPs

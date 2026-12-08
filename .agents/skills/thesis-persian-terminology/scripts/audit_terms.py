@@ -68,7 +68,9 @@ TERM_RULES = [
     (r"ت[اأ]خیر نوسانی|پرش زمانی(?:\s+ت[اأ]خیر)?", "نوسان تأخیر", "تأخیر نوسانی و پرش زمانی تأخیر banned; use نوسان تأخیر"),
     (r"روش‌های مرجع ایستا|پیکربندی مرجع ایستا", "پیکربندی ایستا / روش‌های مقایسه‌ای", "مرجع ایستا ambiguous with bibliography; use پیکربندی ایستا / روش‌های مقایسه‌ای"),
     (r"\bخط(?:وط)?[\s\u200c]+پایه\b", "روش‌های رقیب / روش‌های مقایسه‌ای / مبنای مقایسه", "خط پایه is a literal baseline calque; use روش‌های رقیب / مقایسه‌ای / مبنا"),
-    (r"نخ[- ]?امن", "ریسمان‌امن", "نخ‌امن banned; use ریسمان‌امن"),
+    (r"نخ[\s\u200c-]?امن", "ریسمان‌امن", "نخ‌امن banned; use ریسمان‌امن"),
+    (r"(?<![آ-ی\u200c])(?:تک|چند)[\s\u200c]*نخ(?:ی|[\u200c]*(?:ها|های|هایی))?(?![آ-ی\u200c])", "تک‌ریسمان / چندریسمانی", "Compound نخ banned for thread; use ریسمان / چندریسمانی"),
+    (r"(?<![آ-ی\u200c])نخ(?:ی|[\u200c]*(?:ها|های|هایی))?(?![آ-ی\u200c])", "ریسمان / ریسمان‌ها", "نخ banned for thread; use ریسمان"),
     (r"صف کاربری ناهمگام", "صف وظایف ناهمگام", "صف کاربری ناهمگام banned; use صف وظایف ناهمگام"),
     (r"مدیریت همزمانی بدون قفل", "کنترل همروندی بدون قفل", "مدیریت همزمانی بدون قفل avoided; use کنترل همروندی بدون قفل"),
     (r"مرجع عددی", "سناریوهای عددی مرجع / مثال‌های اجرایی عددی", "مرجع عددی ambiguous/inverted; use سناریوهای عددی مرجع"),
@@ -367,14 +369,29 @@ TERM_RULES = [
     (r"مؤلفه[\s\u200c]+(?:پایش|تحلیل|برنامه‌ریزی|برنامه‌ریز|اجرا|اعتبارسنجی[\s\u200c]+صوری)(?![آ-ی\u200c])", "واحد پایش / واحد تحلیل / واحد برنامه‌ریزی / برنامه‌ریز / واحد اجرا / واحد اعتبارسنجی صوری", "Avoid pleonastic مؤلفه before MAPE-K roles; use واحد or برنامه‌ریز"),
     (r"بخش[\s\u200c]+(?:پایش|تحلیل|برنامه‌ریزی|اجرا|اعتبارسنجی[\s\u200c]+صوری|یادگیری[\s\u200c]+(?:تقویتی|برخط))(?![آ-ی\u200c])", "واحد پایش / واحد تحلیل / واحد برنامه‌ریزی / واحد اجرا / واحد اعتبارسنجی صوری / واحد یادگیری", "Reserve بخش for document sections and non-architectural parts; use واحد for architectural/functional units"),
     (r"واحد[\s\u200c]+ارزیابی[\s\u200c]+صوری", "واحد اعتبارسنجی صوری", "Standardize formal verification unit as واحد اعتبارسنجی صوری"),
+    (r"معماری[\s\u200c]*های\s+پیشنهادی", "راهکارهای پیشنهادی / روش و معماری پیشنهادی", "Only RS-DRL+ is an architecture; use راهکارهای پیشنهادی or روش و معماری پیشنهادی for collective references"),
+    (r"(?<![آ-ی\u200c])مصالح[هە](?:[\u200c ]*(?:های|ی|ای))?(?![آ-ی\u200c])", "موازنه / موازنه‌های", "Standardize Trade-off 100% on موازنه across the thesis; avoid مصالحه"),
+    (r"تبادل\s+تجزی[هە][\u200c\s]?ناپذیر\s+وزن[\u200c\s]?ها", "تبادل تجزیه‌ناپذیر اشاره‌گر وزن‌ها", "The pointer is atomically swapped while weights are copied; specify اشاره‌گر"),
+    (r"تمامی\s+انتقال[\u200c\s]?ها", "تمامی گذارها", "RL experience tuples in replay buffers are گذارها, not انتقال‌ها"),
 ]
 
 # Rules evaluated against the unstripped LaTeX line (before \lr{...} stripping)
 RAW_LINE_RULES = [
     (r"چارچوب(?:\s+پایه‌ای|\s+پیشنهادی)?\s*\\lr\{RS-DRL\}", "روش \\lr{RS-DRL}", "RS-DRL is a method (روش), not a framework (چارچوب)"),
-    (r"(?:روش|چارچوب|الگوریتم|رویکرد|معماری)\s+پایه‌ای\s*\\lr\{RS-DRL\}|\\lr\{RS-DRL\}\s+پایه‌ای", "روش \\lr{RS-DRL} / روش سطح نخست \\lr{RS-DRL}", "Remove Foundational/پایه‌ای qualifier from RS-DRL"),
-    (r"(?<!-)\b[Ff]oundational\s+(?:Randomized\s+Reward-Shaped\s+DRL\s*\()?RS-DRL", "RS-DRL (method)", "Remove Foundational qualifier from RS-DRL in prose/tables"),
+    (r"(?:روش|چارچوب|الگوریتم|رویکرد|معماری)\s+پایه‌ای\s*\\lr\{RS-DRL\}|\\lr\{RS-DRL\}\s+پایه‌ای", "روش \\lr{RS-DRL}", "Remove Foundational/پایه‌ای qualifier from RS-DRL"),
+    (r"(?:روش\s+)?سطح\s+(?:نخست|اول)\s+\\lr\{RS-DRL\}|\\lr\{RS-DRL\}\s*\(?\s*سطح\s+(?:نخست|اول)\s*\)?", "روش \\lr{RS-DRL} / \\lr{RS-DRL}", "Refer to RS-DRL simply without attached tier qualifiers"),
+    (r"\b[Ff]oundational[-\s]+(?:Randomized\s+Reward-Shaped\s+DRL\s*\()?RS-DRL", "RS-DRL", "Remove Foundational qualifier from RS-DRL"),
+    (r"\bBaseline\s+RS-DRL\b", "RS-DRL", "Remove Baseline qualifier from RS-DRL"),
     (r"مدل\s+(?:\\lr\{RS-DRL\}|\\lr\{ML4EAS\}|\\lr\{DLASER\+\}|\\rsdrlplus)", "روش / الگوریتم ...", "Methods and algorithms (RS-DRL, ML4EAS, DLASER+) are روش, not مدل"),
+    (r"رویکرد(?:های)?\s+(?:\\lr\{RS-DRL\}|\\mursdrl|\\cmrsdrl)", "روش \\lr{RS-DRL} / روش‌های \\mursdrl و \\cmrsdrl", "Named algorithms (RS-DRL, MU-RS-DRL, CM-RS-DRL) are روش, not رویکرد"),
+    (r"رویکرد(?:\s+پایه)?\s+\\lr\{\$?\\epsilon\$-greedy\s+DQN\}", "روش پایه \\lr{$\\epsilon$-greedy DQN}", "Specific baseline DQN is a method (روش), not an overarching approach (رویکرد)"),
+    (r"رویکرد\s+بازپخش\s+تجربه", "روش / سازوکار بازپخش تجربه", "HER / Soft HER is a method/mechanism (روش/سازوکار), not an overarching approach (رویکرد)"),
+    (r"رویکرد\s+\\lr\{FEMOSAA\}", "چارچوب / روش \\lr{FEMOSAA}", "FEMOSAA is a specific named framework/method, not a generic approach (رویکرد)"),
+    (r"(?:روش|رویکرد)\s+\\rsdrlplus", "معماری دوسطحی \\rsdrlplus", "RS-DRL+ is a two-tier architecture (معماری), not a single method or approach"),
+    (r"(?:معماری(?:\s+پیشنهادی)?|الگوریتم(?:\s+پیشنهادی|\s+هسته‌ای)?|راهکار(?:\s+پیشنهادی)?)\s+\\lr\{RS-DRL\}", "روش \\lr{RS-DRL} / روش پیشنهادی \\lr{RS-DRL}", "Introduce RS-DRL as روش, not معماری/الگوریتم/راهکار"),
+    (r"فرآیند\s+خودوفقی\s+\\lr\{RS-DRL\}", "فرآیند خودوفقی روش \\lr{RS-DRL}", "Introduce RS-DRL as روش in UML workflow captions"),
+    (r"\\lr\{RS-DRL\s+پایه\}", "\\lr{RS-DRL}", "Avoid پایه inside \\lr{} for RS-DRL; simply use \\lr{RS-DRL}"),
+    (r"انتقال[\u200c\s]*های\s*\$\(s,\s*a", "گذارهای $(s, a", "RL experience tuples in replay buffers are گذارها, not انتقال‌ها"),
 ]
 
 COMPILED_RULES = [(re.compile(p), repl, desc) for p, repl, desc in TERM_RULES]
