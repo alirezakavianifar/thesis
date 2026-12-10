@@ -389,6 +389,7 @@ RAW_LINE_RULES = [
     (r"رویکرد\s+\\lr\{FEMOSAA\}", "چارچوب / روش \\lr{FEMOSAA}", "FEMOSAA is a specific named framework/method, not a generic approach (رویکرد)"),
     (r"(?:روش|رویکرد)\s+\\rsdrlplus", "معماری دوسطحی \\rsdrlplus", "RS-DRL+ is a two-tier architecture (معماری), not a single method or approach"),
     (r"(?:معماری(?:\s+پیشنهادی)?|الگوریتم(?:\s+پیشنهادی|\s+هسته‌ای)?|راهکار(?:\s+پیشنهادی)?)\s+\\lr\{RS-DRL\}", "روش \\lr{RS-DRL} / روش پیشنهادی \\lr{RS-DRL}", "Introduce RS-DRL as روش, not معماری/الگوریتم/راهکار"),
+    (r"الگو(?:\s+در\s+سطح\s+(?:نخست|اول))?\s*\(\\lr\{RS-DRL\}\)", "سازوکار در سطح نخست (روش \\lr{RS-DRL})", "Never frame RS-DRL parenthetically as الگو (pattern); always frame it as روش"),
     (r"فرآیند\s+خودوفقی\s+\\lr\{RS-DRL\}", "فرآیند خودوفقی روش \\lr{RS-DRL}", "Introduce RS-DRL as روش in UML workflow captions"),
     (r"\\lr\{RS-DRL\s+پایه\}", "\\lr{RS-DRL}", "Avoid پایه inside \\lr{} for RS-DRL; simply use \\lr{RS-DRL}"),
     (r"انتقال[\u200c\s]*های\s*\$\(s,\s*a", "گذارهای $(s, a", "RL experience tuples in replay buffers are گذارها, not انتقال‌ها"),

@@ -44,7 +44,7 @@ def create_planner_internal(output_path):
         ax.add_patch(box)
 
     # Title
-    ax.text(11.0, 15.05, "RS-DRL Planner Three-Path Concurrency & Internal Architecture",
+    ax.text(11.0, 15.05, "RS-DRL Method Planner: Three-Path Concurrency & Internal Structure",
             ha='center', va='center', fontsize=14.0, fontweight='bold', color=c_slate_dark)
 
     # -------------------------------------------------------------

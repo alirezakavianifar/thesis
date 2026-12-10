@@ -9,7 +9,7 @@ def generate_figure_rq1_success_rate():
         'RS-DRL+\n(Ours)',
         'MU-RS-DRL\n(Ours)',
         'CM-RS-DRL\n(Ours)',
-        'Foundational\nRS-DRL',
+        'RS-DRL',
         'Baseline\nDQN',
         'Shielded\nRS-DRL',
         'XDA-II\n(SHAP/PFI)',

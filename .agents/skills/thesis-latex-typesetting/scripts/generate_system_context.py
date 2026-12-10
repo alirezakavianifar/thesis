@@ -49,7 +49,7 @@ def create_system_context(output_path):
     # -------------------------------------------------------------
     # 0. Title Banner
     # -------------------------------------------------------------
-    ax.text(10.0, 14.1, "RS-DRL System Context & Architectural Boundaries",
+    ax.text(10.0, 14.1, "RS-DRL Method: System Context & Architectural Boundaries",
             ha='center', va='center', fontsize=14.5, fontweight='bold', color=c_slate_dark)
 
     # -------------------------------------------------------------

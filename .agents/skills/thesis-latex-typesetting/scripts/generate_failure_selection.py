@@ -40,8 +40,8 @@ def create_failure_selection(output_path):
         p_vals = calc_p_reshape(n_sat, d_val)
         ax1.plot(n_sat, p_vals, fmt, color=col, label=lbl, linewidth=2.2, markersize=5.5)
 
-    # Baseline RS-DRL constant rho = 0.30
-    ax1.axhline(0.30, color='#DC2626', linestyle='--', linewidth=2.0, label=r'Baseline RS-DRL ($\rho = 0.30$)')
+    # RS-DRL constant rho = 0.30
+    ax1.axhline(0.30, color='#DC2626', linestyle='--', linewidth=2.0, label=r'RS-DRL ($\rho = 0.30$)')
     ax1.axhspan(0.28, 0.32, color='#DC2626', alpha=0.15)
 
     # Ceiling rho_base = 0.65
@@ -84,7 +84,7 @@ def create_failure_selection(output_path):
     ax2.plot(u_vals, r_mu, color='#059669', linewidth=2.8,
              label=r"MU-RS-DRL Adaptive Target $\tilde{r}_{\mathrm{opt}}(s, a)$")
     ax2.plot(u_vals, r_rs, color='#DC2626', linestyle='--', linewidth=2.4,
-             label=r"Baseline RS-DRL (Fixed $\tilde{r}_{\mathrm{opt}} = 1.0$)")
+             label=r"RS-DRL (Fixed $\tilde{r}_{\mathrm{opt}} = 1.0$)")
 
     ax2.set_title("Utility-Driven Target Reshaping",
                   fontsize=12.0, fontweight='bold', color=c_slate_dark, pad=12)

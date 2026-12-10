@@ -195,9 +195,9 @@ def create_method_taxonomy(output_path):
     )
     ax.text(x_col1, 10.82, dqn_text, ha='center', va='center', fontsize=6.8, color=c_slate_dark, linespacing=1.2)
 
-    # Card 2: Foundational RS-DRL (x = 18.6, y = 10.95, width 5.30, height 1.35)
+    # Card 2: RS-DRL Method (Tier 1) (x = 18.6, y = 10.95, width 5.30, height 1.35)
     draw_card(x_col2, 10.95, w_card_r, 1.35, c_blue_fill, c_blue_border)
-    ax.text(x_col2, 11.45, "Foundational RS-DRL (Prior Art)", ha='center', va='center', fontsize=8.4, fontweight='bold', color=c_blue_title)
+    ax.text(x_col2, 11.45, "RS-DRL Method (Tier 1)", ha='center', va='center', fontsize=8.4, fontweight='bold', color=c_blue_title)
     rsdrl_text = (
         r"• Uniform Bernoulli failure replacement with fixed probability $\rho = 0.30$" "\n"
         r"• Static optimistic reward ($\tilde{r}_{\mathrm{opt}} = 1.0$), blind to severity/utility" "\n"
