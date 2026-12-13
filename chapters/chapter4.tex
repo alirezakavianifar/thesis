@@ -464,7 +464,7 @@ N_{\text{sim}} \geq \frac{\ln(2/\alpha)}{2\delta^2}
 \begin{figure*}[t]
 \centering
 \includegraphics[width=0.95\textwidth]{figures/fig_system_architecture.pdf}
-\caption{نمای کلان معماری دوسطحی \rsdrlplus: خط لوله آموزش غیربرخط با شکل‌دهی پاداش حساس به حاشیه در سطح پایین (الگوی \sgos)، و حلقه کنترلی \lr{MAPE-K} مجهز به برنامه‌ریز سلسله‌مراتبی سه‌مرحله‌ای \pgalr در سطح برخط (الگوی \caepv) برای کنترل خودگردان سیستم‌های فیزیکی-سایبری و توزیع‌شده (قراردادهای مستقل از دامنه در جدول \ref{tab:pattern_contracts_vs_instantiations} ارائه شده‌اند).}
+\caption[نمای کلان معماری دوسطحی \rsdrlplus]{نمای کلان معماری دوسطحی \rsdrlplus: خط لوله آموزش غیربرخط با شکل‌دهی پاداش حساس به حاشیه در سطح پایین (الگوی \sgos)، و حلقه کنترلی \lr{MAPE-K} مجهز به برنامه‌ریز سلسله‌مراتبی سه‌مرحله‌ای \pgalr در سطح برخط (الگوی \caepv) شامل انتخاب هرزمانی با تابع هدف مشروط به ریسک ($\mathcal{J}_{\text{gate}}$) تحت کران زمانی $T_{\max}$ (قراردادهای مستقل از دامنه در جدول \ref{tab:pattern_contracts_vs_instantiations} ارائه شده‌اند).}
 \label{fig:rsdrl_plus_system_architecture}
 \end{figure*}
 
@@ -626,7 +626,7 @@ r_{\text{safe}}(s, a) &= 1.0 + \lambda_{\text{margin}} \bar{\mathcal{B}}(s, a) +
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.80\linewidth]{figures/fig_decision_hierarchy_flowchart.pdf}
-\caption[نمودار جریان سلسله‌مراتب تصمیم‌گیری سازوکار \pgalr]{نمودار جریان سلسله‌مراتب تصمیم‌گیری سازوکار \pgalr: پیشنهاد مستقیم سیاست در مرحله ۱ با استنتاج در زمان ثابت $\mathcal{O}(1)$، دروازه تنش مرحله ۲، پالایش محلی ۱-گام مرحله ۳ و سازوکار پشتیبان حداکثرسازی حاشیه.}
+\caption[نمودار جریان سلسله‌مراتب تصمیم‌گیری سازوکار \pgalr]{نمودار جریان سلسله‌مراتب تصمیم‌گیری سازوکار \pgalr: پیشنهاد مستقیم سیاست در مرحله ۱ با استنتاج در زمان ثابت $\mathcal{O}(1)$، دروازه اعتبارسنجی حاشیه ایمنی و ریسک مرحله ۲، پالایش محلی هرزمانی ۱-گام مرحله ۳ با تابع هدف مشروط به ریسک ($\mathcal{J}_{\text{gate}}$) تحت کران زمانی $T_{\max}$ و سازوکار پشتیبان حداکثرسازی حاشیه.}
 \label{fig:decision_hierarchy_flowchart}
 \end{figure}
 
@@ -680,15 +680,15 @@ N_{\text{eval}} \le (2m + 1) \cdot K
 
 \subsection{قاعده انتخاب محافظت‌شده و اثبات گزاره ۲ (حفظ ایمنی در پالایش و کران خطای ناشی از شکاف واقعیت)}
 
-گزینه وفقی نهایی $a^*$ بر اساس قاعده محافظت‌شده زیر انتخاب می‌شود:
+کاندیداهای مجموعه $\mathcal{N}(a_0)$ بر اساس ترتیب نزولی شاخص اهمیت $\mathcal{I}_{\text{XAI}}(j)$ مرتب می‌شوند تا در صورت قطع هرزمانی در سقف بودجه $T_{\max}$، نخست اهرم‌های اصلی ایمنی روی زیرمجموعه ارزیابی‌شده $\mathcal{N}_t \subseteq \mathcal{N}(a_0)$ بررسی شوند. بر این اساس، گزینه وفقی نهایی $a^*$ بر مبنای قاعده محافظت‌شده و مشروط به ریسک زیر انتخاب می‌شود:
 \begin{equation}
 \label{eq:alr_selection}
 a^* = \begin{cases}
-\displaystyle\arg\max_{a \in \mathcal{N}_{\text{sat}}(s, a_0)} \mathcal{J}(s, a), & \text{if } \mathcal{N}_{\text{sat}}(s, a_0) \neq \emptyset, \\[8pt]
+\displaystyle\arg\max_{a \in \mathcal{N}_{\text{sat}}(s, a_0)} \mathcal{J}_{\text{gate}}(s, a), & \text{if } \mathcal{N}_{\text{sat}}(s, a_0) \neq \emptyset, \\[8pt]
 \displaystyle\arg\max_{a \in \mathcal{N}(a_0)} \sum_{k=0}^{K-1} \big( M_k(s, a) - \tau_k \big), & \text{otherwise},
 \end{cases}
 \end{equation}
-در این معادله، $\mathcal{J}(s, a) = u(a) + \lambda_{\text{tie}}\bar{\Delta}(s, a)$ تابع مطلوبیت و $\lambda_{\text{tie}} = 0.05$ ضریب گره‌گشایی تساوی حاشیه\LTRfootnote{Margin Tie-breaker Coefficient} است. میانگین حاشیه ارضای قیود در مدل جانشین به صورت $\bar{\Delta}(s, a) \triangleq \allowbreak \frac{1}{K}\sum_{k=0}^{K-1}(M_k(s, a) - \tau_k)$ و متناظر فیزیکی واقعی آن با $\bar{\Delta}^*(s, a) \triangleq \allowbreak \frac{1}{K}\sum_{k=0}^{K-1}(M_k^*(s, a) - \tau_k)$ تعریف می‌شوند. همچنین، $\mathcal{N}_{\text{sat}}(s, a_0) \triangleq \allowbreak \{a \in \mathcal{N}(a_0) \mid \Delta_{\min}(s, a) \ge 0\}$ مجموعه همسایگان سازگار با تمامی قیود جانشین است.
+در این معادله، $\bar{\Delta}(s, a) \triangleq \allowbreak \frac{1}{K}\sum_{k=0}^{K-1}(M_k(s, a) - \tau_k)$ میانگین حاشیه ارضای قیود در مدل جانشین، $\bar{\Delta}^*(s, a) \triangleq \allowbreak \frac{1}{K}\sum_{k=0}^{K-1}(M_k^*(s, a) - \tau_k)$ متناظر فیزیکی واقعی آن، $\lambda_{\text{tie}} = 0.05$ ضریب گره‌گشایی تساوی حاشیه\LTRfootnote{Margin Tie-breaker Coefficient}، و $\mathcal{N}_{\text{sat}}(s, a_0) \triangleq \allowbreak \{a \in \mathcal{N}(a_0) \mid \Delta_{\min}(s, a) \ge 0\}$ مجموعه همسایگان سازگار با تمامی قیود جانشین است. تابع هدف مشروط به ریسک $\mathcal{J}_{\text{gate}}(s, a)$ دو حالت عملیاتی را متمایز می‌کند: هنگامی که پیشنهاد پایه سازگار است ($a_0 \in \mathcal{N}_{\text{sat}}$) و پالایش صرفاً به دلیل ریسک بالای محیطی ($\mathcal{E}(of) > \epsilon_{\text{threshold}}$) فعال می‌شود، تابع $\mathcal{J}_{\text{gate}}(s, a) = \bar{\Delta}(s, a) + \lambda_{\text{tie}} u(a)$ حاشیه ایمنی مازاد را برای تنظیم دفاعی در اولویت قرار می‌دهد؛ در مقابل، هنگامی که $a_0$ آستانه‌ای را نقض کند، تابع $\mathcal{J}_{\text{gate}}(s, a) = \mathcal{J}(s, a) = u(a) + \lambda_{\text{tie}}\bar{\Delta}(s, a)$ مطلوبیت مأموریت را در میان همسایگان سازگار بیشینه می‌کند.
 
 \begin{proposition}[حفظ ایمنی و مطلوبیت در فضای جانشین و کران‌دار بودن افت فیزیکی در مواجهه با شکاف واقعیت]
 \label{prop:safety_preservation}
@@ -697,13 +697,13 @@ a^* = \begin{cases}
 \label{eq:app_invariant3_formal}
 \mathbb{I}_{\text{sat}}(s, a^*) \ge \mathbb{I}_{\text{sat}}(s, a_0)
 \end{equation}
-اگر پیشنهاد پایه سازگار باشد ($\mathbb{I}_{\text{sat}}(s, a_0) = 1$)، آنگاه $\mathbb{I}_{\text{sat}}(s, a^*) = 1$ و $\Delta_{\min}(s, a^*) \ge 0$ برقرار می‌ماند و بر اساس رابطه~\ref{eq:alr_selection}، تابع مطلوبیت نیز کاهش نمی‌یابد؛ یعنی $\mathcal{J}(s, a^*) \ge \mathcal{J}(s, a_0)$ برقرار است.
+اگر پیشنهاد پایه سازگار باشد ($\mathbb{I}_{\text{sat}}(s, a_0) = 1$)، آنگاه $\mathbb{I}_{\text{sat}}(s, a^*) = 1$ و $\Delta_{\min}(s, a^*) \ge 0$ برقرار می‌ماند و بر اساس رابطه~\ref{eq:alr_selection}، تابع هدف مشروط به ریسک نیز کاهش نمی‌یابد؛ یعنی $\mathcal{J}_{\text{gate}}(s, a^*) \ge \mathcal{J}_{\text{gate}}(s, a_0)$ برقرار است.
 
 همچنین، فرض کنید خطای تقریب مدل‌های جانشین نسبت به دینامیک واقعی سیستم فیزیکی کران یکنواخت $\sup_{s, a, k} |M_k(s, a) - M^*_k(s, a)| \le \epsilon_k \le \epsilon_{\max}$ داشته باشد، که در آن $M^*_k$ مقدار واقعی شاخص قید در دینامیک پیوسته سیستم است. در این صورت، ویژگی‌های تضمینی زیر برقرار می‌شوند:
 \begin{enumerate}
-    \item \textbf{در صورت سازگاری پیشنهاد پایه ($a_0 \in \mathcal{N}_{\text{sat}}(s, a_0)$):} نقض احتمالی ایمنی فیزیکی حقیقی به سقف خطای واسنجی مدل‌های جانشین محدود می‌شود ($\Delta^*_{\min}(s, a^*) \ge -\epsilon_{\max}$) و افت مطلوبیت واقعی سیستم از کران زیر بیشتر نخواهد شد:
+    \item \textbf{در صورت سازگاری پیشنهاد پایه ($a_0 \in \mathcal{N}_{\text{sat}}(s, a_0)$):} نقض احتمالی ایمنی فیزیکی حقیقی به سقف خطای واسنجی مدل‌های جانشین محدود می‌شود ($\Delta^*_{\min}(s, a^*) \ge -\epsilon_{\max}$). همچنین در حالت فعال‌سازی دفاعی ($\mathcal{E}(of) > \epsilon_{\text{threshold}}$)، افت تابع هدف واقعی به $\mathcal{J}_{\text{gate}}^*(s, a^*) \ge \allowbreak \mathcal{J}_{\text{gate}}^*(s, a_0) - 2\epsilon_{\max}$ محدود می‌ماند و در تابع مطلوبیت‌محور $\mathcal{J}^*(s, a) = u(a) + \lambda_{\text{tie}}\bar{\Delta}^*(s, a)$ کران افت برابر با $2\lambda_{\text{tie}}\epsilon_{\max}$ است:
     \begin{equation}
-    \mathcal{J}^*(s, a^*) \ge \mathcal{J}^*(s, a_0) - 2\lambda_{\text{tie}}\epsilon_{\max}
+    \mathcal{J}_{\text{gate}}^*(s, a^*) \ge \mathcal{J}_{\text{gate}}^*(s, a_0) - 2\epsilon_{\max}, \qquad \mathcal{J}^*(s, a^*) \ge \mathcal{J}^*(s, a_0) - 2\lambda_{\text{tie}}\epsilon_{\max}
     \end{equation}
     \item \textbf{در صورت ناسازگاری پیشنهاد پایه اما وجود کاندیدای سازگار ($a_0 \notin \mathcal{N}_{\text{sat}}(s, a_0)$ و $\mathcal{N}_{\text{sat}}(s, a_0) \neq \emptyset$):} اقدام برگزیده $a^*$ نقض قید را در فضای مدل جانشین به طور قطعی برطرف می‌کند ($\Delta_{\min}(s, a^*) \ge 0$) و کران ایمنی فیزیکی حقیقی $\Delta^*_{\min}(s, a^*) \ge -\epsilon_{\max}$ را برقرار می‌سازد. بر این اساس، در انحرافات حاد ($\Delta_{\min}(s, a_0) < -2\epsilon_{\max}$)، ارتقای قطعی ایمنی فیزیکی نسبت به پیشنهاد پایه تضمین می‌شود.
     \item \textbf{در صورت عدم وجود کاندیدای سازگار ($\mathcal{N}_{\text{sat}}(s, a_0) = \emptyset$):} میانگین حاشیه فیزیکی حقیقی در شاخه پشتیبان\LTRfootnote{Fallback Branch} نامساوی زیر را تضمین می‌کند:
@@ -719,7 +719,10 @@ a^* = \begin{cases}
     \item \textbf{لم شمول پیشنهاد پایه:} طبق تعریف همسایگی در معادله \ref{eq:xai_neighborhood}، با قرار دادن گام انحراف صفر ($[a]_j = [a_0]_j$)، نقطه مبدأ $a_0$ همواره در همسایگی قرار دارد و $a_0 \in \mathcal{N}(a_0)$ برقرار است.
     
     \item \textbf{حالت اول: پیشنهاد پایه سازگار با جانشین است ($\mathbb{I}_{\text{sat}}(s, a_0) = 1$):}
-    اگر $a_0$ از دروازه تنش محیطی عبور کند ($\mathcal{E}(of) \le \epsilon_{\text{threshold}}$)، مسیر سریع محاسباتی بدون تغییر $a^* = a_0$ را اجرا می‌کند و معادله \ref{eq:app_invariant3_formal} با تساوی برقرار می‌شود. اگر پالایش مرحله ۳ به دلیل تنش محیطی فعال شود، چون $a_0 \in \mathcal{N}_{\text{sat}}(s, a_0)$ است، مجموعه کاندیداهای سازگار ناتهی بوده و شرط $\mathcal{N}_{\text{sat}}(s, a_0) \neq \emptyset$ برقرار می‌شود. طبق شاخه اول معادله \ref{eq:alr_selection}، بهینه‌سازی تنها بر روی $\mathcal{N}_{\text{sat}}(s, a_0)$ انجام می‌شود؛ بنابراین $\mathbb{I}_{\text{sat}}(s, a^*) = 1 \ge \mathbb{I}_{\text{sat}}(s, a_0)$ و $\Delta_{\min}(s, a^*) \ge 0$ تضمین می‌شوند. همچنین به سبب بیشینه‌سازی $\mathcal{J}$ بر این مجموعه، $\mathcal{J}(s, a^*) = \max_{a \in \mathcal{N}_{\text{sat}}(s, a_0)} \mathcal{J}(s, a) \ge \mathcal{J}(s, a_0)$ برقرار است.
+    اگر $a_0$ از دروازه تنش محیطی عبور کند ($\mathcal{E}(of) \le \epsilon_{\text{threshold}}$)، مسیر سریع محاسباتی بدون تغییر $a^* = a_0$ را اجرا می‌کند و معادله \ref{eq:app_invariant3_formal} با تساوی برقرار می‌شود. اگر پالایش مرحله ۳ به دلیل تنش محیطی فعال شود ($\mathcal{E}(of) > \epsilon_{\text{threshold}}$)، چون $a_0 \in \mathcal{N}_{\text{sat}}(s, a_0)$ است، مجموعه کاندیداهای سازگار ناتهی بوده و شرط $\mathcal{N}_{\text{sat}}(s, a_0) \neq \emptyset$ برقرار می‌شود. طبق شاخه اول معادله \ref{eq:alr_selection}، بهینه‌سازی تنها بر روی $\mathcal{N}_{\text{sat}}(s, a_0)$ انجام می‌شود؛ بنابراین $\mathbb{I}_{\text{sat}}(s, a^*) = 1 \ge \mathbb{I}_{\text{sat}}(s, a_0)$ و $\Delta_{\min}(s, a^*) \ge 0$ تضمین می‌شوند. همچنین به سبب بیشینه‌سازی $\mathcal{J}_{\text{gate}}$ بر این مجموعه، نامساوی زیر برقرار است:
+    \[
+    \mathcal{J}_{\text{gate}}(s, a^*) = \max_{a \in \mathcal{N}_{\text{sat}}(s, a_0)} \mathcal{J}_{\text{gate}}(s, a) \ge \mathcal{J}_{\text{gate}}(s, a_0)
+    \]
     
     \item \textbf{حالت دوم: پیشنهاد پایه ناسازگار است ($\mathbb{I}_{\text{sat}}(s, a_0) = 0$):}
     اگر دست‌کم یک کاندید در $\mathcal{N}(a_0)$ تمام قیدهای جانشین را برآورده کند، $\mathcal{N}_{\text{sat}}(s, a_0) \neq \emptyset$ می‌شود و گزینه سازگار برگزیده خواهد شد که به بهبود اکید ایمنی می‌انجامد و در آن $\mathbb{I}_{\text{sat}}(s, a^*) = 1 > 0$ برقرار است. در غیر این صورت ($\mathcal{N}_{\text{sat}}(s, a_0) = \emptyset$)، قاعده پشتیبان مجموع حاشیه‌ها $\sum (M_k - \tau_k)$ (یا معادل آن، میانگین حاشیه $\bar{\Delta}$) را روی $\mathcal{N}(a_0)$ بیشینه می‌کند. از آنجا که طبق لم ۱، نقطه $a_0 \in \mathcal{N}(a_0)$ است، لزوماً $\bar{\Delta}(s, a^*) \ge \bar{\Delta}(s, a_0)$ به دست می‌آید.
@@ -749,7 +752,7 @@ a^* = \begin{cases}
     \end{equation}
     با ترکیب دو نامساوی فوق، رابطه اکید $\Delta^*_{\min}(s, a^*) \ge -\epsilon_{\max} > \Delta^*_{\min}(s, a_0)$ حاصل شده و بهبود قطعی ایمنی فیزیکی اثبات می‌شود.
     
-    همچنین در صورت سازگاری $a_0$، بهینه‌سازی شرط $\mathcal{J}(s, a^*) \ge \mathcal{J}(s, a_0)$ را تضمین می‌کند. با تعریف تابع هدف در دینامیک فیزیکی واقعی به صورت $\mathcal{J}^*(s, a) = u(a) + \lambda_{\text{tie}}\bar{\Delta}^*(s, a)$، خطای برآورد برابر است با:
+    همچنین در صورت سازگاری $a_0$ و فعال‌سازی دفاعی ($\mathcal{E}(of) > \epsilon_{\text{threshold}}$)، بهینه‌سازی شرط $\mathcal{J}_{\text{gate}}(s, a^*) \ge \mathcal{J}_{\text{gate}}(s, a_0)$ را تضمین می‌کند. با تعریف تابع هدف متناظر در دینامیک فیزیکی واقعی به صورت $\mathcal{J}_{\text{gate}}^*(s, a) = \bar{\Delta}^*(s, a) + \lambda_{\text{tie}} u(a)$، خطای برآورد برابر است با $|\mathcal{J}_{\text{gate}}(s, a) - \mathcal{J}_{\text{gate}}^*(s, a)| = \allowbreak |\bar{\Delta}(s, a) - \bar{\Delta}^*(s, a)| \le \epsilon_{\max}$؛ با اعمال نامساوی مثلثی، کران $\mathcal{J}_{\text{gate}}^*(s, a^*) \ge \allowbreak \mathcal{J}_{\text{gate}}^*(s, a_0) - 2\epsilon_{\max}$ به دست می‌آید. به طور مشابه، برای تابع هدف مطلوبیت‌محور در دینامیک فیزیکی واقعی $\mathcal{J}^*(s, a) = u(a) + \lambda_{\text{tie}}\bar{\Delta}^*(s, a)$، خطای برآورد برابر است با:
     \begin{equation}
     \label{eq:proof_utility_err_bound}
     |\mathcal{J}(s, a) - \mathcal{J}^*(s, a)| = \lambda_{\text{tie}} |\bar{\Delta}(s, a) - \bar{\Delta}^*(s, a)| \le \lambda_{\text{tie}}\epsilon_{\max}
@@ -824,15 +827,16 @@ a^* = \begin{cases}
   \STATE \textbf{return} $a^* \leftarrow a_0$ \COMMENT{Fast Path: nominal proposal verified compliant}
 \ENDIF
 \STATE \textbf{Stage 3: Policy-Guided Anytime Local Refinement (PG-ALR)}
-\STATE Construct 1-hop sensitivity neighborhood $\mathcal{N}(a_0)$ along pre-extracted Top-$m$ dimensions ($|\mathcal{N}| \le 2m+1$)
-\STATE Evaluate candidate tensor across surrogates $\mathbf{P}(a) = [M_0(s, a), \dots, M_{K-1}(s, a)]$
-\STATE Identify compliant set $\mathcal{N}_{\text{sat}} \leftarrow \{a \in \mathcal{N}(a_0) \mid \Delta_{\min}(s, a) \ge 0\}$
-\IF{$\mathcal{N}_{\text{sat}} \neq \emptyset$}
-  \STATE $a^* \leftarrow \arg\max_{a \in \mathcal{N}_{\text{sat}}} \mathcal{J}(s, a)$ \COMMENT{Compliant branch: maximize utility with margin tie-breaker}
-\ELSE
-  \STATE $a^* \leftarrow \arg\max_{a \in \mathcal{N}(a_0)} \sum_{k=0}^{K-1} (M_k(s, a) - \tau_k)$ \COMMENT{Fallback branch: maximize cumulative surrogate margin}
-\ENDIF
-\STATE \textbf{return} $a^*$ \COMMENT{Bounded anytime execution satisfying deadline}
+\STATE Construct 1-hop neighborhood $\mathcal{N}(a_0)$ ordered by descending $\mathcal{I}_{\text{XAI}}(j)$ ($|\mathcal{N}| \le 2m+1$)
+\STATE Initialize $\mathcal{N}_t \leftarrow \{a_0\}$, $a_{\text{best}} \leftarrow a_0$
+\FOR{each $a \in \mathcal{N}(a_0) \setminus \{a_0\}$}
+  \IF{elapsed time $\ge T_{\max}$}
+    \STATE \textbf{return} $a_{\text{best}}$ \COMMENT{Anytime early-stop fallback}
+  \ENDIF
+  \STATE Evaluate surrogates $\mathbf{P}(a) = [M_0(s, a), \dots, M_{K-1}(s, a)]$; $\mathcal{N}_t \leftarrow \mathcal{N}_t \cup \{a\}$
+  \STATE Update $a_{\text{best}}$ over $\mathcal{N}_t$ via risk-gated rule Eq.~(\ref{eq:alr_selection}) ($\mathcal{J}_{\text{gate}}$ or fallback)
+\ENDFOR
+\STATE \textbf{return} $a^* \leftarrow a_{\text{best}}$ \COMMENT{Bounded anytime execution satisfying deadline}
 \end{algorithmic}
 \end{latin}
 \end{algorithm}

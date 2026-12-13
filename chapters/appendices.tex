@@ -139,7 +139,7 @@
 
 جریان تصمیم‌گیری در برنامه‌ریز دوسطحی بر پایه سازوکار کنترلی زیر عمل می‌کند:
 
-\paragraph{مسیر سریع:} بردار حالت $s$ مستقیماً به ورودی شبکه عصبی \lr{DQN} اعمال شده و اقدام اولیه سیاست $a_0 = \arg\max_{a} Q(s, a)$ در مسیر سریع با میانه تأخیر $0.485\,\text{ms}$ محاسبه می‌گردد.
+\paragraph{مسیر سریع:} بردار حالت $s$ مستقیماً به ورودی شبکه عصبی \lr{DQN} اعمال شده و اقدام اولیه سیاست $a_0 = \arg\max_{a} Q(s, a)$ در مسیر سریع با میانه تأخیر زیر میلی‌ثانیه‌ای ($0.14\,\text{ms}$ کامپایل‌شده) محاسبه می‌شود.
 
 \paragraph{دروازه ارزیابی تنش:} اقدام اولیه $a_0$ توسط دروازه ارزیابی تنش بر پایه مدل‌های جانشین سبک‌وزن ارزیابی می‌شود. چنانچه تمامی قیود برآورده شوند، اقدام $a_0$ بدون ورود به گام پالایش صادر می‌گردد.
 
@@ -280,14 +280,16 @@ s_t = \big\langle &E = [0.3,\, 0.3,\, 0.25,\, 0.25], \\
 \IF{$\Delta_{\min}(s_t, a_0) \ge 0$ \textbf{and} $\mathcal{E}(of_t) \le \epsilon_{\text{threshold}}$}
     \RETURN $a_0$ \COMMENT{Accept via Fast Path without refinement latency}
 \ENDIF
-\STATE \textbf{Stage 3 (PG-ALR 1-Hop Refinement):} Generate $\mathcal{N}(a_0)$ along pre-extracted $\text{Top-}m(\mathcal{I}_{\text{XAI}})$ via Eq.~(\ref{eq:xai_neighborhood}) \COMMENT{$|\mathcal{N}(a_0)| \le 2m + 1$}
-\STATE Evaluate vectorized surrogate compliance $\mathcal{N}_{\text{sat}}(s_t, a_0) = \{ a \in \mathcal{N}(a_0) \mid \Delta_{\min}(s_t, a) \ge 0 \}$ within budget $T_{\text{budget}} - \delta_{\text{guard}}$
-\IF{$\mathcal{N}_{\text{sat}}(s_t, a_0) \neq \emptyset$}
-    \STATE $a^* \leftarrow \arg\max_{a \in \mathcal{N}_{\text{sat}}(s_t, a_0)} \left[ u(a) + \lambda_{\text{tie}} \bar{\Delta}(s_t, a) \right]$ \COMMENT{Maximize operational utility with tie-breaker}
-\ELSE
-    \STATE $a^* \leftarrow \arg\max_{a \in \mathcal{N}(a_0)} \sum_{k=0}^{K-1} (M_k(s_t, a) - \tau_k)$ \COMMENT{Margin-maximizing safety fallback}
-\ENDIF
-\RETURN $a^*$ \COMMENT{Verified adaptation guaranteed by Proposition~2 (Prop.~\ref{prop:safety_preservation})}
+\STATE \textbf{Stage 3 (PG-ALR 1-Hop Refinement):} Generate $\mathcal{N}(a_0)$ ordered by descending $\mathcal{I}_{\text{XAI}}(j)$ along pre-extracted $\text{Top-}m(\mathcal{I}_{\text{XAI}})$ via Eq.~(\ref{eq:xai_neighborhood}) \COMMENT{$|\mathcal{N}(a_0)| \le 2m + 1$}
+\STATE Initialize $\mathcal{N}_t \leftarrow \{a_0\}$, $a_{\text{best}} \leftarrow a_0$
+\FOR{each $a \in \mathcal{N}(a_0) \setminus \{a_0\}$}
+    \IF{$\text{CurrentTime}() - t_{\text{start}} \ge T_{\max}$}
+        \RETURN $a_{\text{best}}$ \COMMENT{Anytime early-stop fallback within budget $T_{\max}$}
+    \ENDIF
+    \STATE Evaluate surrogates $\mathbf{P}(a) = [M_0(s_t, a), \dots, M_{K-1}(s_t, a)]$; $\mathcal{N}_t \leftarrow \mathcal{N}_t \cup \{a\}$
+    \STATE Update $a_{\text{best}}$ over $\mathcal{N}_{\text{sat},t} = \{a' \in \mathcal{N}_t \mid \Delta_{\min}(s_t, a') \ge 0\}$ by maximizing risk-gated $\mathcal{J}_{\text{gate}}(s_t, a')$ (or $\sum_k (M_k - \tau_k)$ fallback if $\mathcal{N}_{\text{sat},t} = \emptyset$)
+\ENDFOR
+\RETURN $a^* \leftarrow a_{\text{best}}$ \COMMENT{Verified adaptation guaranteed by Proposition~2 (Prop.~\ref{prop:safety_preservation})}
 \end{algorithmic}
 \end{latin}
 \end{algorithm}
@@ -323,9 +325,9 @@ s_t = \big\langle &E = [0.3,\, 0.3,\, 0.25,\, 0.25], \\
 اندازه دسته آموزش ($B$) & $64$ ($256$ در آزمون هم‌روندی) & تعداد نمونه‌های واکشی‌شده در هر به‌روزرسانی گرادیان \\ \hline
 ظرفیت بافر بازپخش ($N$) & ظرفیت کل $10^5$ / $30{,}000$ (\lr{DARTSim}) / $20{,}000$ (\lr{DeltaIoT}) & زیرمجموعه برگزیده $30{,}000$ گذار با حفظ نسبت کلاس‌ها از $50{,}000$ گذار ثبت‌شده (با نرخ شکست $90.98\%$) \\ \hline
 دوره همگام‌سازی شبکه هدف ($C$) & $500$ (\lr{DARTSim}) / $200$ (\lr{DeltaIoT}) & همگام‌سازی سخت دوره‌ای ($\tau_{\text{soft}}=1.0$ در پولییاک) \\ \hline
-پارامترهای شکل‌دهی (\sgos) & $\rho = 0.30$، $\rho_{\text{base}} = 0.65$، $\alpha = 2.0$، $\sigma_\Delta = 0.05$، $\beta = 1.5$، $\gamma_u = 0.40$ & نرخ شکل‌دهی پایه و فراپارامترهای حاشیه بازیابی و مشوق مطلوبیت ($r_{\text{base}}^{\text{MU}}=0.30, \mu=0.40$) \\ \hline
+پارامترهای شکل‌دهی (\sgos) & $\rho = 0.30$، $\rho_{\text{base}} = 0.65$، $\alpha = 2.0$، $\sigma_\Delta = 0.05$، $\beta = 1.0$، $\gamma_u = 0.40$ & نرخ شکل‌دهی پایه و فراپارامترهای حاشیه بازیابی و مشوق مطلوبیت ($r_{\text{base}}^{\text{MU}}=0.30, \mu=0.40$) \\ \hline
 پارامترهای بافر اطمینان (\cmrsdrl) & $\tau = 0.80$، $\lambda_{\text{margin}} = 0.30$، $\lambda_{\text{util}} = 0.30$، $r_{\text{base}}^{\text{CM}} = 0.70$ & نرمال‌سازی حاشیه اضافه و تقویت پاداش ایمن در مرزهای آستانه‌ای \\ \hline
-بُعد حساسیت و تنش (\pgalr) & $m = 3$ ($\delta_{\text{hop}} \le 1$)، $\lambda_{\text{tie}} = 0.05$، $\epsilon_{\text{threshold}} = 0.35$ / $0.65$ & $m=3$ بعد برتر \lr{TreeSHAP}، آستانه تنش $0.35$ (\lr{DARTSim}) و $0.65$ (\lr{DeltaIoT})، سقف زمانی \lr{$<3.5\,\text{ms}$} \\ \hline
+بُعد حساسیت و تنش (\pgalr) & $m = 3$ ($\delta_{\text{hop}} \le 1$)، $\lambda_{\text{tie}} = 0.05$، $\epsilon_{\text{threshold}} = 0.60$ / $0.80$ & $m=3$ بعد برتر \lr{TreeSHAP}، آستانه تنش $0.60$ (\lr{DARTSim}) و $0.80$ (\lr{DeltaIoT})، سقف زمانی \lr{$<3.5\,\text{ms}$} \\ \hline
 \end{tabular}%
 }
 \end{table}
@@ -345,11 +347,11 @@ s_t = \big\langle &E = [0.3,\, 0.3,\, 0.25,\, 0.25], \\
 \hline
 \textbf{پرسش پژوهش و جفت مقایسه} & \textbf{نوع آزمون و نمونه} & \textbf{آماره / اختلاف} & \textbf{مقدار دقیق $p$} & \textbf{اندازه اثر} & \textbf{وضعیت معناداری ($\alpha_{\text{adj}}=0.005$)} \\ \hline
 \lr{RQ1} — مقدار $Q$: \\ \lr{MU-RS-DRL vs. Baseline DQN} & ویلکاکسون / $t$ روی همگرایی \mbox{($N=5$)} & $Q: +0.64$ در برابر $-5.8$ & $0.0397$ & $d = 3.75$ (استثنایی) & معنادار در مهار افت مقادیر $Q$ \\ \hline
-\lr{RQ2} — مطلوبیت \lr{DARTSim}: \\ \lr{MU-RS-DRL vs. RS-DRL / XDA-II} & ویلکاکسون زوجی \mbox{($N=200$)} & $\Delta d_{\text{norm}} = +0.0385$ / $+0.0595$ & $2.37 \times 10^{-10}$ / $4.12 \times 10^{-10}$ & $\hat{A}_{12} = 0.778$ / $0.795$ & رد فرض صفر \mbox{($p \ll \alpha_{\text{adj}}$)} \\ \hline
-\lr{RQ3} / \lr{RQ5} — تأخیر برخط و مهار به زیر \lr{$3.5\,\text{ms}$} & ویلکاکسون / نسبت سرعت \mbox{($N=200$)} & $0.485\,\text{ms}$ در برابر $62.61\,\text{ms}$ (\lr{XDA-II}) & \lr{$< 10^{-15}$} & $129\times\text{--}267\times$ سریع‌تر & رعایت قطعی مهلت \lr{$<50\,\text{ms}$} \\ \hline
-\lr{RQ4} — انتقال به \lr{DeltaIoTv2} ۴۰۹۶تایی: \\ \lr{RS-DRL\textsuperscript{+} vs. RS-DRL} & آزمون مقایسه‌ای پیوسته \mbox{($N=30$)} & اتلاف بسته: $8.32\%$ در برابر $10.49\%$ & $4.96 \times 10^{-18}$ & $d = 1.96$ (بزرگ) & رد فرض صفر \mbox{($p \ll \alpha_{\text{adj}}$)} \\ \hline
+\lr{RQ2} — مطلوبیت \lr{DARTSim}: \\ \lr{MU-RS-DRL vs. RS-DRL / XDA-II} & ویلکاکسون زوجی \mbox{($N=200$)} & $\Delta d_{\text{norm}} = +0.0385$ / $+0.0595$ & $2.37 \times 10^{-10}$ / $4.12 \times 10^{-10}$ & $\hat{A}_{12} = 0.690$ / $0.795$ & رد فرض صفر \mbox{($p \ll \alpha_{\text{adj}}$)} \\ \hline
+\lr{RQ3} / \lr{RQ5} — تأخیر برخط و مهار به زیر \lr{$3.5\,\text{ms}$} & ویلکاکسون / نسبت سرعت \mbox{($N=200$)} & $0.49\,\text{ms}$ در برابر $3.68\,\text{ms}$ (\lr{XDA-II} کامپایل‌شده) & \lr{$< 10^{-15}$} & $7.5\times$ کامپایل‌شده ($1{,}049\times$ پایتون) & رعایت قطعی مهلت \lr{$<50\,\text{ms}$} \\ \hline
+\lr{RQ4} — انتقال به \lr{DeltaIoTv2} ۴۰۹۶تایی: \\ \lr{RS-DRL\textsuperscript{+} vs. RS-DRL} & آزمون مقایسه‌ای پیوسته \mbox{($N=30$)} & اتلاف بسته: $8.07\%$ در برابر $10.49\%$ & $3.90 \times 10^{-18}$ & $d = 1.96$ (بزرگ) & رد فرض صفر \mbox{($p \ll \alpha_{\text{adj}}$)} \\ \hline
 \lr{RQ6} — نرخ انطباق در مدل جانشین ($v_3$): \\ \lr{MU-RS-DRL vs. FITEST / Random} & مک‌نمار زوجی \mbox{($N=200$)} & $b=137, c=0$ / $b=138, c=0$ & $1.21 \times 10^{-31}$ / $7.29 \times 10^{-32}$ & $\hat{A}_{12} = 0.843$ / $0.845$ & برتری قطعی نرخ انطباق \mbox{($p \ll \alpha_{\text{adj}}$)} \\ \hline
-\lr{RQ6} — بقای فیزیکی در برابر فیلتر ایمنی ($v_3$): \\ \lr{RS-DRL\textsuperscript{+} vs. Shielded} & مک‌نمار دقیق \mbox{($N=200$)} & $b=49, c=38$ \mbox{($\text{OR}=1.29$)} & $0.284$ & $d = 0.24$ (تناسب) & برابری آماری ایمنی با کاهش $267\times$ تأخیر \\ \hline
+\lr{RQ6} — بقای فیزیکی در برابر فیلتر ایمنی ($v_3$): \\ \lr{RS-DRL\textsuperscript{+} vs. Shielded} & مک‌نمار دقیق \mbox{($N=200$)} & $b=49, c=38$ \mbox{($\text{OR}=1.29$)} & $0.284$ & $d = 0.24$ (تناسب) & برابری آماری ایمنی با کاهش $4.7\times$ تأخیر کامپایل‌شده \\ \hline
 \end{tabular}%
 }
 \end{table}
@@ -435,12 +437,12 @@ python run_deltaiot_benchmarks.py --instances v1 v1.1 v2 --seeds 30
 \begin{verbatim}
 python run_dartsim_eval.py --scenarios 200 --flights-per-scenario 1 \
                            --methods RS-DRL-Plus MU-RS-DRL CM-RS-DRL \
-                                     RS-DRL Baseline-DQN \
+                                     CPQ COptiDICE RS-DRL Baseline-DQN \
                                      Shielded XDA-II-SHAP XDA-PDP \
                                      NSGA-III FITEST
 \end{verbatim}
 \end{LTR}
-این دستور $2{,}000$ پرواز حلقه‌بسته با دینامیک ۶ درجه آزادی\footnote{شامل ۱۰ روش در ۲۰۰ سناریو (۱ پرواز به ازای هر جفت روش-سناریو).} را شبیه‌سازی کرده و خروجی‌های بقا، تأخیر میلی‌ثانیه‌ای و مصرف حافظه را در فایل \lr{\texttt{results/}}\allowbreak\lr{\texttt{dartsim\_metrics.csv}} ثبت می‌نماید.
+این دستور پروازهای حلقه‌بسته با دینامیک ۶ درجه آزادی\footnote{شامل ۱۲ روش وفقی در ۲۰۰ سناریو (۱ پرواز به ازای هر جفت روش-سناریو).} را شبیه‌سازی کرده و خروجی‌های بقا، تأخیر میلی‌ثانیه‌ای و مصرف حافظه را در فایل \lr{\texttt{results/}}\allowbreak\lr{\texttt{dartsim\_metrics.csv}} ثبت می‌نماید.
 
 \subsubsection*{تولید نمودارها و ماتریس آزمون‌های آماری ویلکاکسون}
 \begin{LTR}

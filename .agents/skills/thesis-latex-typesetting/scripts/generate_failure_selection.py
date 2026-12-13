@@ -1,107 +1,143 @@
+from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
+import seaborn as sns
 
-def create_failure_selection(output_path):
-    plt.rcParams['mathtext.fontset'] = 'cm'
-    plt.rcParams['font.sans-serif'] = ['Arial', 'Helvetica', 'DejaVu Sans']
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(15.0, 5.8), dpi=300)
+def create_failure_selection(output_path: str = "e:/projects/thesis/figures/fig_failure_selection_mechanism.png"):
+    """
+    Plots the guided failure reshaping probability surface vs. uniform Bernoulli baseline
+    and linear utility-scaled optimistic target r_opt in [0.30, 0.70], synced with IST.
+    """
+    plt.style.use('seaborn-v0_8-whitegrid' if 'seaborn-v0_8-whitegrid' in plt.style.available else 'default')
+    plt.rcParams.update({
+        'font.size': 12,
+        'axes.labelsize': 14,
+        'axes.titlesize': 14,
+        'xtick.labelsize': 12,
+        'ytick.labelsize': 12,
+        'legend.fontsize': 11,
+        'figure.titlesize': 16,
+        'font.family': 'sans-serif',
+    })
 
-    # Palette
-    c_slate_dark = '#0F172A'
-    c_slate_muted = '#475569'
-    c_grid = '#E2E8F0'
-
-    # ---------------------------------------------------------
-    # Subplot 1: Near-Miss Constraint Margin Reshaping
-    # ---------------------------------------------------------
-    K = 12
-    n_sat = np.arange(0, K + 1)
-    n_sat_ratio = n_sat / K
+    # Failing transitions strictly satisfy 0 <= n_sat <= K - 1 = 11
+    n_sat_vals = np.arange(0, 12)
+    deficits = [0.002, 0.01, 0.05, 0.15, 0.35]
     alpha = 2.0
-    sigma_delta = 0.08
+    sigma_delta = 0.05
     rho_base = 0.65
-    gamma_u = 0.40
-    u_inc = 0.60  # nominal utility incentive
+    fixed_utility = 1.0
+    colors = sns.color_palette("viridis", len(deficits))
 
-    def calc_p_reshape(n_s, delta_def):
-        m_rec = ((n_s / K) ** alpha) * np.exp(-delta_def / sigma_delta)
-        p = rho_base * m_rec * ((1 - gamma_u) + gamma_u * u_inc)
-        return p
+    def _draw_panel_a(ax):
+        for idx, delta in enumerate(deficits):
+            n_sat_frac = n_sat_vals / 12.0
+            recov = (n_sat_frac ** alpha) * np.exp(-delta / sigma_delta)
+            p_reshape = np.clip(rho_base * recov * fixed_utility, 0.0, rho_base)
+            ax.plot(
+                n_sat_vals,
+                p_reshape,
+                marker="o",
+                linewidth=2.2,
+                markersize=5.2,
+                color=colors[idx],
+                label=rf"Mean Deficit $\bar{{\Delta}}_{{\mathrm{{def}}}} = {delta}$",
+            )
+        ax.axhline(
+            y=0.30,
+            color="#D55E00",
+            linestyle="--",
+            linewidth=2.2,
+            label=r"RS-DRL ($\rho = 0.30$)",
+        )
+        ax.axhline(
+            y=rho_base,
+            color="#0072B2",
+            linestyle=":",
+            linewidth=1.9,
+            label=r"Ceiling $\rho_{\mathrm{base}} = 0.65$",
+        )
+        ax.set_xlabel(r"Satisfied Constraints $n_{\mathrm{sat}}$ (out of 12, failing $< 12$)", fontsize=10.5, fontweight="bold")
+        ax.set_ylabel(r"Failure Reshaping Probability $P_{\mathrm{reshape}}(s, a)$", fontsize=10.5, fontweight="bold")
+        ax.set_xlim(-0.35, 11.45)
+        ax.set_ylim(-0.02, 0.84)
+        ax.set_xticks([0, 2, 4, 6, 8, 10, 11])
+        ax.tick_params(axis="both", labelsize=9.2)
+        ax.legend(loc="upper left", frameon=True, framealpha=0.94, fontsize=8.0)
+        ax.annotate(
+            "Unrecoverable Failures\n(Strictly Filtered: $P_{\\mathrm{reshape}} \\to 0$)",
+            xy=(2.0, 0.014),
+            xytext=(0.15, 0.19),
+            arrowprops=dict(arrowstyle="->", color="#922B21", lw=1.4),
+            fontsize=8.6,
+            fontweight="bold",
+            color="#922B21",
+        )
+        ax.annotate(
+            "Recoverable Near-Misses\n(Approach ceiling $\\rho_{\\mathrm{base}} = 0.65$)",
+            xy=(10.9, 0.528),
+            xytext=(5.7, 0.70),
+            arrowprops=dict(arrowstyle="->", color="#005282", lw=1.4),
+            fontsize=8.6,
+            fontweight="bold",
+            color="#005282",
+        )
 
-    deficits = [
-        (0.01, '#4A0E4E', '-o', 'Mean Deficit $\\bar{\\Delta}_{\\mathrm{def}} = 0.01$'),
-        (0.05, '#9C179E', '-o', 'Mean Deficit $\\bar{\\Delta}_{\\mathrm{def}} = 0.05$'),
-        (0.15, '#ED6925', '-o', 'Mean Deficit $\\bar{\\Delta}_{\\mathrm{def}} = 0.15$'),
-        (0.35, '#FB9A06', '-o', 'Mean Deficit $\\bar{\\Delta}_{\\mathrm{def}} = 0.35$')
-    ]
+    def _draw_panel_b(ax):
+        u_vals = np.linspace(0.0, 1.0, 100)
+        r_dyn = 0.30 + 0.40 * u_vals
+        ax.plot(
+            u_vals,
+            r_dyn,
+            color="#009E73",
+            linewidth=2.8,
+            label=r"MU-RS-DRL Adaptive Target $\tilde{r}_{\mathrm{opt}}$",
+        )
+        ax.axhline(
+            y=1.0,
+            color="#D55E00",
+            linestyle="--",
+            linewidth=2.3,
+            label=r"RS-DRL (Fixed $r_{\mathrm{opt}} = 1.0$)",
+        )
+        ax.set_xlabel(r"Action Utility Incentive $\mathcal{U}_{\mathrm{inc}}(a)$", fontsize=10.5, fontweight="bold")
+        ax.set_ylabel(r"Optimistic Target Reward $\tilde{r}_{\mathrm{opt}}$", fontsize=10.5, fontweight="bold")
+        ax.set_xlim(-0.04, 1.04)
+        ax.set_ylim(0.0, 1.12)
+        ax.set_yticks([0.0, 0.2, 0.4, 0.6, 0.8, 1.0])
+        ax.tick_params(axis="both", labelsize=9.2)
+        ax.legend(
+            loc="upper left",
+            bbox_to_anchor=(0.02, 0.88),
+            frameon=True,
+            framealpha=0.94,
+            fontsize=8.4,
+        )
+        ax.text(
+            0.52,
+            0.22,
+            r"$\tilde{r}_{\mathrm{opt}} \in [0.30, 0.70] < 1.0$" + "\n(Strictly below compliant reward)",
+            ha="center",
+            va="center",
+            fontsize=8.4,
+            fontweight="bold",
+            color="#006B4E",
+            bbox=dict(boxstyle="round,pad=0.25", fc="white", ec="#009E73", lw=0.7, alpha=0.90),
+        )
 
-    for d_val, col, fmt, lbl in deficits:
-        p_vals = calc_p_reshape(n_sat, d_val)
-        ax1.plot(n_sat, p_vals, fmt, color=col, label=lbl, linewidth=2.2, markersize=5.5)
-
-    # RS-DRL constant rho = 0.30
-    ax1.axhline(0.30, color='#DC2626', linestyle='--', linewidth=2.0, label=r'RS-DRL ($\rho = 0.30$)')
-    ax1.axhspan(0.28, 0.32, color='#DC2626', alpha=0.15)
-
-    # Ceiling rho_base = 0.65
-    ax1.axhline(rho_base, color='#059669', linestyle=':', linewidth=2.0, label=r'Ceiling: $\rho_{\mathrm{base}} = 0.65$')
-
-    ax1.set_title(r"Near-Miss Constraint Margin Reshaping $P_{\mathrm{reshape}}(s, a)$",
-                  fontsize=12.0, fontweight='bold', color=c_slate_dark, pad=12)
-    ax1.set_xlabel(r"Satisfied Constraints $n_{\mathrm{sat}}$ (Normalized Ratio $n_{\mathrm{sat}}/K$)",
-                   fontsize=10.5, color=c_slate_dark)
-    ax1.set_ylabel(r"Failure Reshaping Probability $P_{\mathrm{reshape}}(s, a)$",
-                   fontsize=10.5, color=c_slate_dark)
-    ax1.set_xlim(-0.3, K + 0.3)
-    ax1.set_ylim(-0.02, 0.82)
-    ax1.grid(True, linestyle='-', color=c_grid, alpha=0.8)
-
-    # Custom ticks showing both n_sat and ratio
-    ax1.set_xticks(np.arange(0, K + 1, 2))
-    ax1.set_xticklabels([f"{n} ({n/K:.2f})" for n in np.arange(0, K + 1, 2)], fontsize=8.8)
-
-    # Annotations
-    ax1.annotate("Catastrophic Crashes\n(Strictly Filtered: $P_{\\mathrm{reshape}} \\to 0$)",
-                 xy=(1.5, 0.02), xytext=(0.5, 0.28),
-                 arrowprops=dict(facecolor='#991B1B', edgecolor='#991B1B', width=1.4, headwidth=6.0, headlength=7.0),
-                 fontsize=8.5, fontweight='bold', color='#991B1B')
-
-    ax1.annotate("Recoverable Near-Misses\n(Ceiling: $\\rho_{\\mathrm{base}} = 0.65$)",
-                 xy=(11.5, 0.65), xytext=(6.5, 0.70),
-                 arrowprops=dict(facecolor='#065F46', edgecolor='#065F46', width=1.4, headwidth=6.0, headlength=7.0),
-                 fontsize=8.5, fontweight='bold', color='#065F46')
-
-    ax1.legend(loc='upper left', fontsize=8.2, frameon=True, framealpha=0.92)
-
-    # ---------------------------------------------------------
-    # Subplot 2: Utility-Driven Target Reshaping
-    # ---------------------------------------------------------
-    u_vals = np.linspace(0.0, 1.0, 100)
-    r_mu = 0.30 + 0.40 * (u_vals ** 1.5)  # dynamic target
-    r_rs = np.ones_like(u_vals) * 1.0     # static target
-
-    ax2.plot(u_vals, r_mu, color='#059669', linewidth=2.8,
-             label=r"MU-RS-DRL Adaptive Target $\tilde{r}_{\mathrm{opt}}(s, a)$")
-    ax2.plot(u_vals, r_rs, color='#DC2626', linestyle='--', linewidth=2.4,
-             label=r"RS-DRL (Fixed $\tilde{r}_{\mathrm{opt}} = 1.0$)")
-
-    ax2.set_title("Utility-Driven Target Reshaping",
-                  fontsize=12.0, fontweight='bold', color=c_slate_dark, pad=12)
-    ax2.set_xlabel(r"Action Utility Incentive $\mathcal{U}_{\mathrm{inc}}(a) = (u(a)/u^{\max})^\beta$",
-                   fontsize=10.5, color=c_slate_dark)
-    ax2.set_ylabel(r"Optimistic Target Reward $\tilde{r}_{\mathrm{opt}}$",
-                   fontsize=10.5, color=c_slate_dark)
-    ax2.set_xlim(0.0, 1.0)
-    ax2.set_ylim(0.2, 1.1)
-    ax2.grid(True, linestyle='-', color=c_grid, alpha=0.8)
-    ax2.legend(loc='center right', fontsize=8.8, frameon=True, framealpha=0.92)
-
+    fig, axes = plt.subplots(1, 2, figsize=(12.4, 4.6), dpi=300)
+    _draw_panel_a(axes[0])
+    _draw_panel_b(axes[1])
     plt.tight_layout()
-    plt.savefig(output_path, dpi=300, bbox_inches='tight')
+
+    out_png = Path(output_path)
+    out_pdf = out_png.with_suffix(".pdf")
+    plt.savefig(out_png, dpi=300, bbox_inches="tight")
+    plt.savefig(out_pdf, bbox_inches="tight")
     plt.close()
-    print(f"Publication-grade failure selection mechanism plot saved to {output_path}")
+    print(f"Saved failure selection mechanism plot to {out_png} and {out_pdf}")
 
-if __name__ == '__main__':
-    create_failure_selection('figures/fig_failure_selection_mechanism.png')
 
+if __name__ == "__main__":
+    create_failure_selection()

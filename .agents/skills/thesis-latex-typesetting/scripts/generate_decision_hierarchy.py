@@ -1,201 +1,319 @@
+"""
+Generate Online Decision Hierarchy Flowchart for RS-DRL+
+=========================================================
+Creates a publication-quality, domain-general flowchart illustrating the
+3-stage runtime decision hierarchy, asymptotic complexities, fast-path gating,
+anytime budget guard (T_max, a_best), and 1-hop importance-ranked refinement.
+"""
+
+from pathlib import Path
+
 import matplotlib.pyplot as plt
-import matplotlib.patches as patches
+from matplotlib.patches import FancyBboxPatch, Polygon
 
-def create_decision_hierarchy(output_path):
-    plt.rcParams['mathtext.fontset'] = 'cm'
-    plt.rcParams['font.sans-serif'] = ['Arial', 'Helvetica', 'DejaVu Sans']
 
-    fig, ax = plt.subplots(figsize=(14.5, 11.2), dpi=300)
-    ax.set_xlim(0, 20.0)
-    ax.set_ylim(0, 15.5)
-    ax.axis('off')
+def draw_flowchart() -> None:
+    """Draw and export fig_decision_hierarchy_flowchart.{png,pdf}."""
+    fig, ax = plt.subplots(figsize=(9.6, 7.0), dpi=300)
+    ax.set_xlim(0, 112)
+    ax.set_ylim(0, 88)
+    ax.axis("off")
 
-    # Color palette
-    c_slate_dark = '#0F172A'
-    c_slate_mid = '#334155'
-    c_slate_muted = '#475569'
+    c_blue_box = "#EBF5FB"
+    c_blue_edge = "#2980B9"
+    c_green_box = "#E8F8F5"
+    c_green_edge = "#27AE60"
+    c_amber_box = "#FEF9E7"
+    c_amber_edge = "#E67E22"
+    c_diamond = "#F8F9F9"
+    c_diamond_edge = "#34495E"
+    c_purple_box = "#F5EEF8"
+    c_purple_edge = "#8E44AD"
 
-    c_blue_border = '#2563EB'
-    c_blue_fill = '#EFF6FF'
-    c_blue_title = '#1E3A8A'
-
-    c_purple_border = '#7C3AED'
-    c_purple_fill = '#F5F3FF'
-    c_purple_title = '#4C1D95'
-
-    c_emerald_border = '#059669'
-    c_emerald_fill = '#ECFDF5'
-    c_emerald_title = '#065F46'
-
-    c_amber_border = '#D97706'
-    c_amber_fill = '#FEF3C7'
-    c_amber_title = '#78350F'
-
-    c_rose_border = '#E11D48'
-    c_rose_fill = '#FFF1F2'
-    c_rose_title = '#881337'
-
-    c_red_border = '#DC2626'
-    c_red_fill = '#FEF2F2'
-    c_red_title = '#991B1B'
-
-    def draw_card(x, y, w, h, fill, border, r=0.18, lw=1.5):
-        box = patches.FancyBboxPatch(
-            (x - w/2, y - h/2), w, h,
-            boxstyle=f"round,pad=0,rounding_size={r}",
-            facecolor=fill, edgecolor=border, linewidth=lw
+    def draw_box(
+        x: float,
+        y: float,
+        w: float,
+        h: float,
+        title: str,
+        subtitle: str,
+        badge: str,
+        fc: str,
+        ec: str,
+        title_size: float = 10.6,
+        sub_size: float = 9.0,
+        title_dy: float | None = None,
+        sub_dy: float | None = None,
+    ) -> None:
+        rect = FancyBboxPatch(
+            (x - w / 2, y - h / 2),
+            w,
+            h,
+            boxstyle="round,pad=0.3,rounding_size=0.8",
+            linewidth=1.6,
+            edgecolor=ec,
+            facecolor=fc,
         )
-        ax.add_patch(box)
+        ax.add_patch(rect)
+        if badge:
+            ax.text(
+                x + w / 2 - 1.0,
+                y + h / 2 - 1.25,
+                badge,
+                fontsize=8.4,
+                fontweight="bold",
+                ha="right",
+                va="center",
+                color="#7B241C",
+                bbox=dict(boxstyle="round,pad=0.22", facecolor="#FADBD8", edgecolor="#E74C3C", lw=0.7),
+            )
 
-    # Title
-    ax.text(10.0, 15.0, "RS-DRL+ Three-Stage Anytime Decision Hierarchy (CA-EPV Pattern)",
-            ha='center', va='center', fontsize=13.5, fontweight='bold', color=c_slate_dark)
+        t_dy = title_dy if title_dy is not None else (0.7 if badge else (2.0 if "\n" in subtitle else 1.3))
+        s_dy = sub_dy if sub_dy is not None else (-2.1 if badge else (-1.3 if "\n" in subtitle else -1.5))
 
-    # -------------------------------------------------------------
-    # 0. Runtime State Telemetry
-    # -------------------------------------------------------------
-    draw_card(10.0, 13.8, 14.5, 1.3, c_blue_fill, c_blue_border)
-    ax.text(10.0, 14.15, r"Runtime State Telemetry: $s_t = \langle cf, of \rangle \in \mathcal{S}$",
-            ha='center', va='center', fontsize=9.6, fontweight='bold', color=c_blue_title)
-    ax.text(10.0, 13.60, r"Triggered when any surrogate margin falls below threshold: $\min_k (M_k(s_t) - \tau_k) < 0$",
-            ha='center', va='center', fontsize=8.2, color=c_slate_dark)
+        ax.text(x, y + t_dy, title, fontsize=title_size, fontweight="bold", ha="center", va="center", color="#1A252F")
+        if subtitle:
+            ax.text(
+                x,
+                y + s_dy,
+                subtitle,
+                fontsize=sub_size,
+                ha="center",
+                va="center",
+                color="#4A235A" if fc == c_purple_box else "#2C3E50",
+                linespacing=1.22,
+            )
 
-    # Arrow 0 -> Stage 1
-    ax.annotate('', xy=(10.0, 12.85), xytext=(10.0, 13.15),
-                arrowprops=dict(facecolor=c_slate_mid, edgecolor=c_slate_mid, width=1.3, headwidth=5.5, headlength=6.5))
+    def draw_diamond(
+        x: float,
+        y: float,
+        w: float,
+        h: float,
+        text_l1: str,
+        text_l2: str,
+        fc: str,
+        ec: str,
+        l1_size: float = 9.6,
+        l2_size: float = 8.4,
+        l1_dy: float = 1.5,
+        l2_dy: float = -1.4,
+    ) -> None:
+        diamond_pts = [[x, y + h / 2], [x + w / 2, y], [x, y - h / 2], [x - w / 2, y]]
+        poly = Polygon(diamond_pts, linewidth=1.6, edgecolor=ec, facecolor=fc)
+        ax.add_patch(poly)
+        ax.text(x, y + l1_dy, text_l1, fontsize=l1_size, fontweight="bold", ha="center", va="center", color="#1A252F")
+        ax.text(x, y + l2_dy, text_l2, fontsize=l2_size, ha="center", va="center", color="#2C3E50", linespacing=1.2)
 
-    # -------------------------------------------------------------
-    # Stage 1: RS-DRL+ Compiled Policy Proposal
-    # -------------------------------------------------------------
-    draw_card(10.0, 12.0, 14.5, 1.4, c_purple_fill, c_purple_border, lw=1.6)
-    ax.text(10.0, 12.40, r"Stage 1: RS-DRL$^+$ Compiled Policy Proposal",
-            ha='center', va='center', fontsize=10.0, fontweight='bold', color=c_purple_title)
-    ax.text(10.0, 11.85, r"Single forward pass through neural network: $a_0 = \arg\max_{a \in \mathcal{A}} Q(s_t, a; \theta_{\mathrm{active}})$",
-            ha='center', va='center', fontsize=8.5, color=c_slate_dark)
+    # 1. State Telemetry Input
+    draw_box(
+        44,
+        81,
+        74,
+        7.2,
+        r"Runtime State Telemetry: $s = (cf, of)$",
+        r"Analyze triggers Planner when $\min_k M_k(s) < \tau$",
+        "",
+        c_blue_box,
+        c_blue_edge,
+        title_size=11.0,
+        sub_size=9.4,
+        title_dy=1.2,
+        sub_dy=-1.5,
+    )
 
-    # Latency badge Stage 1
-    ax.text(16.5, 12.45, "0.485 ms", ha='center', va='center', fontsize=7.8, fontweight='bold', color='#DC2626',
-            bbox=dict(boxstyle='round,pad=0.2', facecolor='#FEF2F2', edgecolor='#DC2626', lw=1.0))
+    # 2. Stage 1: Nominal Policy Selection (SG-OS)
+    draw_box(
+        44,
+        69,
+        74,
+        8.5,
+        r"Stage 1: Nominal Policy Selection (SG-OS)",
+        r"Single forward pass: $a_0 = \arg\max_{a \in \mathcal{A}} Q_{\mathrm{MU}}(s, a)$",
+        r"$\mathcal{O}(1)$ in $|\mathcal{A}|, K$",
+        c_purple_box,
+        c_purple_edge,
+        title_size=10.6,
+        sub_size=9.4,
+        title_dy=0.7,
+        sub_dy=-1.9,
+    )
 
-    # Arrow Stage 1 -> Stage 2 Diamond
-    ax.annotate('', xy=(10.0, 10.75), xytext=(10.0, 11.30),
-                arrowprops=dict(facecolor=c_slate_mid, edgecolor=c_slate_mid, width=1.3, headwidth=5.5, headlength=6.5))
+    # 3. Stage 2: Margin & Risk Gate Diamond
+    draw_diamond(
+        44,
+        55,
+        60,
+        11.0,
+        "Stage 2: Margin & Risk Gate",
+        r"Evaluate $\{M_k(s, a_0)\}_{k=0}^{K-1}$:" + "\n"
+        + r"$\Delta_{\min}(s, a_0) \geq 0 \;\wedge\; \mathcal{E}(of) \leq \epsilon_{\mathrm{threshold}}$ ?",
+        c_diamond,
+        c_diamond_edge,
+        l1_size=9.4,
+        l2_size=8.2,
+        l1_dy=1.6,
+        l2_dy=-1.4,
+    )
 
-    # -------------------------------------------------------------
-    # Stage 2: Margin & Stress Gate (Diamond)
-    # -------------------------------------------------------------
-    diamond_s2 = patches.Polygon([[10.0, 10.75], [14.0, 9.85], [10.0, 8.95], [6.0, 9.85]], closed=True,
-                                 facecolor='#FFFFFF', edgecolor=c_blue_border, lw=1.8)
-    ax.add_patch(diamond_s2)
-    ax.text(10.0, 10.15, "Stage 2: Margin & Stress Gate",
-            ha='center', va='center', fontsize=9.2, fontweight='bold', color=c_blue_title)
-    ax.text(10.0, 9.60, r"$\Delta_{\min}(s_t, a_0) \geq 0 \quad \wedge \quad \mathcal{E}(of) \leq \epsilon_{\mathrm{threshold}}$ ?",
-            ha='center', va='center', fontsize=8.8, fontweight='bold', color=c_slate_dark)
+    # Fast-Path (Right Branch from Stage 2)
+    draw_box(
+        92.5,
+        40.8,
+        30,
+        11.4,
+        "Fast-Path Execution",
+        "Direct acceptance: $a^* = a_0$\n(Stage 1 + Stage 2)",
+        r"$\mathcal{O}(K)$ total",
+        c_green_box,
+        c_green_edge,
+        title_size=10.2,
+        sub_size=8.8,
+        title_dy=0.7,
+        sub_dy=-2.1,
+    )
 
-    # -------------------------------------------------------------
-    # Right Branch: YES (Nominal Safe) -> Fast Path Execution
-    # -------------------------------------------------------------
-    ax.text(15.2, 10.15, "YES (Nominal Safe)", ha='left', va='center', fontsize=8.8, fontweight='bold', color='#059669')
-    ax.plot([14.0, 16.5, 16.5], [9.85, 9.85, 8.70], color='#059669', lw=1.5)
-    ax.annotate('', xy=(16.5, 8.70), xytext=(16.5, 8.85),
-                arrowprops=dict(facecolor='#059669', edgecolor='#059669', width=1.3, headwidth=5.5, headlength=6.0))
+    # 4. Stage 3: Policy-Guided Anytime Local Refinement (PG-ALR)
+    draw_box(
+        35.5,
+        40.8,
+        58,
+        11.8,
+        "Stage 3: Policy-Guided Anytime Local Refinement (PG-ALR)",
+        r"Evaluates $\leq 2m+1$ importance-ranked neighbors $\mathcal{N}(a_0)$ across $K$ models"
+        + "\n"
+        + r"Tracks $a_{\mathrm{best}}$ over $\mathcal{N}_t$; early stop if elapsed time $\geq T_{\max}$",
+        r"$\mathcal{O}(m \cdot K)$ total",
+        c_amber_box,
+        c_amber_edge,
+        title_size=9.6,
+        sub_size=8.4,
+        title_dy=0.65,
+        sub_dy=-2.3,
+    )
 
-    # Fast Path Card (Right Side)
-    draw_card(16.5, 7.8, 4.4, 1.5, c_emerald_fill, c_emerald_border, lw=1.6)
-    ax.text(15.75, 8.25, "Fast-Path Execution", ha='center', va='center', fontsize=8.8, fontweight='bold', color=c_emerald_title)
-    ax.text(16.5, 7.75, r"Accept Nominal: $a^* = a_0$", ha='center', va='center', fontsize=8.6, fontweight='bold', color='#065F46')
-    ax.text(16.5, 7.30, "No Search Latency Injected", ha='center', va='center', fontsize=7.4, color=c_slate_muted)
-    ax.text(18.00, 8.25, "< 0.50 ms", ha='center', va='center', fontsize=7.0, fontweight='bold', color='#059669',
-            bbox=dict(boxstyle='round,pad=0.14', facecolor='#ECFDF5', edgecolor='#059669', lw=0.8))
+    # 5. Stage 3 Predicted Satisfaction Check Diamond
+    draw_diamond(
+        35.5,
+        26.5,
+        52,
+        10.2,
+        "Predicted Satisfaction Check",
+        r"Any $a \in \mathcal{N}_t$ with" + "\n" + r"$\min_k (M_k(s, a) - \tau_k) \geq 0$ ?",
+        c_diamond,
+        c_diamond_edge,
+        l1_size=9.4,
+        l2_size=8.2,
+        l1_dy=1.4,
+        l2_dy=-1.4,
+    )
 
-    # -------------------------------------------------------------
-    # Left Branch: NO (Threat / Margin Alert) -> Stage 3 (PG-ALR)
-    # -------------------------------------------------------------
-    ax.text(4.8, 10.15, "NO (Threat / Alert)", ha='right', va='center', fontsize=8.8, fontweight='bold', color='#DC2626')
-    ax.plot([6.0, 4.0, 4.0], [9.85, 9.85, 8.65], color='#DC2626', lw=1.5)
-    ax.annotate('', xy=(4.0, 8.65), xytext=(4.0, 8.80),
-                arrowprops=dict(facecolor='#DC2626', edgecolor='#DC2626', width=1.3, headwidth=5.5, headlength=6.0))
+    # Branch A: Optimal Action (Left)
+    draw_box(
+        19.0,
+        15.0,
+        30.0,
+        8.8,
+        "Select Optimal Action",
+        r"$a^* = \arg\max_{a \in \mathcal{N}_{\mathrm{sat}}(s, a_0)} \mathcal{J}_{\mathrm{gate}}(s, a)$"
+        + "\n"
+        + r"(Margin-first if $\mathcal{E}(of) > \epsilon_{\mathrm{threshold}} \wedge a_0 \in \mathcal{N}_{\mathrm{sat}}$)",
+        "",
+        c_green_box,
+        c_green_edge,
+        title_size=9.6,
+        sub_size=7.6,
+        title_dy=2.65,
+        sub_dy=-1.35,
+    )
 
-    # Stage 3 Card
-    draw_card(7.0, 7.8, 9.6, 1.5, c_amber_fill, c_amber_border, lw=1.6)
-    ax.text(7.0, 8.25, "Stage 3: Policy-Guided Local Refinement (PG-ALR)",
-            ha='center', va='center', fontsize=9.5, fontweight='bold', color=c_amber_title)
-    ax.text(7.0, 7.78, r"Evaluates 1-Hop Neighborhood $\mathcal{N}(a_0)$ along Top-$m$ SHAP Features",
-            ha='center', va='center', fontsize=8.0, color=c_slate_dark)
-    ax.text(7.0, 7.35, r"Proposition 1 Bound: $|\mathcal{N}(a_0)| \leq 2m + 1$ (Evaluates only 4–5 micro-actions)",
-            ha='center', va='center', fontsize=7.6, fontweight='bold', color='#B45309')
-    ax.text(11.0, 8.35, "1.5–3.5 ms", ha='center', va='center', fontsize=7.4, fontweight='bold', color='#B45309',
-            bbox=dict(boxstyle='round,pad=0.15', facecolor='#FEF3C7', edgecolor='#D97706', lw=0.8))
+    # Branch B: Margin-Maximizing Fallback (Right)
+    draw_box(
+        53.0,
+        15.0,
+        30.0,
+        8.8,
+        "Margin-Maximizing Fallback",
+        "Maximize cumulative margin:\n"
+        + r"$a^* = \arg\max_{a \in \mathcal{N}_t} \;\; \sum_{k=0}^{K-1} (M_k(s, a) - \tau_k)$",
+        "",
+        c_blue_box,
+        c_blue_edge,
+        title_size=9.6,
+        sub_size=8.0,
+        title_dy=2.65,
+        sub_dy=-1.35,
+    )
 
-    # Arrow Stage 3 -> Compliance Check Diamond
-    ax.annotate('', xy=(7.0, 6.45), xytext=(7.0, 7.05),
-                arrowprops=dict(facecolor=c_slate_mid, edgecolor=c_slate_mid, width=1.3, headwidth=5.5, headlength=6.5))
+    # 6. Final Execution Box (Bottom)
+    draw_box(
+        55.5,
+        5.3,
+        101,
+        6.8,
+        r"Executor: Dispatch Verified Action $a^*$ to Managed System",
+        "Applies updated controllable parameters within the adaptation cycle deadline",
+        "Anytime Bounded",
+        c_green_box,
+        c_green_edge,
+        title_size=10.8,
+        sub_size=9.2,
+        title_dy=0.75,
+        sub_dy=-1.65,
+    )
 
-    # -------------------------------------------------------------
-    # Compliance Check Diamond (Stage 3 Verification)
-    # -------------------------------------------------------------
-    diamond_comp = patches.Polygon([[7.0, 6.45], [10.5, 5.65], [7.0, 4.85], [3.5, 5.65]], closed=True,
-                                   facecolor='#FFFFFF', edgecolor=c_amber_border, lw=1.6)
-    ax.add_patch(diamond_comp)
-    ax.text(7.0, 5.90, "Surrogate Compliance Check",
-            ha='center', va='center', fontsize=9.0, fontweight='bold', color=c_amber_title)
-    ax.text(7.0, 5.40, r"Does any $a \in \mathcal{N}(a_0)$ satisfy $\min_k (M_k(s, a) - \tau_k) \geq 0$ ?",
-            ha='center', va='center', fontsize=8.0, fontweight='bold', color=c_slate_dark)
+    # Arrows & Connectors
+    arr = dict(arrowstyle="->", lw=1.7, color="#2C3E50")
+    arr_green = dict(arrowstyle="->", lw=1.8, color="#27AE60")
+    arr_red = dict(arrowstyle="->", lw=1.8, color="#C0392B")
 
-    # Branches from Compliance Diamond
-    # YES -> Optimal Safe Action (Left)
-    ax.text(2.6, 5.85, "YES", ha='right', va='center', fontsize=8.8, fontweight='bold', color='#059669')
-    ax.plot([3.5, 2.2, 2.2], [5.65, 5.65, 4.25], color='#059669', lw=1.4)
-    ax.annotate('', xy=(2.2, 4.25), xytext=(2.2, 4.40),
-                arrowprops=dict(facecolor='#059669', edgecolor='#059669', width=1.3, headwidth=5.5, headlength=6.0))
+    ax.annotate("", xy=(44, 73.5), xytext=(44, 77.1), arrowprops=arr)
+    ax.annotate("", xy=(44, 60.8), xytext=(44, 64.5), arrowprops=arr)
 
-    # Card: Select Optimal Refined Action
-    draw_card(3.8, 3.4, 5.2, 1.4, c_emerald_fill, c_emerald_border, lw=1.5)
-    ax.text(3.8, 3.80, "Select Optimal Safe Action", ha='center', va='center', fontsize=8.8, fontweight='bold', color=c_emerald_title)
-    ax.text(3.8, 3.25, r"$a^* = \arg\max_{a \in \mathcal{N}_{\mathrm{sat}}(s, a_0)} \mathcal{J}(s, a)$",
-            ha='center', va='center', fontsize=8.8, fontweight='bold', color='#065F46')
+    # Stage 2 -> Fast Path (YES)
+    ax.plot([74, 92.5, 92.5], [55, 55, 47.0], color="#27AE60", lw=1.8)
+    ax.annotate("", xy=(92.5, 46.7), xytext=(92.5, 47.3), arrowprops=arr_green)
+    ax.text(83.2, 56.5, "YES (Nominal Safe)", fontsize=9.2, fontweight="bold", color="#1E8449", ha="center")
 
-    # NO -> Margin-Maximizing Fallback (Right)
-    ax.text(11.4, 5.85, "NO", ha='left', va='center', fontsize=8.8, fontweight='bold', color='#DC2626')
-    ax.plot([10.5, 10.5], [5.65, 4.25], color='#DC2626', lw=1.4)
-    ax.annotate('', xy=(10.5, 4.25), xytext=(10.5, 4.40),
-                arrowprops=dict(facecolor='#DC2626', edgecolor='#DC2626', width=1.3, headwidth=5.5, headlength=6.0))
+    # Stage 2 -> Stage 3 (NO)
+    ax.plot([14, 3.0, 3.0, 35.5], [55, 55, 49.0, 49.0], color="#C0392B", lw=1.8)
+    ax.annotate("", xy=(35.5, 46.9), xytext=(35.5, 49.0), arrowprops=arr_red)
+    ax.text(10.0, 56.5, "NO (Risk / Margin Alert)", fontsize=9.0, fontweight="bold", color="#922B21", ha="center")
 
-    # Card: Margin-Maximizing Fallback
-    draw_card(10.5, 3.4, 6.0, 1.4, c_rose_fill, c_rose_border, lw=1.5)
-    ax.text(10.5, 3.80, "Margin-Maximizing Fallback", ha='center', va='center', fontsize=8.8, fontweight='bold', color=c_rose_title)
-    ax.text(10.5, 3.25, r"$a^* = \arg\max_{a \in \mathcal{N}(a_0)} \sum_{k=0}^{K-1} (M_k(s, a) - \tau_k)$",
-            ha='center', va='center', fontsize=8.0, fontweight='bold', color='#991B1B')
+    # Fast Path -> Executor
+    ax.plot([92.5, 92.5, 88, 88], [34.8, 12.0, 12.0, 9.4], color="#27AE60", lw=1.8)
+    ax.annotate("", xy=(88, 9.1), xytext=(88, 11.4), arrowprops=arr_green)
 
-    # -------------------------------------------------------------
-    # Convergence into Bottom Executor
-    # -------------------------------------------------------------
-    # From Left (Safe Refined Action): x=3.8, y=2.7 -> down to y=2.1
-    ax.plot([3.8, 3.8], [2.7, 2.1], color='#059669', lw=1.4)
-    # From Center (Fallback Action): x=10.5, y=2.7 -> down to y=2.1
-    ax.plot([10.5, 10.5], [2.7, 2.1], color='#DC2626', lw=1.4)
-    # From Right (Fast-Path): x=16.5, y=7.05 -> down to y=2.1
-    ax.plot([16.5, 16.5], [7.05, 2.1], color='#059669', lw=1.4)
+    # Stage 3 -> Satisfaction Check
+    ax.annotate("", xy=(35.5, 31.8), xytext=(35.5, 34.7), arrowprops=arr)
 
-    # Continuous horizontal convergence bar at y=2.1
-    ax.plot([3.8, 16.5], [2.1, 2.1], color=c_slate_mid, lw=1.5)
+    # Satisfaction -> Select Optimal Action (YES)
+    ax.plot([9.5, 2.5, 2.5, 19.0], [26.5, 26.5, 21.0, 21.0], color="#27AE60", lw=1.8)
+    ax.annotate("", xy=(19.0, 19.6), xytext=(19.0, 21.0), arrowprops=arr_green)
+    ax.text(6.0, 27.7, "YES", fontsize=9.4, fontweight="bold", color="#1E8449", ha="center")
 
-    # Common entry arrow into Executor
-    ax.annotate('', xy=(10.0, 1.65), xytext=(10.0, 2.1),
-                arrowprops=dict(facecolor=c_slate_mid, edgecolor=c_slate_mid, width=1.4, headwidth=6.0, headlength=6.5))
+    # Satisfaction -> Fallback (NO)
+    ax.plot([61.5, 70.0, 70.0, 53.0], [26.5, 26.5, 21.0, 21.0], color="#C0392B", lw=1.8)
+    ax.annotate("", xy=(53.0, 19.6), xytext=(53.0, 21.0), arrowprops=arr_red)
+    ax.text(65.5, 27.7, "NO", fontsize=9.4, fontweight="bold", color="#922B21", ha="center")
 
-    # Executor Card (Bottom)
-    draw_card(10.0, 0.95, 16.5, 1.3, c_emerald_fill, c_emerald_border, lw=1.8)
-    ax.text(10.0, 1.32, r"EXECUTOR: DISPATCH VERIFIED ADAPTATION $a^* \in \mathcal{A}$ TO ACTUATORS",
-            ha='center', va='center', fontsize=9.8, fontweight='bold', color=c_emerald_title)
-    ax.text(10.0, 0.78, "Applies Verified Control Parameters $\\cdot$ Total Decision Time Strictly Constrained ($< 3.5\\,\\mathrm{ms} \\ll 20\\text{--}50\\,\\mathrm{ms}$)",
-            ha='center', va='center', fontsize=8.2, color=c_slate_dark)
-    ax.text(17.2, 1.35, "Hard Real-Time", ha='center', va='center', fontsize=7.6, fontweight='bold', color='#059669',
-            bbox=dict(boxstyle='round,pad=0.2', facecolor='#ECFDF5', edgecolor='#059669', lw=1.0))
+    # Branch A -> Executor
+    ax.plot([19.0, 19.0], [10.4, 9.4], color="#27AE60", lw=1.8)
+    ax.annotate("", xy=(19.0, 9.1), xytext=(19.0, 10.4), arrowprops=arr_green)
 
-    plt.savefig(output_path, dpi=300, bbox_inches='tight')
+    # Branch B -> Executor
+    ax.plot([53.0, 53.0], [10.4, 9.4], color="#2C3E50", lw=1.7)
+    ax.annotate("", xy=(53.0, 9.1), xytext=(53.0, 10.4), arrowprops=arr)
+
+    output_dir = Path(r"e:/projects/thesis/figures")
+    png_path = output_dir / "fig_decision_hierarchy_flowchart.png"
+    pdf_path = output_dir / "fig_decision_hierarchy_flowchart.pdf"
+
+    plt.tight_layout()
+    plt.savefig(png_path, dpi=300, bbox_inches="tight")
+    plt.savefig(pdf_path, bbox_inches="tight")
     plt.close()
-    print(f"Publication-grade decision hierarchy flowchart saved to {output_path}")
+    print(f"Flowchart successfully generated and saved to {png_path} and {pdf_path}!")
 
-if __name__ == '__main__':
-    create_decision_hierarchy('figures/fig_decision_hierarchy_flowchart.png')
+
+if __name__ == "__main__":
+    draw_flowchart()
