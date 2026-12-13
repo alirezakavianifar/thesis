@@ -1,0 +1,15 @@
+---
+description: Master doctoral dissertation rules, Persian terminology, scholarly prose, and XeLaTeX build discipline.
+alwaysApply: true
+---
+
+# Doctoral Dissertation Cursor Directives
+
+- **Authoritative Master Guide**: Always read and follow `AGENTS.md` at the workspace root for all scholarly writing, Persian technical terminology, XePersian BiDi typography, and chapter negative-boundary rules.
+- **Workspace Skills**: All 8 dissertation skills live in `.agents/skills/` (`refine-thesis`, `thesis-persian-terminology`, `thesis-scholarly-writing`, `thesis-chapter-architect`, `thesis-bibliography-manager`, `thesis-latex-typesetting`, `thesis-build-cleanup`, `thesis-git-discipline`). Load the relevant `SKILL.md` before executing terminology, prose, citation, build, or git tasks.
+- **Mandatory Verification**:
+  - After editing `.tex` files, run:
+    - `python .agents/skills/thesis-persian-terminology/scripts/audit_terms.py`
+    - `python .agents/skills/thesis-scholarly-writing/scripts/audit_prose.py`
+    - `.\compile_thesis.ps1` (always use `compile_thesis.ps1` instead of invoking `xelatex` manually; it runs multi-pass compilation, `verify_build.py`, and `clean_build.py`).
+- **Automated Push**: When the user asks to `push`, run `python .agents/skills/thesis-git-discipline/scripts/safe_push.py`.

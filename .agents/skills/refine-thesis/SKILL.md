@@ -1,0 +1,82 @@
+---
+name: refine-thesis
+description: >-
+  Runs an end-to-end contextual terminology, orthography, and scholarly prose audit
+  for a list of target Persian/English terms across all dissertation LaTeX files
+  (thesis_full_toc_persian_v3.tex, chapters/*.tex). Triggered by `/refine-thesis`
+  (e.g. `/refine-thesis معماری, رویکرد`) or whenever auditing specific words across the
+  dissertation and synchronizing the Living Catalog (AGENTS.md, terminology_dictionary.md,
+  audit_terms.py).
+---
+
+# Dissertation Contextual Term Refinement Skill (`/refine-thesis`)
+
+This workspace skill orchestrates the authoritative 4-phase contextual audit and Living Catalog synchronization workflow for the doctoral dissertation whenever the user invokes `/refine-thesis <terms>` (optionally paired with `/plan`).
+
+> [!IMPORTANT]
+> **Plan-First Gate**: By default, execute Phases 1–3 first to present a structured diagnostic plan (summary table, edge-case Open Questions, and concrete diffs) — writing an Implementation Plan artifact when `/plan` is active or presenting a clear change proposal — and **wait for explicit user approval** (`proceed` / artifact approval) before modifying `.tex` files, `AGENTS.md`, `terminology_dictionary.md`, or `audit_terms.py`.
+
+---
+
+## Authoritative Governance & References
+
+Always cross-check candidate changes against the workspace rules and sibling skills before proposing replacements:
+- Master directive & tone/terminology invariants: [AGENTS.md](../../../AGENTS.md)
+- Persian technical dictionary: [terminology_dictionary.md](../thesis-persian-terminology/references/terminology_dictionary.md)
+- Polysemous arbitration criteria (`سنتز`, `استنتاج`, `روش/رویکرد/معماری`, `موازنه`, `تبادل/انتقال/گذار`): [disambiguation_guide.md](../thesis-persian-terminology/references/disambiguation_guide.md)
+- Prose & AI-hype audit: [thesis-scholarly-writing](../thesis-scholarly-writing/SKILL.md)
+- Chapter boundaries: [chapter_boundaries.md](../thesis-chapter-architect/references/chapter_boundaries.md)
+
+---
+
+## Step-by-Step Refinement Pipeline
+
+### Phase 1: Input Triage & Full Multi-File Extraction
+1. **Parse Target Terms**: Accept comma- (`،` / `,`) or whitespace-separated terms after `/refine-thesis`. If a token appears to have a user typo (e.g., missing delimiter `مداجههقابلیت` or misspelled root `تیمن`), split/include **both** the exact literal token (to prove `0` matches) and the intended root.
+2. **Extract Every Occurrence Across All 8 Canonical Files**:
+   Run the workspace batch extractor:
+   ```powershell
+   python .agents/skills/refine-thesis/scripts/extract_batch.py --terms "<term1>" "<term2>" --out-dir "<scratch_dir>"
+   ```
+   (When executing inside a conversation with an artifact scratch folder, pass `--out-dir "<appDataDir>\brain\<conversation-id>\scratch"` so extract logs stay cleanly separated from the repository.)
+3. **Inspect 100% of Matches**: Read every generated `extract_<term>.txt` file completely (using `ByteOffset` chunks if $>46\text{ KB}$). Never rely only on top matches or counts. For candidate edits requiring surrounding paragraph/table/caption context, read bounded `<100`-line slices of the target `.tex` files.
+
+### Phase 2: Four-Axis Contextual Evaluation
+Evaluate **every occurrence** in its syntactic, mathematical, and chapter context across four axes:
+
+1. **Epistemological & Architectural Taxonomy**:
+   - Enforce `روش` (`RS-DRL`, named baselines) vs. `رویکرد` (paradigms/families, `رویکرد فیلتر ایمنی زمان اجرا`) vs. `معماری`/`الگو`/`چارچوب` (`معماری دوسطحی \rsdrlplus`, `الگوی \sgos`, `الگوی \caepv`).
+   - Enforce `وارسی مدل [آماری]` (`UPPAAL-SMC`/`PRISM`) vs. `اعتبارسنجی صوری` (`Formal Verification`) vs. exhaustive/surrogate candidate checks.
+   - Enforce strict domain distinctions: `ایمنی` (*Safety*) vs. `امنیت` (*Security*), `محرک‌ها` (*Actuators*) vs. `عملگرها` (*Operators*), `سیستم` (managed/CPS) vs. `سامانه` (banned), `واحد` (`MAPE-K` blocks) vs. `مؤلفه` (vector elements/CBSE), and exact PG-ALR framing (3 sequential stages across 2 execution branches).
+2. **Calque & Semantic Precision**:
+   - Flag literal English calques (e.g., `عدم‌قطعیت سنگین`, `جریمه سنگین مصرف باتری`, `تضعیف صوری`, `در مواجهه با ... روبه‌روست`, `با نرخی درجه‌دوم`, `عدم قابلیت تطبیق`, `قابلیت اعتماد ملموس`, subjectless passives lacking `از`).
+   - Check false cognates and mathematical pairings (`بازه` vs. `دامنه`, `تأخیر` vs. `زمان اجرا`, geometric `حول $a_0$`, `پاداش ترکیبی` in Eq. `\ref{eq:rsdrl_mult_reward}`, `اهداف ترکیبی \lr{TTS}`).
+3. **Persian Orthography & ZWNJ Uniformity**:
+   - Standardize ZWNJ compounds (`حلقه‌بسته`, `قابل‌اعتماد`, `زمان‌آگاه`, `شبیه‌ساز`, `پنج‌گانه`/`شش‌گانه`, `پیش‌نگرانه`, `گوش‌دادن`) and joined forms (`برخلاف`, numeric `۶۰گانه`/`۸گانه`).
+   - Enforce hamza (`مأموریت`, `مؤلفه`) and remove archaic extra `ی` (`شبکه‌ی` $\rightarrow$ `شبکه`).
+4. **Clustering, Pleonasm & Anti-Hype Check**:
+   - Eliminate nearby lexical echoes (e.g., adjacent `محوری` + `حول`, repeated `در مواجهه با ... روبه‌روست`, duplicate `برخط` in the same clause), stacked modifiers (`آموزش سنگین عمیق`), and banned bureaucratic/AI fillers (`می‌گردد`, `می‌نماید`, `نوین`, `چشمگیر`, `فوق‌العاده`).
+
+### Phase 3: Triage, Approval Gate & Synchronized Edits
+1. **Present Plan & Edge Cases**: Group findings into **definite defects** vs. **stylistic/nuanced candidates**. Present concrete diffs with clickable `file:///path#L...` links and 2–4 sharp Open Questions (using an Implementation Plan artifact with `RequestFeedback: true` when `/plan` is active or when multi-file changes span chapters). Stop and wait for explicit approval before editing repository files.
+2. **Apply Surgical Edits**: After approval, edit only the verified lines in `.tex` files without disturbing unrelated prose, citations, or labels.
+3. **Synchronize the Living Catalog** (for reusable generalizable rules resolved in the batch):
+   - Append concise rule bullets in Section 4 of [AGENTS.md](../../../AGENTS.md).
+   - Add a summary row to [terminology_dictionary.md](../thesis-persian-terminology/references/terminology_dictionary.md).
+   - Add precision-tested regex checks to [audit_terms.py](../thesis-persian-terminology/scripts/audit_terms.py) (`COMPOUND_RULES` or `RAW_LINE_RULES`), verifying zero false positives against valid usages.
+
+### Phase 4: Full-Pipeline Verification
+1. **Run Automated Audits & Post-Edit Extraction**:
+   ```powershell
+   python .agents/skills/thesis-persian-terminology/scripts/audit_terms.py
+   python .agents/skills/thesis-scholarly-writing/scripts/audit_prose.py
+   python .agents/skills/refine-thesis/scripts/extract_batch.py --terms "<term1>" "<term2>" --out-dir "<scratch_dir>"
+   ```
+   Require `TOTAL VIOLATIONS FOUND: 0` and `TOTAL STYLE VIOLATIONS: 0 | ADVISORY WARNINGS: 0`.
+2. **Compile Full Dissertation (Whenever `.tex` Files Were Modified)**:
+   If an interrupted build previously left partial `.aux`/`.out` files, run `clean_build.py` first; otherwise execute:
+   ```powershell
+   .\compile_thesis.ps1
+   ```
+   Confirm exit code `0`, `Undefined references: 0`, `Undefined citations: 0`, `Hyperref warnings: 0`, `Overfull \hbox > 10pt: 0`, and automatic auxiliary artifact purge.
+3. **Record Results**: Update `walkthrough.md` (when present in the artifact directory) and summarize modified files, Living Catalog updates, post-edit occurrence counts, and build verification metrics using clickable `file:///` links.

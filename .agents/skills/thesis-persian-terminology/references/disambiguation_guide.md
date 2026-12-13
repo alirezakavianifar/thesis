@@ -28,10 +28,11 @@ The term **سنتز** (*Synthesis*) possesses multiple distinct technical meanin
 - **`استنباط`** (*Abduction / Statistical Inference*): Probabilistic estimation from sample data (`استنباط آماری`).
 - **`قیاس`** (*Analogy*): Comparing analogous systems.
 
-### 2.2 «ترکیب» vs «ترکیب‌بندی» vs «تلفیق»
+### 2.2 «ترکیب» vs «ترکیب‌بندی» vs «تلفیق» vs «ادغام / تجمیع / تعبیه»
 - **`ترکیب`** (*Combination*): Combining mathematical terms, weights, or objectives ($\alpha \cdot r_{\text{ext}} + \beta \cdot r_{\text{int}}$).
 - **`ترکیب‌بندی`** (*Composition / Choreography*): Structural arrangement of microservices, patterns, or architectural layers.
-- **`تلفیق`** (*Integration / Fusion*): Harmonious fusion of distinct paradigms (e.g., `تلفیق روش‌های صوری و یادگیری تقویتی`).
+- **`تلفیق`** (*Integration / Fusion*): Harmonious fusion of distinct paradigms or learning mechanisms (e.g., `تلفیق روش‌های صوری و یادگیری تقویتی`, `تلفیق شکل‌دهی پاداش با بازپخش تجربه`, `تلفیق حلقه‌های کنترلی خودمختار با روش‌های تصمیم‌گیری هوشمند`).
+- **`ادغام` vs `تجمیع` vs `تعبیه`** (*Merging* vs *Aggregation* vs *Embedding*): Reserve `ادغام` for literal merging of records or table rows (`ادغام ردیف یکسان`); use `تجمیع` for packing heterogeneous sensory/control variables into a state vector ($s_t$); use `تعبیه` for placing an asynchronous thread or verification unit within a feedback loop.
 
 ### 2.3 «روش» vs «رویکرد» vs «معماری / چارچوب / الگو»
 These four levels are **strictly non-interchangeable** across the dissertation:
@@ -44,6 +45,21 @@ These four levels are **strictly non-interchangeable** across the dissertation:
 - **`جابه‌جایی`** (*Coordinate Move / Displacement*): Reserved for discrete $\pm 1$ steps along coordinate axes in the local search neighborhood (`جابه‌جایی ۱-گامی`, `جابه‌جایی‌های محلی`). Do not rotate interchangeably with `انحراف` (reserved for constraint/estimation deviations) or `حرکت`, and never use `جابه‌جایی` for statistical *Distribution Shift* (`تغییرات توزیع داده‌ها`).
 - **`انتقال` vs `گذار`** (*Transfer / Transmission / Markov Probability* vs *RL Experience Tuple*): Use `گذار` exclusively for RL experience tuples $(s, a, r, s')$ stored in replay buffers; reserve `انتقال` for Markov transition probability (`تابع احتمال انتقال حالت`), packet transmission (`انتقال پیام`), periodic target-network copying (`انتقال به شبکه هدف`), and cross-domain transfer (`انتقال بین‌دامنه‌ای`).
 - **`موازنه` vs `مصالحه`** (*Trade-off*): Standardize 100% on **`موازنه`** (`موازنه‌های مهندسی`, `منحنی موازنه پارتو`, `تحلیل موازنه`), eliminating `مصالحه` across all chapters.
+
+### 2.5 «خودوفق» vs «خودوفقی» vs «انطباق» vs «تطبیق» vs «وفقی»
+These five morphological forms are **strictly non-interchangeable** across the dissertation:
+- **`خودوفق`** (*Self-Adaptive* — compound adjective): Modifies systems, controllers, and architectures (`سیستم‌های خودوفق`, `کنترل‌کننده خودوفق`, `معماری تصمیم‌گیری خودوفق`). Never use `خودتطبیق‌پذیر`, `خودسازگار`, or `سیستم‌های خودوفقی`.
+- **`خودوفقی`** (*Self-Adaptation* — abstract noun): Refers exclusively to the overarching paradigm, discipline, or architectural capability (`پارادایم خودوفقی`, `حوزه خودوفقی`, `قابلیت خودوفقی`, `زیربنای نظری خودوفقی`). Never use `خودتطبیقی`, `خودسازگاری`, `خودوفق‌سازی`, or `خودوفقی` as a modifier for strategies/goals (`راهبردهای انطباق`, `اهداف وفقی`).
+- **`انطباق`** (*Adaptation* [structural/process] **and** *Conformance* [verification] — verbal noun):
+  1. *Structural/Architectural Adaptation*: Used for fixed architectural nouns, processes, and decisions (`چرخه انطباق`, `فرآیند انطباق`, `حلقه انطباق`, `طرح انطباق`, `سیاست انطباق`, `فرمان انطباق`, `مسئله انطباق`, `گام انطباق`, `تصمیمات انطباق`, `انطباق پیش‌نگرانه`, `انطباق چندهدفه`).
+  2. *Conformance / Specification Satisfaction*: Used for formal specification or surrogate-model compliance (`انطباق با مشخصه‌ها`, `انطباق با اهداف کیفیت خدمات`, `انطباق با مدل‌های جانشین`, `نرخ انطباق`, `آستانه انطباق`, `بردار انطباق`).
+  Never use `فضای انطباق` (use `فضای وفقی`), `ضرورت انطباق` (use `ضرورت انجام تطبیق`), `عدم انطباق` for *Unadapted* (use `عدم/بدون انجام تطبیق`), or `انطباقی`.
+- **`تطبیق` / `انجام تطبیق`** (*Adapting to* / *Executing Adaptation* / *Comparative Matching*):
+  1. *Dynamic Adapting*: Active adapting *to* changes or drift (`تطبیق با تغییرات`, `تطبیق با رانش مفهومی`, `تطبیق با شرایط جدید`, `خود را با محیط تطبیق دهند`).
+  2. *Execution / Triggering / Baseline Absence*: `انجام تطبیق`, `ضرورت انجام تطبیق`, `عدم/بدون انجام تطبیق` (*Unadapted*), `زمان انجام تطبیق`, `مراحل انجام تطبیق`, `ناکامی در انجام تطبیق`, `نوبت انجام تطبیق`.
+  3. *Comparative Matching*: `تحلیل تطبیقی`, `آزمون‌های محک تطبیقی`, `تطبیق دادن وضعیت با اهداف`.
+  Never use `مدیریت تطابق`, `تطبیق پویا`, `فرآیند انجام تطبیق`, or `تحلیل انطباقی`.
+- **`وفقی`** (*Adaptive* — relative adjective): Modifies decision spaces, options, actions, goals, agents, and algorithms (`فضای وفقی`, `گزینه وفقی`, `اقدامات وفقی`, `اهداف وفقی`, `عامل وفقی`, `الگوریتم وفقی`). Never substitute `انطباقی` or `تطبیق‌پذیر`.
 
 ---
 
