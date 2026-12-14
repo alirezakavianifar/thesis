@@ -489,6 +489,14 @@ TERM_RULES = [
     (r"ردپا(?:ی|های)?[\s\u200c]+(?:محیطی|پروازی)", "داده‌های ثبت‌شده محیطی / داده‌های ثبت‌شده پروازی", "Avoid ecological-footprint ambiguity of ردپاهای محیطی/پروازی; reserve ردپا for footprints"),
     (r"دامنه(?:[\s\u200c]*های)?[\s\u200c]+کاربرد(?:ی|ها)?", "حوزه کاربرد / بسترهای کاربردی", "Reserve دامنه for دانش دامنه / مستقل از دامنه / بین‌دامنه‌ای; use حوزه کاربرد for application scope"),
     (r"مدیریت[\s\u200c]+هم(?:روندی|زمانی)", "کنترل همروندی", "Concurrency control is کنترل همروندی, never مدیریت همروندی/همزمانی"),
+    (r"\bتاخیر(?:ی|ات|های)?\b", "تأخیر", "Enforce mandatory hamza orthography in تأخیر"),
+    (r"آرایش(?:\s+پروازی)?\s+گسسته", "آرایش پراکنده / آرایش پروازی پراکنده", "DARTSim GoLoose formation is آرایش پراکنده, not آرایش گسسته"),
+    (r"فضا(?:ها|های)?[\s\u200c]+گسسته[\s\u200c]+شبکه‌ای|گزینه‌های[\s\u200c]+شبکه‌ای", "فضاهای گسسته ترکیبی / گزینه‌های قابل بررسی", "Avoid grid/network collision (شبکه‌ای) on DARTSim combinatorial spaces; preserve جستجوی شبکه‌ای for Grid Search"),
+    (r"محیط‌های[\s\u200c]+نرم(?![\s\u200c]*(?:افزار|کیفیت))", "محیط‌های با نیازمندی‌های نرم کیفیت خدمات", "Avoid truncated calque محیط‌های نرم; specify نیازمندی‌های نرم کیفیت خدمات"),
+    (r"(?:قید|در)[\s\u200c]+نرم[\s\u200c]+\$?L_1", "قید نُرم برداری L_1 / در نُرم L_1", "Use damma نُرم on mathematical L_1 norm to prevent collision with نَرم (Soft)"),
+    (r"چندمحوره[\s\u200c]+نامقید|آستانه[\s\u200c]+مجاز[\s\u200c]+ت[أا]خیر[\s\u200c]+بلادرنگ", "همسایگی مکعبی بدون قید در نُرم L_∞ / سقف بودجه زمانی بلادرنگ", "Avoid awkward چندمحوره نامقید calque and conflating QoS آستانه مجاز with real-time deadline budget"),
+    (r"(?<![آ-ی\u200c])فضای[\s\u200c]+حساسیت", "زیرفضای حساسیت", "Standardize S_XAI subspace on زیرفضای حساسیت (never bare فضای حساسیت)"),
+    (r"تحلیل[\s\u200c]+حساسیت[\s\u200c]+ب[عُ]د[\s\u200c]+زیرفضای[\s\u200c]+(?:حساسیت\s+)?شاپلی", "تحلیل اثر بُعد زیرفضای حساسیت شاپلی", "Avoid duplicate حساسیت ... حساسیت echo on m ablation"),
 ]
 
 # Rules evaluated against the unstripped LaTeX line (before \lr{...} stripping)
