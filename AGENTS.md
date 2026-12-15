@@ -74,6 +74,7 @@ Core non-negotiable invariants (full list enforced by `audit_terms.py`):
 - `واحد پایش / واحد تحلیل / واحد برنامه‌ریزی / واحد اجرا` (for `MAPE-K` architectural units; never `حلقه پایش` or bare `برنامه‌ریز`)
 - `فهرست` (never `لیست`) | `مسئله` (never `مساله`) | Clear, self-explanatory section/paragraph titles naming the target mechanism, metric, or testbed (never bare `چالش‌ها`, `مسیر سریع:`, or `نکات تحلیلی پیرامون...`)
 - `معادله / معادلات` strictly for equations with unknowns to solve or canonical named equations (e.g., `معادلات بلمن`); `رابطه / روابط` (never `رابطه‌ی`) for defining formulas, set-builder definitions, selection rules, and equivalences (`\equiv`); `نامساوی` for $\le, \ge, <, >$ bounds (`eq:chernoff_bound`, `eq:complexity_bound`, `eq:app_invariant3_formal`)
+- `ضریب مقیاس انحراف نسبی` (never `خطای کسری` / `ضریب مقیاس کسری` / `انحراف کسری`) | `ضریب توانی` (never `عبارت توان‌دار`) | `بدون سوگیری آماری` (never `شکاف حاشیه‌ای صفر`) | Reserve `تحقق` strictly for `تحقق اهداف / آستانه‌ها` (never `تحقق می‌یابد` / `محقق می‌سازد`)
 
 ---
 
@@ -94,7 +95,7 @@ Each chapter has an immutable scientific scope (details in [chapter_boundaries.m
 
 1. **BiDi Math Mode**: Typeset decimals, fractions, thousands commas, decibels, and units in math mode: `$70.5\%$`, `$137/200$`, `$2{,}000$`, `$0.485\,\text{ms}$`, `$-40\,\text{dB}$`.
 2. **Heading Safety**: Wrap math/Latin macros in `\texorpdfstring{$...$}{...}` inside headings.
-3. **Cross-References**: Keep bare (`شکل \ref{fig:...}`, `جدول \ref{tab:...}`, `بخش \ref{sec:...}`)—never wrap in `\lr{...}`.
+3. **Cross-References**: Keep bare (`شکل \ref{fig:...}`, `جدول \ref{tab:...}`, `بخش \ref{sec:...}`)—never wrap in `\lr{...}`. Always cite equation/relation/inequality numbers explicitly via `\ref{eq:...}` (never positional phrases such as `رابطه زیر`, `رابطه بالا`, `معادلات فوق`, `نامساوی زیر`, or `به صورت زیر` before equations).
 4. **Footnotes**: Use `\LTRfootnote{...}` on **first mention globally**; never inside headings, captions, or tables.
 5. **Mandatory Build Pipeline (`compile_thesis.ps1`)**: Never invoke `xelatex`/`bibtex` manually. Always use:
    ```powershell

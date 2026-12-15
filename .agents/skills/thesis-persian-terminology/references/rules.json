@@ -1671,6 +1671,11 @@
       "desc": "Standardize Safety Shield as فیلتر ایمنی زمان اجرا / فیلتر ایمنی (keeping Runtime Safety Shield footnote on first mention)"
     },
     {
+      "pattern": "(?<![آ-ی\\u200c])محافظ(?:های)?[\\s\\u200c]+(?:ایمنی|صوری|سنتی|ایستا|زمان[\\s\\u200c]+اجرا|برخط)(?![آ-ی\\u200c])",
+      "replacement": "فیلتر ایمنی زمان اجرا / فیلتر ایمنی",
+      "desc": "Avoid محافظ for Safety Shield (collides with محافظت‌شده in Prop. 2 and محافظه‌کارانه); use فیلتر ایمنی زمان اجرا / فیلتر ایمنی"
+    },
+    {
       "pattern": "\\bمرسوم\\b",
       "replacement": "پیشین / رایج / استاندارد / پایه (یا حذف)",
       "desc": "Avoid redundant filler مرسوم"
@@ -2609,6 +2614,31 @@
       "pattern": "\\bمساله\\b",
       "replacement": "مسئله",
       "desc": "Enforce hamza orthography مسئله over مساله"
+    },
+    {
+      "pattern": "(?:ضریب[\\s\\u200c]+مقیاس[\\s\\u200c]+(?:خطای[\\s\\u200c]+)?کسری|خطای[\\s\\u200c]+کسری|انحراف[\\s\\u200c]+کسری)",
+      "replacement": "ضریب مقیاس انحراف نسبی / انحراف نسبی",
+      "desc": "Use انحراف نسبی instead of کسری/خطای کسری for constraint deficit to avoid collision with surrogate error"
+    },
+    {
+      "pattern": "عبارت[\\s\\u200c]+توان[\\s\\u200c]*دار",
+      "replacement": "ضریب توانی / جمله توانی",
+      "desc": "Replace literal power-term calque عبارت توان‌دار with standard Persian ضریب توانی / جمله توانی"
+    },
+    {
+      "pattern": "شکاف[\\s\\u200c]+حاشیه[\\u200c ]*ای[\\s\\u200c]+صفر",
+      "replacement": "بدون سوگیری آماری",
+      "desc": "Replace opaque McNemar marginal-gap calque شکاف حاشیه‌ای صفر with بدون سوگیری آماری"
+    },
+    {
+      "pattern": "تحقق[\\s\\u200c]+می[\\s\\u200c]*یابد|محقق[\\s\\u200c]+می[\\s\\u200c]*(?:سازد|کند)",
+      "replacement": "فراهم می‌کند / پوشش می‌دهد / انجام می‌شود",
+      "desc": "Avoid bureaucratic تحقق می‌یابد / محقق می‌سازد; reserve تحقق for تحقق اهداف / آستانه‌ها"
+    },
+    {
+      "pattern": "(?:رابطه|روابط|معادله|معادلات|نامساوی|نامساوی‌های|فرمول|فرمول‌های|فرمول‌بندی|تساوی)\\s+(?:\\S+\\s+){0,2}?(?:زیر|فوق|بالا|ذیل|پیشین|قبلی|بعدی|آتی|زیرین|بالایی)",
+      "replacement": "رابطه / معادله / نامساوی \\ref{eq:...}",
+      "desc": "Never use relative positional math references (رابطه زیر, معادلات فوق, نامساوی زیر); always cite the equation number via \\ref{eq:...}"
     }
   ],
   "raw_line_rules": [
@@ -2983,7 +3013,7 @@
       "desc": "Set/metric definitions are رابطه, not معادله"
     },
     {
-      "pattern": "معادله[\\s~\\u200c]*\\\\ref\\{eq:(?:chernoff_bound|recoverability_margin|utility_incentive|norm_conf_buffer|shap_projection|margin_gate|xai_neighborhood|alr_selection|app_invariant3_formal|subsumption_limit|complexity_bound|tensor_eval_bound|compliance_vector|rsdrl_mult_reward|dqn_loss_rsdrlplus|pctl_query|smc_acceptance_rule|r_smc_conjunction|bernoulli_shaping|shaped_bellman_target|delta_def_formula|guided_prob|dynamic_ropt|r_safe_cm|r_cm_reshaped)\\}",
+      "pattern": "معادله[\\s~\\u200c]*\\\\ref\\{eq:(?:chernoff_bound|chernoff_eval_bound|recoverability_margin|utility_incentive|norm_conf_buffer|shap_projection|margin_gate|xai_neighborhood|alr_selection|app_invariant3_formal|subsumption_limit|complexity_bound|tensor_eval_bound|compliance_vector|rsdrl_mult_reward|dqn_loss_rsdrlplus|pctl_query|smc_acceptance_rule|r_smc_conjunction|bernoulli_shaping|shaped_bellman_target|delta_def_formula|guided_prob|dynamic_ropt|r_safe_cm|r_cm_reshaped|deltaiot_pdr|deltaiot_E_total|deltaiot_E_node|P_total|P_loss_path|L_total|deltaiot_state_space|deltaiot_action_space|deltaiot_reward_energy|deltaiot_reward_tt|optimal_policy_obj|cartesian_action_space|opt_min_energy|pure_inference_argmax|wilcoxon_stat|vargha_delaney_a12|mcnemar_test|app_state_vector_12d)\\}",
       "replacement": "رابطه / نامساوی \\ref{...}",
       "desc": "Do not use معادله for defining formulas, set definitions, selection rules, equivalences, or inequalities"
     }
