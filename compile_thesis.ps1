@@ -56,7 +56,8 @@ param(
     [switch]$NoBib,
     [switch]$NoClean,
     [switch]$NoVerify,
-    [switch]$Open
+    [switch]$Open,
+    [switch]$Quiet
 )
 
 $ErrorActionPreference = "Stop"
@@ -295,14 +296,31 @@ $Stopwatch = [System.Diagnostics.Stopwatch]::StartNew()
 
 function Invoke-BuildCommand([string]$Executable, [string[]]$Arguments, [string]$Description) {
     Write-Step $Description "$Executable $($Arguments -join ' ')"
-    $process = Start-Process -FilePath $Executable -ArgumentList $Arguments -NoNewWindow -Wait -PassThru
-    if ($process.ExitCode -ne 0) {
-        Write-Failure "$Description failed with exit code $($process.ExitCode)."
-        if (Test-Path $LogFile) {
-            Write-Host "`n--- Tail of $LogFile (Last 25 lines) ---" -ForegroundColor DarkYellow
-            Get-Content $LogFile -Tail 25
+    if ($Quiet) {
+        $tmpOut = [System.IO.Path]::GetTempFileName()
+        $tmpErr = [System.IO.Path]::GetTempFileName()
+        $process = Start-Process -FilePath $Executable -ArgumentList $Arguments -RedirectStandardOutput $tmpOut -RedirectStandardError $tmpErr -NoNewWindow -Wait -PassThru
+        if ($process.ExitCode -ne 0) {
+            Write-Failure "$Description failed with exit code $($process.ExitCode)."
+            if (Test-Path $tmpErr) { Get-Content $tmpErr -Tail 15 }
+            if (Test-Path $LogFile) {
+                Write-Host "`n--- Tail of $LogFile (Last 25 lines) ---" -ForegroundColor DarkYellow
+                Get-Content $LogFile -Tail 25
+            }
+            Remove-Item $tmpOut, $tmpErr -ErrorAction SilentlyContinue
+            exit $process.ExitCode
         }
-        exit $process.ExitCode
+        Remove-Item $tmpOut, $tmpErr -ErrorAction SilentlyContinue
+    } else {
+        $process = Start-Process -FilePath $Executable -ArgumentList $Arguments -NoNewWindow -Wait -PassThru
+        if ($process.ExitCode -ne 0) {
+            Write-Failure "$Description failed with exit code $($process.ExitCode)."
+            if (Test-Path $LogFile) {
+                Write-Host "`n--- Tail of $LogFile (Last 25 lines) ---" -ForegroundColor DarkYellow
+                Get-Content $LogFile -Tail 25
+            }
+            exit $process.ExitCode
+        }
     }
 }
 

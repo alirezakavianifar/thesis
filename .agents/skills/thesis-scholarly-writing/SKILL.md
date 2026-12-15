@@ -12,6 +12,7 @@ This skill enforces high-impact doctoral prose standards modeled after top Europ
 
 ### 1. Reader-Centricity & Cognitive Cadence
 - Evaluate modified prose from the perspective of a rigorous external doctoral examiner.
+- **CS/SE Standard First, Simplicity Second**: Use words and phrasing commonly established in Software Engineering and Computer Science first, and among valid options always select the **simplest, easiest-to-understand** words and sentence structures for the reader.
 - If a sentence is long, convoluted, breathy, or causes excessive cognitive load, break it down into clean, balanced declarative clauses.
 - Use natural sentence cadence and authoritative academic Persian.
 

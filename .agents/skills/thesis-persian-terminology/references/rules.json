@@ -1,0 +1,2941 @@
+{
+  "term_rules": [
+    {
+      "pattern": "\\bسامانه\\b",
+      "replacement": "سیستم",
+      "desc": "سامانه 100% strictly banned; use سیستم"
+    },
+    {
+      "pattern": "\\bسامانه‌ها\\b",
+      "replacement": "سیستم‌ها",
+      "desc": "سامانه‌ها 100% strictly banned; use سیستم‌ها"
+    },
+    {
+      "pattern": "\\bسامانه‌های\\b",
+      "replacement": "سیستم‌های",
+      "desc": "سامانه‌های 100% strictly banned; use سیستم‌های"
+    },
+    {
+      "pattern": "زمان[- ]واقعی",
+      "replacement": "بلادرنگ",
+      "desc": "زمان واقعی banned; use بلادرنگ"
+    },
+    {
+      "pattern": "زمان[- ]حقیقی",
+      "replacement": "بلادرنگ",
+      "desc": "زمان حقیقی banned; use بلادرنگ"
+    },
+    {
+      "pattern": "\\bبی‌درنگ\\b",
+      "replacement": "بلادرنگ",
+      "desc": "بی‌درنگ avoided; use بلادرنگ"
+    },
+    {
+      "pattern": "\\bمکانیسم\\b",
+      "replacement": "سازوکار",
+      "desc": "مکانیسم banned; use سازوکار"
+    },
+    {
+      "pattern": "\\bمکانیسم‌ها\\b",
+      "replacement": "سازوکارها",
+      "desc": "مکانیسم‌ها banned; use سازوکارها"
+    },
+    {
+      "pattern": "\\bمکانیسم‌های\\b",
+      "replacement": "سازوکارهای",
+      "desc": "مکانیسم‌های banned; use سازوکارهای"
+    },
+    {
+      "pattern": "\\bاستاتیک\\b",
+      "replacement": "ایستا",
+      "desc": "استاتیک banned; use ایستا"
+    },
+    {
+      "pattern": "\\bمینی[ -]?بچ\\b",
+      "replacement": "دسته‌های کوچک داده",
+      "desc": "مینی‌بچ banned; use دسته‌های کوچک داده"
+    },
+    {
+      "pattern": "\\bحیاتی\\b",
+      "replacement": "کلیدی / بنیادین / تعیین‌کننده",
+      "desc": "حیاتی banned due to journalistic tone"
+    },
+    {
+      "pattern": "\\bنوین\\b",
+      "replacement": "پیشنهادی / پیشرفته / مدرن / جدید",
+      "desc": "نوین 100% banned; use پیشنهادی or modern"
+    },
+    {
+      "pattern": "\\bانقلابی\\b",
+      "replacement": "مؤثر / پیشرفته",
+      "desc": "انقلابی banned hype word"
+    },
+    {
+      "pattern": "\\bشگفت‌انگیز\\b",
+      "replacement": "اثبات‌شده / مؤثر",
+      "desc": "شگفت‌انگیز banned hype word"
+    },
+    {
+      "pattern": "\\bدگرگون‌ساز\\b",
+      "replacement": "اثرگذار / توسعه‌یافته",
+      "desc": "دگرگون‌ساز banned hype word"
+    },
+    {
+      "pattern": "\\bچشمگیر\\b",
+      "replacement": "به طور قابل‌ملاحظه‌ای / شدید",
+      "desc": "چشمگیر banned; report quantitative delta"
+    },
+    {
+      "pattern": "\\bفوق‌العاده\\b",
+      "replacement": "بسیار / با محدودیت بالا",
+      "desc": "فوق‌العاده banned hype intensifier"
+    },
+    {
+      "pattern": "\\bفوق‌سریع\\b",
+      "replacement": "بلادرنگ / زیر میلی‌ثانیه‌ای",
+      "desc": "فوق‌سریع banned; state exact latency bound"
+    },
+    {
+      "pattern": "\\bلاگ\\b",
+      "replacement": "سوابق",
+      "desc": "لاگ banned; use سوابق عملیاتی / سوابق غیربرخط"
+    },
+    {
+      "pattern": "\\bلاگ‌ها\\b",
+      "replacement": "سوابق",
+      "desc": "لاگ‌ها banned; use سوابق عملیاتی"
+    },
+    {
+      "pattern": "\\bتئوریک\\b",
+      "replacement": "نظری",
+      "desc": "تئوریک banned; use نظری"
+    },
+    {
+      "pattern": "\\bفرمولاسیون\\b",
+      "replacement": "فرمول‌بندی",
+      "desc": "فرمولاسیون banned; use فرمول‌بندی"
+    },
+    {
+      "pattern": "\\bپلتفرم\\b",
+      "replacement": "بستر / سکو",
+      "desc": "پلتفرم banned; use بستر پیاده‌سازی / سکو"
+    },
+    {
+      "pattern": "\\bفال‌بک\\b",
+      "replacement": "پشتیبان",
+      "desc": "فال‌بک banned; use پشتیبان"
+    },
+    {
+      "pattern": "\\bاتمیک\\b",
+      "replacement": "تجزیه‌ناپذیر",
+      "desc": "اتمیک banned; use تجزیه‌ناپذیر"
+    },
+    {
+      "pattern": "\\bنرده‌ای\\b",
+      "replacement": "عددی / مقدار عددی",
+      "desc": "نرده‌ای is archaic and misleading in RL; use عددی / مقدار عددی"
+    },
+    {
+      "pattern": "\\bمهندسان دامنه\\b",
+      "replacement": "خبرگان حوزه کاربرد",
+      "desc": "مهندسان دامنه is an awkward calque; use خبرگان حوزه کاربرد"
+    },
+    {
+      "pattern": "\\bدامنه عملیاتی\\b",
+      "replacement": "قلمرو عملیاتی",
+      "desc": "Use قلمرو عملیاتی for Operational Envelope"
+    },
+    {
+      "pattern": "\\bکالیبراسیون\\b",
+      "replacement": "واسنجی",
+      "desc": "کالیبراسیون banned; use واسنجی"
+    },
+    {
+      "pattern": "\\bکاتالوگ\\b",
+      "replacement": "فهرست جامع",
+      "desc": "کاتالوگ banned; use فهرست جامع"
+    },
+    {
+      "pattern": "\\bفرکانس\\b",
+      "replacement": "بسامد / تواتر",
+      "desc": "فرکانس banned; use بسامد (کنترلی) or تواتر (به‌روزرسانی)"
+    },
+    {
+      "pattern": "\\bایزوله\\b",
+      "replacement": "مجزا / جداسازی",
+      "desc": "ایزوله banned; use مجزا / جداسازی"
+    },
+    {
+      "pattern": "\\bمدل‌چکینگ\\b",
+      "replacement": "وارسی مدل",
+      "desc": "مدل‌چکینگ banned; use وارسی مدل"
+    },
+    {
+      "pattern": "\\bدیاگرام\\b",
+      "replacement": "نمودار",
+      "desc": "دیاگرام banned; use نمودار"
+    },
+    {
+      "pattern": "\\bدرایور(?:ها|های|ی)?\\b",
+      "replacement": "راه‌انداز / راه‌اندازها",
+      "desc": "درایور banned; use راه‌انداز"
+    },
+    {
+      "pattern": "\\bاویونیک\\b",
+      "replacement": "الکترونیک پروازی",
+      "desc": "اویونیک banned; use الکترونیک پروازی"
+    },
+    {
+      "pattern": "\\bغیرهمگام\\b",
+      "replacement": "ناهمگام",
+      "desc": "غیرهمگام banned; use ناهمگام"
+    },
+    {
+      "pattern": "\\bبافتار\\b",
+      "replacement": "بستر / زمینه",
+      "desc": "بافتار banned calque; use بستر / زمینه"
+    },
+    {
+      "pattern": "\\bخودتطبیق‌پذیر\\b",
+      "replacement": "خودوفق",
+      "desc": "خودتطبیق‌پذیر banned; use خودوفق"
+    },
+    {
+      "pattern": "\\bخودتطبیقی\\b",
+      "replacement": "خودوفقی",
+      "desc": "خودتطبیقی banned; use خودوفقی"
+    },
+    {
+      "pattern": "\\bتطبیق[\\s\\u200c]*پذیر(?:ی)?\\b",
+      "replacement": "وفقی / قابلیت انطباق",
+      "desc": "تطبیق‌پذیر/ی banned; use وفقی / قابلیت انطباق"
+    },
+    {
+      "pattern": "\\bاقدام[‌های]* انطباقی\\b",
+      "replacement": "اقدام وفقی",
+      "desc": "اقدام انطباقی banned; use اقدام وفقی"
+    },
+    {
+      "pattern": "\\bگزینه[‌های]* انطباقی\\b",
+      "replacement": "گزینه‌های وفقی",
+      "desc": "گزینه‌های انطباقی banned; use گزینه‌های وفقی"
+    },
+    {
+      "pattern": "\\bاهداف انطباقی\\b",
+      "replacement": "اهداف وفقی",
+      "desc": "اهداف انطباقی banned; use اهداف وفقی"
+    },
+    {
+      "pattern": "\\bاستنتاج انطباقی\\b",
+      "replacement": "استنتاج وفقی",
+      "desc": "استنتاج انطباقی banned; use استنتاج وفقی"
+    },
+    {
+      "pattern": "\\bگزینه‌های انطباق\\b",
+      "replacement": "گزینه‌های وفقی",
+      "desc": "گزینه‌های انطباق banned; use گزینه‌های وفقی"
+    },
+    {
+      "pattern": "\\bسیستم‌های خودوفقی\\b",
+      "replacement": "سیستم‌های خودوفق",
+      "desc": "سیستم‌های خودوفقی banned; use سیستم‌های خودوفق"
+    },
+    {
+      "pattern": "\\bگزینه‌های نامزد\\b",
+      "replacement": "گزینه‌های کاندید",
+      "desc": "نامزد banned in optimization; use کاندید"
+    },
+    {
+      "pattern": "\\bمیانگیر بازپخش\\b",
+      "replacement": "بافر بازپخش",
+      "desc": "میانگیر banned in RL; use بافر بازپخش"
+    },
+    {
+      "pattern": "(?<![آ-ی\\u200c])فاز(?:ها|های)?(?![\\s\\u200c-]+فضا)(?![آ-ی\\u200c])",
+      "replacement": "گام / مرحله / حالت / زمان طراحی",
+      "desc": "فاز is an unassimilated loanword outside physics (فاز-فضا); use گام, مرحله, حالت, or زمان طراحی"
+    },
+    {
+      "pattern": "\\bگردش فرآیندی\\b",
+      "replacement": "جریان کاری",
+      "desc": "گردش فرآیندی awkward calque; use جریان کاری"
+    },
+    {
+      "pattern": "\\bفرآیند اعتبارسنجی صوری\\b",
+      "replacement": "اعتبارسنجی صوری",
+      "desc": "فرآیند اعتبارسنجی صوری is pleonastic; use اعتبارسنجی صوری"
+    },
+    {
+      "pattern": "شرایط مسابقه",
+      "replacement": "شرایط رقابتی",
+      "desc": "شرایط مسابقه banned; use شرایط رقابتی"
+    },
+    {
+      "pattern": "ت[اأ]خیر نوسانی|پرش زمانی(?:\\s+ت[اأ]خیر)?",
+      "replacement": "نوسان تأخیر",
+      "desc": "تأخیر نوسانی و پرش زمانی تأخیر banned; use نوسان تأخیر"
+    },
+    {
+      "pattern": "روش‌های مرجع ایستا|پیکربندی مرجع ایستا",
+      "replacement": "پیکربندی ایستا / روش‌های رقیب",
+      "desc": "مرجع ایستا ambiguous with bibliography; use پیکربندی ایستا / روش‌های رقیب"
+    },
+    {
+      "pattern": "\\bخط(?:وط)?[\\s\\u200c]+پایه\\b",
+      "replacement": "روش‌های رقیب / روش‌های پایه / مبنای مقایسه",
+      "desc": "خط پایه is a literal baseline calque; use روش‌های رقیب / پایه / مبنای مقایسه"
+    },
+    {
+      "pattern": "نخ[\\s\\u200c-]?امن",
+      "replacement": "ریسمان‌امن",
+      "desc": "نخ‌امن banned; use ریسمان‌امن"
+    },
+    {
+      "pattern": "(?<![آ-ی\\u200c])(?:تک|چند)[\\s\\u200c]*نخ(?:ی|[\\u200c]*(?:ها|های|هایی))?(?![آ-ی\\u200c])",
+      "replacement": "تک‌ریسمان / چندریسمانی",
+      "desc": "Compound نخ banned for thread; use ریسمان / چندریسمانی"
+    },
+    {
+      "pattern": "(?<![آ-ی\\u200c])نخ(?:ی|[\\u200c]*(?:ها|های|هایی))?(?![آ-ی\\u200c])",
+      "replacement": "ریسمان / ریسمان‌ها",
+      "desc": "نخ banned for thread; use ریسمان"
+    },
+    {
+      "pattern": "صف کاربری ناهمگام",
+      "replacement": "صف وظایف ناهمگام",
+      "desc": "صف کاربری ناهمگام banned; use صف وظایف ناهمگام"
+    },
+    {
+      "pattern": "مدیریت همزمانی بدون قفل",
+      "replacement": "کنترل همروندی بدون قفل",
+      "desc": "مدیریت همزمانی بدون قفل avoided; use کنترل همروندی بدون قفل"
+    },
+    {
+      "pattern": "مرجع\\s+(?:عددی|تشریحی)",
+      "replacement": "سناریوهای عددی مرجع / مثال‌های اجرایی عددی",
+      "desc": "مرجع عددی/تشریحی ambiguous/inverted; use سناریوهای عددی مرجع"
+    },
+    {
+      "pattern": "لایه مقدماتی",
+      "replacement": "سطح اول کنترل برخط",
+      "desc": "لایه مقدماتی misleading for real-time inference; use سطح اول کنترل برخط"
+    },
+    {
+      "pattern": "شبیه‌سازی‌های مقدماتی",
+      "replacement": "شبیه‌سازی‌های اولیه",
+      "desc": "شبیه‌سازی‌های مقدماتی avoided; use شبیه‌سازی‌های اولیه"
+    },
+    {
+      "pattern": "اعمال بر راه‌اندازها",
+      "replacement": "صدور فرمان‌ها به عملگرها",
+      "desc": "اعمال بر راه‌اندازها defective phrasing; use صدور فرمان‌ها به عملگرها"
+    },
+    {
+      "pattern": "فراپارامترهای بنیادین",
+      "replacement": "فراپارامترهای کلیدی",
+      "desc": "بنیادین inflation on parameters; use فراپارامترهای کلیدی"
+    },
+    {
+      "pattern": "\\bمهندسین\\b",
+      "replacement": "مهندسان",
+      "desc": "مهندسین non-standard plural in academic Persian; use مهندسان"
+    },
+    {
+      "pattern": "محافظ[هە][\\u200c\\s]?کارانه\\s+منفعل|محافظ[هە][\\u200c\\s]?کارانه\\s+انفعالی",
+      "replacement": "رفتارهای انفعالی (پدیده ایمنی ناشی از انفعال)",
+      "desc": "محافظه‌کارانه منفعل awkward compound; use رفتارهای انفعالی"
+    },
+    {
+      "pattern": "مرحله اجرای تجزی[هە][\\u200c\\s]?ناپذیر",
+      "replacement": "مرحله اجرا و اعمال فرمان‌های انطباق",
+      "desc": "تجزیه‌ناپذیر misplaced on MAPE-K execute phase; use مرحله اجرا و اعمال فرمان‌های انطباق"
+    },
+    {
+      "pattern": "جفت[\\s\\u200c]*های\\s+عمل-حالت",
+      "replacement": "زوج‌های حالت-عمل",
+      "desc": "جفت‌های عمل-حالت inverted and informal; use زوج‌های حالت-عمل"
+    },
+    {
+      "pattern": "جفت[\\s\\u200c]*های\\s+ناهمخوان",
+      "replacement": "زوج‌های ناهمخوان",
+      "desc": "جفت‌های ناهمخوان informal in statistics; use زوج‌های ناهمخوان"
+    },
+    {
+      "pattern": "جفت[\\s\\u200c]*(?:های\\s+)?متناظر",
+      "replacement": "زوج‌های متناظر",
+      "desc": "جفت‌های متناظر informal in statistics; use زوج‌های متناظر"
+    },
+    {
+      "pattern": "توابع پتانسیل دستی",
+      "replacement": "توابع پتانسیل وابسته به خبره / با طراحی دستی",
+      "desc": "توابع پتانسیل دستی awkward calque; use توابع پتانسیل وابسته به خبره / با طراحی دستی"
+    },
+    {
+      "pattern": "ویژگی‌های[\\s\\u200c]*دستکاری‌شده",
+      "replacement": "ابعاد متغیر در پالایش موضعی",
+      "desc": "ویژگی‌های دستکاری‌شده pejorative tone; use ابعاد متغیر در پالایش موضعی"
+    },
+    {
+      "pattern": "چرخه[\\s\\u200c]*وفقی",
+      "replacement": "چرخه انطباق",
+      "desc": "چرخه وفقی incorrect relative adjective; use چرخه انطباق"
+    },
+    {
+      "pattern": "طرح[\\s\\u200c]*وفقی",
+      "replacement": "طرح انطباق",
+      "desc": "طرح وفقی incorrect relative adjective; use طرح انطباق"
+    },
+    {
+      "pattern": "فرآیند[\\s\\u200c]*وفقی",
+      "replacement": "فرآیند انطباق",
+      "desc": "فرآیند وفقی incorrect relative adjective; use فرآیند انطباق"
+    },
+    {
+      "pattern": "تصمیمات[\\s\\u200c]*وفقی",
+      "replacement": "تصمیمات انطباق",
+      "desc": "تصمیمات وفقی incorrect relative adjective; use تصمیمات انطباق"
+    },
+    {
+      "pattern": "اعمال[\\s\\u200c]*وفقی",
+      "replacement": "اقدامات وفقی",
+      "desc": "اعمال وفقی ambiguous Arabic plural; use اقدامات وفقی"
+    },
+    {
+      "pattern": "رواداری",
+      "replacement": "سطح محدودیت دالان پروازی / حاشیه خطای مجاز",
+      "desc": "رواداری evokes social/religious tolerance in Persian; use سطح محدودیت دالان پروازی or حاشیه خطای مجاز"
+    },
+    {
+      "pattern": "\\bفرامین\\b",
+      "replacement": "فرمان‌ها / فرمان‌های کنترلی",
+      "desc": "فرامین archaic broken plural; use فرمان‌ها / فرمان‌های کنترلی"
+    },
+    {
+      "pattern": "حلقه‌های بازخوردی",
+      "replacement": "حلقه‌های بازخورد",
+      "desc": "حلقه‌های بازخوردی non-standard; use حلقه‌های بازخورد"
+    },
+    {
+      "pattern": "پاداش بازخوردی",
+      "replacement": "پاداش",
+      "desc": "پاداش بازخوردی pleonastic; use پاداش / سیگنال پاداش"
+    },
+    {
+      "pattern": "اعتبارسنجی صوری بازخورد",
+      "replacement": "اعتبارسنجی صوری در مسیر بازخورد",
+      "desc": "اعتبارسنجی صوری بازخورد misleading ezafe; use اعتبارسنجی صوری در مسیر بازخورد"
+    },
+    {
+      "pattern": "وضعیت مفروض",
+      "replacement": "وضعیت ارزیابی‌شده / حالت جاری",
+      "desc": "وضعیت مفروض ambiguous; use وضعیت ارزیابی‌شده / حالت جاری"
+    },
+    {
+      "pattern": "غیر[\\s\\u200c]*انسدادی",
+      "replacement": "غیرمسدودکننده",
+      "desc": "غیرانسدادی non-standard calque; use غیرمسدودکننده / بدون مسدودسازی"
+    },
+    {
+      "pattern": "فیلتر[\\s\\u200c]*انسدادی",
+      "replacement": "فیلتر مسدودکننده",
+      "desc": "فیلتر انسدادی non-standard calque; use فیلتر مسدودکننده"
+    },
+    {
+      "pattern": "مرز[\\s\\u200c]*عدم[\\s\\u200c]*انسداد",
+      "replacement": "مرز تفکیک غیرمسدودکننده",
+      "desc": "مرز عدم‌انسداد awkward calque; use مرز تفکیک غیرمسدودکننده"
+    },
+    {
+      "pattern": "انسداد محاسباتی",
+      "replacement": "وقفه محاسباتی / توقف محاسباتی",
+      "desc": "انسداد محاسباتی literal calque; use وقفه محاسباتی / توقف محاسباتی"
+    },
+    {
+      "pattern": "محیط[\\s\\u200c]*سخت[\\s\\u200c]*گیرانه",
+      "replacement": "محیط بسیار مقید / با قیود شدید",
+      "desc": "محیط سخت‌گیرانه anthropomorphic calque; use محیط بسیار مقید / با قیود شدید"
+    },
+    {
+      "pattern": "انسداد یا نوسان ت[اآأ]خیر",
+      "replacement": "توقف مسیر اجرا ... نوسان در تأخیر",
+      "desc": "انسداد یا نوسان تأخیر ambiguous false parallelism; decouple blocking from latency jitter"
+    },
+    {
+      "pattern": "پیشنهاد[‌های]*\\s+نامی",
+      "replacement": "پیشنهاد پایه سیاست / پیشنهاد اولیه سیاست",
+      "desc": "پیشنهاد نامی is an ambiguous calque; use پیشنهاد پایه سیاست"
+    },
+    {
+      "pattern": "مسیر[\\s\\u200c]+سریع[\\s\\u200c]+نامی",
+      "replacement": "مسیر سریع پایه",
+      "desc": "مسیر سریع نامی uses banned نامی; use مسیر سریع پایه"
+    },
+    {
+      "pattern": "اقدام[‌های]*\\s+نامی",
+      "replacement": "اقدام پایه / اقدام وفقی",
+      "desc": "اقدام نامی is ambiguous; use اقدام پایه / اقدام وفقی"
+    },
+    {
+      "pattern": "کاندیدای\\s+نامی",
+      "replacement": "کاندیدای پایه",
+      "desc": "کاندیدای نامی is ambiguous; use کاندیدای پایه"
+    },
+    {
+      "pattern": "گزینه\\s+نامی",
+      "replacement": "گزینه پایه",
+      "desc": "گزینه نامی is ambiguous; use گزینه پایه"
+    },
+    {
+      "pattern": "اقدام\\s+زمان[‌ ]اجرا",
+      "replacement": "اقدام در زمان اجرا / اقدام وفقی",
+      "desc": "اقدام زمان اجرا is a broken compound; use اقدام در زمان اجرا or اقدام وفقی"
+    },
+    {
+      "pattern": "برتری\\s+مجانبی",
+      "replacement": "برتری در عملکرد پایدار بلندمدت",
+      "desc": "برتری مجانبی is a stiff narrative calque; use برتری در عملکرد پایدار بلندمدت"
+    },
+    {
+      "pattern": "گذارای\\b",
+      "replacement": "گذرای / موقت",
+      "desc": "گذارای with intrusive alif is an orthographic error; use گذرای or موقت"
+    },
+    {
+      "pattern": "بهینه[\\s\\u200c]*بینانه",
+      "replacement": "پاداش خوش‌بینانه پویا",
+      "desc": "بهینه‌بینانه is a malformed portmanteau; use پاداش خوش‌بینانه"
+    },
+    {
+      "pattern": "\\bمدنظر\\b",
+      "replacement": "هدف / انتخابی / مورد بررسی",
+      "desc": "مدنظر is bureaucratic padding; use direct active nouns/verbs"
+    },
+    {
+      "pattern": "رواداری\\s+خطای\\s+مطلوب",
+      "replacement": "حاشیه خطای مجاز",
+      "desc": "رواداری خطای مطلوب is polysemous/subjective in SMC; use حاشیه خطای مجاز"
+    },
+    {
+      "pattern": "اثبات\\s+صوری\\s+گزاره",
+      "replacement": "اثبات دقیق ریاضی گزاره",
+      "desc": "اثبات صوری گزاره risks colloquial ambiguity (superficial/nominal); use اثبات دقیق ریاضی گزاره"
+    },
+    {
+      "pattern": "رژیم[\\s\\u200c]*رواداری",
+      "replacement": "سطح رواداری",
+      "desc": "رژیم رواداری contains political/diet loanword; use سطح رواداری or رده رواداری"
+    },
+    {
+      "pattern": "نوسانات[\\s\\u200c]*فیزیکی[\\s\\u200c]*شتابان",
+      "replacement": "نوسانات سریع فیزیکی",
+      "desc": "نوسانات فیزیکی شتابان is anthropomorphic; use نوسانات سریع فیزیکی"
+    },
+    {
+      "pattern": "بازه‌های[\\s\\u200c]*زمانی[\\s\\u200c]*سخت[\\s\\u200c]*و[\\s\\u200c]*قطعی",
+      "replacement": "مهلت‌های زمانی سخت",
+      "desc": "بازه‌های زمانی سخت و قطعی mixes intervals with deadlines; use مهلت‌های زمانی سخت"
+    },
+    {
+      "pattern": "کوری[\\s\\u200c]*سازوکار",
+      "replacement": "عدم حساسیت سازوکار",
+      "desc": "کوری سازوکار is sensationalist anthropomorphism; use عدم حساسیت سازوکار"
+    },
+    {
+      "pattern": "پهنا\\s+و\\s+عم[قث]\\s+شکست",
+      "replacement": "تعداد قیود نقض‌شده و شدت انحراف",
+      "desc": "پهنا و عمق شکست is an awkward spatial metaphor; use تعداد قیود نقض‌شده و شدت انحراف"
+    },
+    {
+      "pattern": "پالایش[\\s\\u200c]*موضعی",
+      "replacement": "پالایش محلی",
+      "desc": "پالایش موضعی is non-standard; use پالایش محلی to match بهینه‌های محلی"
+    },
+    {
+      "pattern": "شکل[\\s\\u200c]*یافته[\\s\\u200c]*هدایت[\\s\\u200c]*شده",
+      "replacement": "پاداش شکل‌دهی‌شده با هدایت مشخصه‌ها",
+      "desc": "شکل‌یافته هدایت‌شده double passive participle; use پاداش شکل‌دهی‌شده با هدایت مشخصه‌ها"
+    },
+    {
+      "pattern": "(?:رگرسیون[\\s\\u200c]*)?راهزن[\\s\\u200c]*زمین[هە][\\s\\u200c]*آگاه",
+      "replacement": "تصمیم‌گیری تک‌گامی وابسته به زمینه",
+      "desc": "راهزن زمینه‌آگاه is a jarring calque of Contextual Bandit; use تصمیم‌گیری تک‌گامی وابسته به زمینه"
+    },
+    {
+      "pattern": "احتمال[\\s\\u200c]*هدایت[\\s\\u200c]*شده",
+      "replacement": "احتمال شکل‌دهی هدایت‌شده",
+      "desc": "احتمال هدایت‌شده awkward calque; use احتمال شکل‌دهی هدایت‌شده"
+    },
+    {
+      "pattern": "ماژول\\s+\\\\pgalr|ماژول\\s+PG-ALR|ماژول[\\s\\u200c]+پالایش\\s+محلی",
+      "replacement": "سازوکار \\pgalr / پالایش محلی",
+      "desc": "ماژول PG-ALR contains loanword and incorrect acronym translation; use سازوکار \\pgalr"
+    },
+    {
+      "pattern": "اعتبارسنجی\\s+در\\s+هر\\s+زمان",
+      "replacement": "اعتبارسنجی هرزمانی",
+      "desc": "اعتبارسنجی در هر زمان misleadingly suggests continuous monitoring; use اعتبارسنجی هرزمانی"
+    },
+    {
+      "pattern": "(?:پالایش|اعتبارسنجی|توابع\\s+مانع\\s+کنترلی)[^\\n.،؛:]{0,35}\\s+در\\s+هر\\s+زمان",
+      "replacement": "پالایش / اعتبارسنجی هرزمانی",
+      "desc": "در هر زمان for Anytime algorithms is misleading; use هرزمانی"
+    },
+    {
+      "pattern": "درون\\s+حلقه\\s+(?:استاندارد\\s+)?\\\\lr\\{MAPE-K\\}",
+      "replacement": "در حلقه \\lr{MAPE-K}",
+      "desc": "درون حلقه MAPE-K prepositional calque; use در حلقه MAPE-K"
+    },
+    {
+      "pattern": "درون\\s+بافر\\b",
+      "replacement": "در بافر",
+      "desc": "درون بافر prepositional calque; use در بافر"
+    },
+    {
+      "pattern": "دروازه\\s+حاشیه\\b",
+      "replacement": "دروازه اعتبارسنجی حاشیه ایمنی و تنش محیطی",
+      "desc": "دروازه حاشیه is an ambiguous truncated calque; use دروازه اعتبارسنجی حاشیه ایمنی و تنش محیطی or omit in abstract"
+    },
+    {
+      "pattern": "حاشیه\\s+مدل\\s+جانشین",
+      "replacement": "حاشیه ارضای قیود در مدل جانشین",
+      "desc": "حاشیه مدل جانشین confounds constraint margin with model error; use حاشیه ارضای قیود در مدل جانشین"
+    },
+    {
+      "pattern": "اغتشاش(?:ات)?\\s+(?:۱-سطحی|۱-گامی|چندمحوره|تک[\\s\\u200c]*محوره|محلی)",
+      "replacement": "انحراف محلی / جابه‌جایی ۱-گامی",
+      "desc": "اغتشاش for coordinate search steps is inappropriate; use انحراف محلی or جابه‌جایی ۱-گامی"
+    },
+    {
+      "pattern": "گام[\\s\\u200c]*اغتشاش",
+      "replacement": "گام انحراف",
+      "desc": "گام اغتشاش is inappropriate; use گام انحراف"
+    },
+    {
+      "pattern": "گستره[\\s\\u200c]*گسسته",
+      "replacement": "فضای گسسته با",
+      "desc": "گستره گسسته is a category error; use فضای گسسته"
+    },
+    {
+      "pattern": "استخر\\s+(?:ارزیابی|کاندیداها|گزینه‌ها)",
+      "replacement": "مجموعه گزینه‌های مورد ارزیابی",
+      "desc": "استخر for candidate pool is a comical calque; use مجموعه گزینه‌های مورد ارزیابی"
+    },
+    {
+      "pattern": "قرارداد(?:های)?\\s+عام\\b",
+      "replacement": "قراردادهای معماری مستقل از دامنه",
+      "desc": "قراردادهای عام carries legalistic/commercial ambiguity; use قراردادهای معماری مستقل از دامنه"
+    },
+    {
+      "pattern": "ملاحظات[\\s\\u200c]*بلادرنگ[\\s\\u200c]*سخت[\\s\\u200c]*افزاری",
+      "replacement": "الزامات اجرای بلادرنگ سخت‌افزاری",
+      "desc": "ملاحظات بلادرنگ سخت‌افزاری is a weak advisory stack; use الزامات اجرای بلادرنگ سخت‌افزاری"
+    },
+    {
+      "pattern": "تزاحم\\s+بر\\s+سر\\s+قفل",
+      "replacement": "انتظار برای قفل",
+      "desc": "تزاحم بر سر قفل is non-standard/archaic; use انتظار برای قفل"
+    },
+    {
+      "pattern": "وقفه\\s+و\\s+مسدود[\\s\\u200c]*سازی(?:\\s+ناشی\\s+از\\s+قفل‌ها)?",
+      "replacement": "انتظار برای قفل",
+      "desc": "وقفه و مسدودسازی is pleonastic; use انتظار برای قفل"
+    },
+    {
+      "pattern": "تزاحم\\s+بر\\s+سر\\s+پهنای\\s+باند",
+      "replacement": "گلوگاه پهنای باند حافظه",
+      "desc": "تزاحم بر سر پهنای باند is non-standard; use گلوگاه پهنای باند حافظه"
+    },
+    {
+      "pattern": "\\bمقاصد\\b",
+      "replacement": "اهداف",
+      "desc": "مقاصد connotes intentions/destinations; use اهداف"
+    },
+    {
+      "pattern": "\\bترکیبات\\b",
+      "replacement": "نسخه‌های ترکیبی",
+      "desc": "ترکیبات evokes chemical compounds; use نسخه‌های ترکیبی"
+    },
+    {
+      "pattern": "\\bالحاق\\b",
+      "replacement": "افزودن به ورودی / جایگذاری",
+      "desc": "الحاق evokes annexation/concatenation; use افزودن به ورودی"
+    },
+    {
+      "pattern": "سازگاری\\s+رو\\s+به\\s+عقب",
+      "replacement": "اصل شمول معماری / حفظ کامل رفتار چارچوب پایه‌ای",
+      "desc": "سازگاری رو به عقب is a literal calque; use اصل شمول معماری"
+    },
+    {
+      "pattern": "مرتبه[\\s\\u200c]+اجرایی",
+      "replacement": "مرتبه زمانی",
+      "desc": "مرتبه اجرایی is ambiguous; use مرتبه زمانی"
+    },
+    {
+      "pattern": "خدمات[\\s\\u200c]+اجرایی",
+      "replacement": "کیفیت خدمات",
+      "desc": "خدمات اجرایی is administrative pleonasm; use کیفیت خدمات"
+    },
+    {
+      "pattern": "جزئیات[\\s\\u200c]+اجرایی",
+      "replacement": "جزئیات پیاده‌سازی",
+      "desc": "جزئیات اجرایی is ambiguous for pseudocode; use جزئیات پیاده‌سازی"
+    },
+    {
+      "pattern": "فرآیند[\\s\\u200c]+اجرایی",
+      "replacement": "ساختار اجرا",
+      "desc": "فرآیند اجرایی is pleonastic/administrative; use ساختار اجرا"
+    },
+    {
+      "pattern": "ارضای[\\s\\u200c]+(?:یا|مهلت|کیفیت|اهداف|کران|نیازمندی|حقیقی)",
+      "replacement": "رعایت / تأمین / تحقق / مقدار واقعی شاخص",
+      "desc": "ارضای is mismatched on deadlines, QoS, bounds, or real-valued metrics"
+    },
+    {
+      "pattern": "(?:پویایی‌های|سناریوهای|حالت)[\\s\\u200c]+نویزی|نویز[\\s\\u200c]+محیطی",
+      "replacement": "نوسانات و اختلالات پویا / شرایط پرتداخل",
+      "desc": "نویز محیطی/پویایی‌های نویزی are calques; reserve نویز for channel/sensor signals"
+    },
+    {
+      "pattern": "رفتار[\\s\\u200c]+(?:مقیاس‌پذیری|همگرایی|تجربی|کاوش|یادگیری)|رویه‌های[\\s\\u200cِ]+رفتارگونه|شکاف[\\s\\u200c]+رفتار",
+      "replacement": "روند / میزان / نتایج تجربی / الگوهای تصمیم‌گیری",
+      "desc": "Calqued رفتار on inanimate metrics/trends; use روند / میزان / الگوهای تصمیم‌گیری"
+    },
+    {
+      "pattern": "(?:هدف|اهداف)[\\s\\u200c]+صریح|حاشیه[\\s\\u200c]+اطمینان[\\s\\u200c]+صریح|مداخله[\\s\\u200c]+صریح",
+      "replacement": "هدف‌محور / نقطه هدف مشخص / حاشیه اطمینان کمّی / مداخله مستقیم",
+      "desc": "Awkward calque of explicit; use هدف‌محور / نقطه هدف مشخص / حاشیه اطمینان کمّی"
+    },
+    {
+      "pattern": "\\bابلیشن\\b",
+      "replacement": "بررسی اثر حذف اجزای معماری / تحلیل حساسیت",
+      "desc": "ابلیشن is an unassimilated loanword; use بررسی اثر حذف اجزای معماری or تحلیل حساسیت"
+    },
+    {
+      "pattern": "تفکیک[\\s\\u200c]+اثر",
+      "replacement": "بررسی اثر حذف اجزای معماری / تحلیل حساسیت",
+      "desc": "تفکیک اثر replaced by بررسی اثر حذف اجزای معماری or تحلیل حساسیت"
+    },
+    {
+      "pattern": "قرارداد(?:های)?[\\s\\u200c]+چند[\\s\\u200c]*هدفه",
+      "replacement": "اهداف چندهدفه",
+      "desc": "قراردادهای چندهدفه is unclear/legalistic; use اهداف چندهدفه"
+    },
+    {
+      "pattern": "آستانه[\\s\\u200c]*ای[\\s\\u200c]+سخت",
+      "replacement": "آستانه‌ای مطلق",
+      "desc": "آستانه‌ای سخت contradicts Soft-QoS and official TT term (آستانه‌ای مطلق)"
+    },
+    {
+      "pattern": "هم[\\s\\u200c]*راستایی",
+      "replacement": "ارتباط و پیوند",
+      "desc": "هم‌راستایی is an awkward alignment calque; use ارتباط و پیوند"
+    },
+    {
+      "pattern": "\\bتحقیق(?:ات|اتی)?\\b",
+      "replacement": "پژوهش / پژوهش‌ها / پژوهشی",
+      "desc": "Standardize on پژوهش* across the dissertation instead of تحقیق*"
+    },
+    {
+      "pattern": "فیزیک[\\s\\u200c]+مختصاتی",
+      "replacement": "مختصات نقطه‌ای مشخص",
+      "desc": "فیزیک مختصاتی is awkward; use مختصات نقطه‌ای مشخص"
+    },
+    {
+      "pattern": "فیزیک[\\s\\u200c]+۶[\\s\\u200c]+درجه[\\s\\u200c]+آزادی",
+      "replacement": "دینامیک ۶ درجه آزادی",
+      "desc": "Use دینامیک ۶ درجه آزادی for 6-DOF flight dynamics"
+    },
+    {
+      "pattern": "اهداف[\\s\\u200c]+غیر[\\s\\u200c]*برخط[\\s\\u200c]+ایستا",
+      "replacement": "عملکرد ایستای بنچمارک پیشین",
+      "desc": "اهداف غیربرخط ایستا is confusing during dynamic evaluation"
+    },
+    {
+      "pattern": "انتقال[\\s\\u200c]*های?[\\s\\u200c]+تجربی",
+      "replacement": "گذارهای ثبت‌شده",
+      "desc": "انتقال تجربی mistranslation of transitions; use گذار ثبت‌شده"
+    },
+    {
+      "pattern": "شکست[\\s\\u200c]+در[\\s\\u200c]+انطباق",
+      "replacement": "پیامد ناکامی در انجام تطبیق",
+      "desc": "شکست در انطباق awkward in table headers; use پیامد ناکامی در انجام تطبیق"
+    },
+    {
+      "pattern": "بازمقیاس[\\s\\u200c]*بندی[\\s\\u200c]*شده",
+      "replacement": "محاسبه‌شده بر حسب درصد",
+      "desc": "بازمقیاس‌بندی‌شده unreadable 10-word calque; use محاسبه‌شده بر حسب درصد"
+    },
+    {
+      "pattern": "بن[\\s\\u200c]*بست[\\s\\u200c]+تجربی",
+      "replacement": "ناکارآمدی عملی در مقیاس بزرگ",
+      "desc": "بن‌بست تجربی sensationalist; use ناکارآمدی عملی در مقیاس بزرگ"
+    },
+    {
+      "pattern": "بن[\\s\\u200c]*بست[\\s\\u200c]+یادگیری",
+      "replacement": "رکود یادگیری",
+      "desc": "بن‌بست یادگیری sensationalist; use رکود یادگیری"
+    },
+    {
+      "pattern": "بن[\\s\\u200c]*بست[\\s\\u200c]+زمانی",
+      "replacement": "تنگنای زمانی",
+      "desc": "بن‌بست زمانی sensationalist; use تنگنای زمانی"
+    },
+    {
+      "pattern": "نسخه[\\s\\u200c]+مقیاس[\\s\\u200c]*(?:بزرگ|وسیع)",
+      "replacement": "بستر بزرگ‌مقیاس",
+      "desc": "نسخه مقیاس‌بزرگ awkward for DeltaIoTv2 testbed; use بستر بزرگ‌مقیاس"
+    },
+    {
+      "pattern": "پاداش[\\s\\u200c]+خوش[\\s\\u200c]*بینانه[\\s\\u200c]+دینامیک",
+      "replacement": "پاداش خوش‌بینانه پویا",
+      "desc": "پاداش خوش‌بینانه دینامیک violates loanword rule; use پاداش خوش‌بینانه پویا"
+    },
+    {
+      "pattern": "دینامیک[\\s\\u200c]+شبیه‌سازی",
+      "replacement": "مدل و ماهیت شبیه‌سازی",
+      "desc": "دینامیک شبیه‌سازی awkward in table; use مدل و ماهیت شبیه‌سازی"
+    },
+    {
+      "pattern": "دینامیک[\\s\\u200c]+پیوسته[\\s\\u200c]+تغییر[\\s\\u200c]+کانال",
+      "replacement": "تغییرات پیوسته کانال‌های رادیویی",
+      "desc": "دینامیک پیوسته تغییر کانال awkward; use تغییرات پیوسته کانال‌های رادیویی"
+    },
+    {
+      "pattern": "واماندگی[\\s\\u200c]+دینامیکی",
+      "replacement": "ناپایداری پروازی",
+      "desc": "واماندگی دینامیکی incorrect; use ناپایداری پروازی"
+    },
+    {
+      "pattern": "الزامات[\\s\\u200c]+نرم[\\s\\u200c]+کیفیت[\\s\\u200c]+خدمات",
+      "replacement": "نیازمندی‌های نرم کیفیت خدمات",
+      "desc": "الزامات نرم oxymoronic; use نیازمندی‌های نرم کیفیت خدمات"
+    },
+    {
+      "pattern": "الزام[\\s\\u200c]+به[\\s\\u200c]+طی[\\s\\u200c]+مجدد[\\s\\u200c]+مسیر[\\s\\u200c]+آموزش",
+      "replacement": "نیاز به بازآموزی کامل شبکه",
+      "desc": "الزام به طی مجدد مسیر آموزش verbose/clunky; use نیاز به بازآموزی کامل شبکه"
+    },
+    {
+      "pattern": "\\bعدم[\\s\\u200c]+توازن[\\s\\u200c]+شدید[\\s\\u200c]+شکست\\b",
+      "replacement": "عدم توازن شدید داده‌های شکست / غلبه شدید داده‌های شکست",
+      "desc": "عدم توازن شدید شکست lacks syntactic head; use داده‌های شکست"
+    },
+    {
+      "pattern": "نوسان‌های[\\s\\u200c]+شدید",
+      "replacement": "نوسانات شدید",
+      "desc": "Unify on نوسانات for periodic physical fluctuations"
+    },
+    {
+      "pattern": "\\bکیو\\b",
+      "replacement": "مقدار $Q$ / شبکه $Q$ عمیق",
+      "desc": "Phonetic کیو banned; use mathematical $Q$ notation"
+    },
+    {
+      "pattern": "شبکه(?:[\\s\\u200c]*های)?[\\s\\u200c]+عصبی[\\s\\u200c]+عمیق[\\s\\u200c]+\\$?Q\\$?",
+      "replacement": "شبکه $Q$ عمیق (در تعریف) / الگوریتم \\lr{DQN} (در متن)",
+      "desc": "Avoid detached trailing $Q$ after شبکه عصبی عمیق; use شبکه $Q$ عمیق or الگوریتم DQN"
+    },
+    {
+      "pattern": "(?<![آ-ی\\u200c])برنامه(?![\\u200c ]?ریز|[\\u200c ]?نویس)(?![آ-ی\\u200c])",
+      "replacement": "زمان‌بندی / طرح",
+      "desc": "Standalone برنامه for RL schedules is ambiguous; use زمان‌بندی"
+    },
+    {
+      "pattern": "\\$?\\\\epsilon\\$?[\\s\\u200c-]*حریصانه|کاوش[\\s\\u200c]+حریصانه|راهبردهای[\\s\\u200c]+حریصانه",
+      "replacement": "\\\\lr{$\\epsilon$-greedy} / کاوش تصادفی / راهبردهای بیشینه‌سازی محلی در هر گام",
+      "desc": "Avoid حریصانه in RL exploration/strategies"
+    },
+    {
+      "pattern": "سقوط[\\s\\u200c]+(?:ارزش|مقادیر|فاجعه‌بار[\\s\\u200c]+مقادیر|در[\\s\\u200c]+شکاف|۱۱[\\s\\u200c]+درصدی)|دچار[\\s\\u200c]+سقوط|سقوط[\\s\\u200c]+کردند|سقوط[\\s\\u200c]*های[\\s\\u200c]+مرگبار",
+      "replacement": "افت شدید مقادیر $Q$ / شکست فاجعه‌بار / تنزل نرخ موفقیت",
+      "desc": "Reserve سقوط strictly for literal physical UAV crashes"
+    },
+    {
+      "pattern": "(?:۱۲|الگوریتم(?:\\s*های)?)[\\s\\u200c]+برنامه‌ریز\\b|سه‌گانه[\\s\\u200c]+برنامه‌ریزی",
+      "replacement": "الگوریتم تصمیم‌گیری / سه‌گانه تصمیم‌گیری بلادرنگ",
+      "desc": "Avoid برنامه‌ریز for decision algorithms and bare سه‌گانه برنامه‌ریزی"
+    },
+    {
+      "pattern": "شبی[هە][\\s\\u200c]*سازی[\\s\\u200c]+فیزیکی",
+      "replacement": "شبیه‌ساز دینامیک پرواز / شبیه‌سازی دینامیک پرواز",
+      "desc": "شبیه‌سازی فیزیکی is an oxymoronic calque banned by AGENTS.md"
+    },
+    {
+      "pattern": "غربال(?:گری)?\\b",
+      "replacement": "پالایش / ارزیابی و پالایش",
+      "desc": "Avoid agricultural sieve metaphor غربال; use پالایش"
+    },
+    {
+      "pattern": "مصالحه[\\s\\u200c]+حاکم[\\s\\u200c]+بر[\\s\\u200c]+روش",
+      "replacement": "ویژگی و مصالحه کلیدی",
+      "desc": "مصالحه حاکم بر روش is stiff/opaque in table headers; use ویژگی و مصالحه کلیدی"
+    },
+    {
+      "pattern": "ضرورت[\\s\\u200c]+انطباق\\b",
+      "replacement": "ضرورت انجام تطبیق",
+      "desc": "ضرورت انطباق is ambiguous with conformance; use ضرورت انجام تطبیق"
+    },
+    {
+      "pattern": "عدم[\\s\\u200c]+انطباق[\\s\\u200c]+با[\\s\\u200c]+رانش",
+      "replacement": "عدم قابلیت تطبیق با رانش",
+      "desc": "عدم انطباق با رانش reads as non-conformance; use عدم قابلیت تطبیق با رانش"
+    },
+    {
+      "pattern": "مبنای[\\s\\u200c]+ثابت",
+      "replacement": "پیکربندی ایستا و بدون انجام تطبیق",
+      "desc": "مبنای ثابت is clunky; use پیکربندی ایستا و بدون انجام تطبیق"
+    },
+    {
+      "pattern": "اجرای[\\s\\u200c]+مستقیم[\\s\\u200c]+پیشنهاد[\\s\\u200c]+پایه",
+      "replacement": "استنتاج مستقیم پیشنهاد پایه سیاست",
+      "desc": "اجرای مستقیم پیشنهاد پایه conflates Plan and Execute; use استنتاج مستقیم"
+    },
+    {
+      "pattern": "حلق[هە]-بست[هە]",
+      "replacement": "حلقه‌بسته",
+      "desc": "Use Persian ZWNJ حلقه‌بسته instead of ASCII-hyphenated حلقه-بسته"
+    },
+    {
+      "pattern": "بنچ[\\s\\u200c]*مارک(?:[\\s\\u200c]*های)?\\b",
+      "replacement": "محک / آزمون‌های محک",
+      "desc": "Unassimilated loanword بنچ‌مارک; use محک / آزمون‌های محک"
+    },
+    {
+      "pattern": "بقای[\\s\\u200c]+دودویی",
+      "replacement": "نرخ بقای مأموریت",
+      "desc": "بقای دودویی is an awkward literal calque of binary survival; use نرخ بقای مأموریت"
+    },
+    {
+      "pattern": "مزیت[\\s\\u200c]+قاطع[\\s\\u200c]+پایداری",
+      "replacement": "پایداری پروازی بسیار بالاتر",
+      "desc": "مزیت قاطع پایداری is stiff/hyperbolic; use پایداری پروازی بسیار بالاتر"
+    },
+    {
+      "pattern": "تله[\\s\\u200c]*متری|دورسنجی[\\s\\u200c]+پروازی",
+      "replacement": "داده‌های ثبت‌شده پروازی",
+      "desc": "Avoid تله‌متری and دورسنجی پروازی in DARTSim simulations; use داده‌های ثبت‌شده پروازی"
+    },
+    {
+      "pattern": "(?:^|[\\s(«])مد(?:ها|های)?(?:\\s+تهاجمی)?\\b",
+      "replacement": "حالت / حالت‌ها / پیکربندی‌هایی با سرعت هوایی بالا و حاشیه ایمنی اندک",
+      "desc": "مد (Mode) is banned by terminology_dictionary.md; use حالت / پیکربندی"
+    },
+    {
+      "pattern": "دالان[\\s\\u200c]+(?:پروازی[\\s\\u200c]+)?ملایم",
+      "replacement": "سطح ملایم دالان پروازی",
+      "desc": "Mildness modifies the constraint level, not flight corridor; use سطح ملایم دالان پروازی"
+    },
+    {
+      "pattern": "ماتریس[\\s\\u200c]+(?:ارزیابی[\\s\\u200c]+\\$?2\\{?,\\}?000|بنچ[\\s\\u200c]*مارک)",
+      "replacement": "آزمایش جامع / آزمایش محک اصلی",
+      "desc": "Avoid ماتریس for flight experiment suite; reserve ماتریس for math/2D tables"
+    },
+    {
+      "pattern": "(?:^|[\\s(«])(?:در[\\s\\u200c]+)?حضور(?:$|[\\s)».,:;،؛])",
+      "replacement": "در شرایط / تحت / در مواجهه با / بر روی",
+      "desc": "Avoid translationese calque در حضور (in the presence of); use natural Persian"
+    },
+    {
+      "pattern": "\\bسرکوب\\w*",
+      "replacement": "تضعیف یا حذف پاداش خوش‌بینانه / بازدارندگی ایمنی‌بخش",
+      "desc": "سرکوب carries political/psychological overtones; use تضعیف یا حذف / بازدارندگی ایمنی‌بخش"
+    },
+    {
+      "pattern": "چگالی[\\s\\u200c]*های\\w*",
+      "replacement": "افزایش تراکم / تراکم فزاینده",
+      "desc": "Do not pluralize uncountable چگالی; use تراکم فزاینده"
+    },
+    {
+      "pattern": "\\bنگردید\\b",
+      "replacement": "نشد / کاهش نیافت / نقض نکرد",
+      "desc": "نگردید is stilted bureaucratic passive; use نشد or direct active verb"
+    },
+    {
+      "pattern": "کران[\\s\\u200c]+نظری\\b",
+      "replacement": "کران بالای تحلیلی / کران پایین اثبات‌شده / کران بالای اثبات‌شده",
+      "desc": "Specify bound direction (upper/lower) instead of vague کران نظری"
+    },
+    {
+      "pattern": "مطلوبیت[\\s\\u200c]+(?:فیزیکی[\\s\\u200c]+)?عملیاتی",
+      "replacement": "مطلوبیت مأموریت / مطلوبیت عملکرد / مطلوبیت سیستم",
+      "desc": "Operational Inflation rule: avoid مطلوبیت عملیاتی"
+    },
+    {
+      "pattern": "انحراف[\\s\\u200c]+معیار[\\s\\u200c]+عملیاتی",
+      "replacement": "انحراف معیار عملکرد",
+      "desc": "Operational Inflation rule: avoid انحراف معیار عملیاتی"
+    },
+    {
+      "pattern": "هندسه[\\s\\u200c]+ترسیم[\\s\\u200c]*شده",
+      "replacement": "نمودار فاز-فضا / کران‌های ترسیم‌شده",
+      "desc": "Avoid figurative هندسه ترسیم‌شده for 2D phase-space plots"
+    },
+    {
+      "pattern": "تلاطم[\\s\\u200c]+ملایم",
+      "replacement": "تلاطم خفیف باد",
+      "desc": "تلاطم ملایم is oxymoronic and collides with سطح رواداری ملایم"
+    },
+    {
+      "pattern": "(?:مرزهای[\\s\\u200c]+)?تنگ[\\s\\u200c]*تر\\b",
+      "replacement": "کران‌های محدودتر مانور / محدودتر شدن کران‌های مانور",
+      "desc": "Avoid colloquial تنگ‌تر on maneuver bounds; use کران‌های محدودتر مانور"
+    },
+    {
+      "pattern": "(?:تهدید(?:ات|های)[\\s\\u200c]+)?متراکم[\\s\\u200c]+راداری",
+      "replacement": "تعداد بالای تهدیدهای راداری",
+      "desc": "Misplaced modifier and unit mismatch with >= 40; use تعداد بالای تهدیدهای راداری"
+    },
+    {
+      "pattern": "\\bاکیداً\\b",
+      "replacement": "به طور قطعی / نامساوی اکید",
+      "desc": "اکیداً banned by AGENTS.md; express exact mathematical inequality or به طور قطعی"
+    },
+    {
+      "pattern": "آشفتگی[\\s\\u200c]*(?:های[\\s\\u200c]*)?(?:جوی|خفیف[\\s\\u200c]*باد)\\b|آشفتگی[\\s\\u200c]*ها\\b",
+      "replacement": "تلاطم باد / تلاطم خفیف باد / شرایط تلاطم شدید باد",
+      "desc": "Avoid آشفتگی جوی/خفیف باد; use تلاطم باد / تلاطم شدید باد"
+    },
+    {
+      "pattern": "افت[\\s\\u200c]+فاجع[هە][\\s\\u200c]*بار[\\s\\u200c]+مقادیر",
+      "replacement": "افت شدید مقادیر $Q$",
+      "desc": "Avoid hyperbolic فاجعه‌بار on Q-value drop; use افت شدید مقادیر $Q$"
+    },
+    {
+      "pattern": "\\bمتداول\\w*",
+      "replacement": "رایج / شناخته‌شده / پیشین",
+      "desc": "Avoid colloquial/redundant متداول; use رایج / شناخته‌شده / پیشین"
+    },
+    {
+      "pattern": "خود[\\s\\u200c]*راه[\\s\\u200c]*انداز[\\s\\u200c]*ی?[\\s\\u200c]+متوالی",
+      "replacement": "برآورد بازگشتی مقادیر آتی (سازوکار خودراه‌اندازی)",
+      "desc": "خودراه‌اندازی متوالی is an opaque calque; unpack recursive bootstrapping"
+    },
+    {
+      "pattern": "برون[\\s\\u200c]*یابی[\\s\\u200c]+اقدامات[\\s\\u200c]+خارج[\\s\\u200c]+از[\\s\\u200c]+توزیع",
+      "replacement": "خطای برآورد برای اقداماتی که در سوابق ثبت‌شده مشاهده نشده‌اند",
+      "desc": "Unpack dense OOD action extrapolation calque in prose"
+    },
+    {
+      "pattern": "غیر[\\s\\u200c]*مقید[\\s\\u200c]+به[\\s\\u200c]+زمان",
+      "replacement": "بدون محدودیت زمانی",
+      "desc": "غیرمقید به زمان is unnatural; use بدون محدودیت زمانی"
+    },
+    {
+      "pattern": "فضای[\\s\\u200c]+گسسته[\\s\\u200c]+مقید",
+      "replacement": "فضای گسسته کوچک‌تر",
+      "desc": "فضای گسسته مقید is ambiguous for small discrete space; use فضای گسسته کوچک‌تر"
+    },
+    {
+      "pattern": "مقید[\\s\\u200c]+(?:می[\\s\\u200c]*سازد|سازد|می[\\s\\u200c]*گردد|گردید|شده|است|کرده)\\b",
+      "replacement": "محدود می‌سازد / محدود شده / کاهش یافت",
+      "desc": "Avoid overusing مقید where محدود or کاهش یافت is expected"
+    },
+    {
+      "pattern": "برآورد[\\s\\u200c]+بازگشتی[\\s\\u200c]+آتی",
+      "replacement": "حذف وابستگی به برآورد گام بعدی / برآورد بازگشتی مقادیر آتی",
+      "desc": "برآورد بازگشتی آتی drops مقادیر and reads awkwardly; unpack or keep مقادیر"
+    },
+    {
+      "pattern": "جمله[\\s\\u200c]+بازگشتی[\\s\\u200c]+آتی",
+      "replacement": "جمله برآورد ارزش گام بعدی",
+      "desc": "جمله بازگشتی آتی drops ارزش/مقادیر; use جمله برآورد ارزش گام بعدی"
+    },
+    {
+      "pattern": "(?<![آ-ی\\u200c])تله[\\s\\u200c]+انفعال(?![آ-ی\\u200c])",
+      "replacement": "رفتارهای انفعالی و پرهیز از اقدام / پدیده ایمنی ناشی از انفعال",
+      "desc": "Bare تله انفعال is an opaque calque; use رفتارهای انفعالی و پرهیز از اقدام"
+    },
+    {
+      "pattern": "دچار[\\s\\u200c]+تله",
+      "replacement": "روی آوردن به رفتارهای انفعالی / گرفتار شدن در",
+      "desc": "دچار تله is an awkward collocation; avoid دچار with تله"
+    },
+    {
+      "pattern": "تله[\\s\\u200c]+[^\\n.،؛:]{0,40}\\s+در[\\s\\u200c]+هم[\\s\\u200c]+شکسته",
+      "replacement": "مانع از گرایش به رفتارهای انفعالی شده",
+      "desc": "تله ... در هم شکسته is a mixed metaphor; use مانع از گرایش به"
+    },
+    {
+      "pattern": "تخریب[\\s\\u200c]+شبکه[\\s\\u200c]+عصبی",
+      "replacement": "واگرایی گرادیان و افت شدید مقادیر $Q$ / ناپایداری آموزش شبکه عصبی",
+      "desc": "تخریب شبکه عصبی is imprecise/hyperbolic; state exact mathematical failure mode"
+    },
+    {
+      "pattern": "تخریب[\\s\\u200c]+تدریجی[\\s\\u200cِ]+کیفیت",
+      "replacement": "افت تدریجی کیفیت",
+      "desc": "Prefer افت تدریجی کیفیت over تخریب تدریجی کیفیت"
+    },
+    {
+      "pattern": "جبهه[\\s\\u200c]+(?:بهینه[\\s\\u200c]+|مصالحه[\\s\\u200c]+)?پارتو",
+      "replacement": "مرز بهینه پارتو / منحنی مصالحه پارتو",
+      "desc": "Avoid military-connoting جبهه for Pareto Frontier; use مرز بهینه پارتو or منحنی مصالحه پارتو"
+    },
+    {
+      "pattern": "حاشیه[\\s\\u200c]+امن[\\s\\u200c]+بالا",
+      "replacement": "فاصله زمانی مطمئن / فاصله اطمینان زیاد از مرز آستانه",
+      "desc": "حاشیه امن بالا is vague/colliding; use فاصله زمانی مطمئن or فاصله اطمینان زیاد از مرز آستانه"
+    },
+    {
+      "pattern": "میانگین[\\s\\u200c]+(?:کل[\\s\\u200c]+)?غیر[\\s\\u200c]*شرطی|میانگین[\\s\\u200c]+تأخیر[\\s\\u200c]+(?:شرطی|غیر[\\s\\u200c]*شرطی[\\s\\u200c]+ترکیبی)",
+      "replacement": "میانگین کل تأخیر در مجموع چرخه‌ها / میانگین تأخیر شاخه پالایش",
+      "desc": "Unpack opaque conditional/unconditional latency jargon"
+    },
+    {
+      "pattern": "حافظه[\\s\\u200c]+هیپ",
+      "replacement": "حافظه پویا",
+      "desc": "هیپ is an unassimilated loanword; use حافظه پویا"
+    },
+    {
+      "pattern": "تک[\\s\\u200c-]*تولید[\\s\\u200c]*کننده|تک[\\s\\u200c-]*مصرف[\\s\\u200c]*کننده",
+      "replacement": "با یک تولیدکننده و یک مصرف‌کننده",
+      "desc": "Avoid dense hyphenated compound تک‌تولیدکننده-تک‌مصرف‌کننده"
+    },
+    {
+      "pattern": "تک[\\s\\u200c]*نویسنده",
+      "replacement": "توسط یک ریسمان نویسنده",
+      "desc": "Unpack تک‌نویسنده for readability"
+    },
+    {
+      "pattern": "پردازنده[\\s\\u200c]*های[\\s\\u200c]*پروازی",
+      "replacement": "پردازنده‌های روی برد پهپاد (الکترونیک پروازی)",
+      "desc": "پردازنده‌های پروازی is colloquial translationese; use پردازنده‌های روی برد پهپاد"
+    },
+    {
+      "pattern": "سیاست[\\s\\u200c]+بدون[\\s\\u200c]+بافر",
+      "replacement": "سیاست فاقد بافر حاشیه اطمینان",
+      "desc": "سیاست بدون بافر creates severe RL ambiguity (confused with replay buffer); use سیاست فاقد بافر حاشیه اطمینان"
+    },
+    {
+      "pattern": "پیش‌ازپرواز|پیش‌پرواز\\b",
+      "replacement": "پیش از پرواز",
+      "desc": "Prefer fluent prepositional پیش از پرواز over dense compounds"
+    },
+    {
+      "pattern": "واحد[\\s\\u200c]*درصدی",
+      "replacement": "درصد / افتی معادل X درصد",
+      "desc": "واحد درصدی is rigid translationese when explicit values are present; rewrite as X درصد"
+    },
+    {
+      "pattern": "انطباق\\s+مدل(?:‌های)?\\s+جانشین\\s+در\\s+برابر\\s+موفقیت\\s+فیزیکی",
+      "replacement": "نرخ انطباق پیش‌بینی‌شده در مدل‌های جانشین با نرخ بقای پرواز در شبیه‌ساز ۶ درجه آزادی",
+      "desc": "Clarify both compared rates and avoid vague موفقیت فیزیکی"
+    },
+    {
+      "pattern": "مشخصات\\s+بسترها\\b",
+      "replacement": "ویژگی‌های بسترهای ارزیابی",
+      "desc": "Specify بسترهای ارزیابی for reader clarity"
+    },
+    {
+      "pattern": "جاب[ه\\u200c]?جایی\\s+ملایم\\s+داده‌ها",
+      "replacement": "تغییرات تدریجی توزیع داده‌ها بدون غلبه شکست",
+      "desc": "جابجایی ملایم داده‌ها is a misleading calque for distribution shift"
+    },
+    {
+      "pattern": "(?:ثبت[\\s\\u200c]*شده|یافته‌های|شواهد\\s+تجربی)[^\\n]{0,45}مستخرج\\s+از",
+      "replacement": "در پژوهش / به‌دست‌آمده در این رساله",
+      "desc": "Avoid heavy passive مستخرج in analytical prose"
+    },
+    {
+      "pattern": "بهره\\s+گرفته\\s+شده\\s+است",
+      "replacement": "به‌کار رفته‌اند / انجام شده است",
+      "desc": "Avoid wordy, verb-delayed passive بهره گرفته شده است"
+    },
+    {
+      "pattern": "بستر\\s+فیزیکی[-\\s\\u200c]+سایبری\\s+ناوگان\\s+پهپادی",
+      "replacement": "شبیه‌ساز فیزیکی-سایبری DARTSim (ناوگان پهپادی)",
+      "desc": "Break 4-level ezafe chain بستر فیزیکی-سایبری ناوگان پهپادی"
+    },
+    {
+      "pattern": "عملکرد\\s+پایدار\\s+و\\s+همگرایی\\s+قابل\\s+اطمینان",
+      "replacement": "جلوگیری از واگرایی آموزش و کاهش نوسان یادگیری در بذرهای تصادفی مختلف",
+      "desc": "Replace vague boilerplate with concrete hyperparameter tuning objective"
+    },
+    {
+      "pattern": "(?:روش(?:[\\s\\u200c]+|[\\s\\u200c]*های[\\s\\u200c]+)|جستجوی[\\s\\u200c]+)تقلیلی",
+      "replacement": "نسخه‌های غیربرخط / جستجو در زیرفضای محدود",
+      "desc": "تقلیلی is ambiguous in Persian; specify offline variant or subspace search"
+    },
+    {
+      "pattern": "محافظت[\\s\\u200c]+صوری[\\s\\u200c]+پیرامونی[\\s\\u200c]+سیاست",
+      "replacement": "اعمال فیلتر ایمنی صوری بر خروجی سیاست",
+      "desc": "محافظت صوری پیرامونی سیاست is an opaque spatial calque; describe the safety filter functionally"
+    },
+    {
+      "pattern": "بهینه[\\s\\u200c]*سازی[\\s\\u200c]+نرم[\\s\\u200c]*افزاری",
+      "replacement": "مهندسی نرم‌افزار مبتنی بر جستجو",
+      "desc": "بهینه‌سازی نرم‌افزاری mistranslates Search-Based Software Engineering (SBSE)"
+    },
+    {
+      "pattern": "بیانیه[\\s\\u200c]+پل",
+      "replacement": "بند انتقالی روان در پایان خلاصه فصل",
+      "desc": "بیانیه پل is a leaked literal calque of Bridge Statement"
+    },
+    {
+      "pattern": "(?:استقرار[\\s\\u200c]+بستر[\\s\\u200c]+نظری|بستر[\\s\\u200c]+نظری[\\s\\u200c]+مستحکم|زیربنای[\\s\\u200c]+مستحکم[\\s\\u200c]+نظری)",
+      "replacement": "مبانی نظری و ریاضی / جمع‌بندی پژوهش‌های پیشین",
+      "desc": "Avoid deployment/platform metaphors and promotional مستحکم for theoretical foundations"
+    },
+    {
+      "pattern": "شکاف(?:[\\s\\u200c]*های)?[\\s\\u200c]+پیشینه",
+      "replacement": "شکاف‌های پژوهشی",
+      "desc": "شکاف‌های پیشینه is a literal calque; use شکاف‌های پژوهشی"
+    },
+    {
+      "pattern": "دروازه[\\s\\u200c]+(?:کیفیت[\\s\\u200c]+(?:صوری|آماری)|صوری|کیفیت\\b)",
+      "replacement": "سیگنال اعتبارسنجی صوری ($r_{\\text{smc}}$) / سیگنال پاداش صوری",
+      "desc": "Reserve دروازه for Gateway and Stress Gate; UPPAAL-SMC outputs a formal verification signal"
+    },
+    {
+      "pattern": "(?:معماری(?:[\\s\\u200c]*های)?[\\s\\u200c]+)?ترادف[\\s\\u200c]+ناهمگام|معماری(?:[\\s\\u200c]*های)?[\\s\\u200c]+ترادف(?:ی)?|رویکردهای[\\s\\u200c]+ترادف|مدل‌های[\\s\\u200c]+ترادف|ترادف[\\s\\u200c]+صوری",
+      "replacement": "تلفیق ناهمگام / رویکردهای ترکیبی متوالی",
+      "desc": "ترادف (synonymy/tandem) is opaque and oxymoronic with ناهمگام; use تلفیق ناهمگام or رویکردهای ترکیبی متوالی"
+    },
+    {
+      "pattern": "تضمین[\\s\\u200c]+صوری[\\s\\u200c]+ایمنی[\\s\\u200c]+ریاضی|تضمین(?:[\\s\\u200c]*های)?[\\s\\u200c]+صوری[\\s\\u200c]+ریاضی(?:اتی)?|استواری[\\s\\u200c]+صوری[\\s\\u200c]+ریاضیاتی",
+      "replacement": "تضمین‌های صوری ایمنی",
+      "desc": "Avoid redundant stacking of صوری + ریاضی + ایمنی"
+    },
+    {
+      "pattern": "قابلیت[\\s\\u200c]+انطباق[\\s\\u200c]+با[\\s\\u200c]+پویایی[\\s\\u200c]+زمان[\\s\\u200c]*اجرا",
+      "replacement": "انطباق با تغییرات پویای محیط",
+      "desc": "Break heavy 5-word abstract nominalization chain"
+    },
+    {
+      "pattern": "پایداری[\\s\\u200c]+زمانی(?:[\\s\\u200c]+تصمیم[\\s\\u200c]*گیری|[\\s\\u200c]+سیستم)?",
+      "replacement": "تأخیر تصمیم‌گیری / مهلت‌های زمانی سیستم",
+      "desc": "پایداری زمانی is a false friend for Latency/Timeliness (sounds like temporal stability)"
+    },
+    {
+      "pattern": "توزیع[\\s\\u200c]*شده[\\s\\u200c]+پیشرفته",
+      "replacement": "توزیع‌شده در مقیاس بزرگ / توزیع‌شده",
+      "desc": "Avoid vague promotional qualifier پیشرفته on distributed networks"
+    },
+    {
+      "pattern": "برخط[\\s\\u200c]+(?:در[\\s\\u200c]+)?زمان[\\s\\u200c]*اجرا|زمان[\\s\\u200c]*اجرای[\\s\\u200c]+برخط",
+      "replacement": "برخط / در زمان اجرا (از یکی استفاده شود)",
+      "desc": "Avoid tautological stacking of برخط and زمان اجرا in one phrase"
+    },
+    {
+      "pattern": "جستجوی[\\s\\u200c]+تصادفی[\\s\\u200c]+زمان[\\s\\u200c]*اجرا|تغییر[\\s\\u200c]+مستمر[\\s\\u200c]+زمان[\\s\\u200c]*اجرا|پاداش[\\s\\u200c]+تجمعی[\\s\\u200c]+زمان[\\s\\u200c]*اجرا|پاداش[\\s\\u200c]+شکل[\\s\\u200c]*دهی[\\s\\u200c]*شده[\\s\\u200c]+زمان[\\s\\u200c]*اجرا|محیط[\\s\\u200c]*های[\\s\\u200c]+زمان[\\s\\u200c]*اجرا|کنترل[\\s\\u200c]*کننده[\\s\\u200c]+زمان[\\s\\u200c]+اجرا|گزینه[\\s\\u200c]*های[\\s\\u200c]+وفقی[\\s\\u200c]+زمان[\\s\\u200c]+اجرا|گزینه[\\s\\u200c]*های[\\s\\u200c]+تصمیم[\\s\\u200c]*گیری[\\s\\u200c]+زمان[\\s\\u200c]+اجرا|تغییرات[\\s\\u200c]+برخط|اختلالات[\\s\\u200c]+پویای[\\s\\u200c]+برخط|سیستم[\\s\\u200c]*های[\\s\\u200c]+برخط",
+      "replacement": "عبارت روان با حرف اضافه «در» یا صفت محیطی/پویا",
+      "desc": "Fix unprepositioned زمان اجرا or unnatural برخط collocation"
+    },
+    {
+      "pattern": "تخصص[\\s\\u200c]+انسانی[\\s\\u200c]+زمان[\\s\\u200c]+توسعه",
+      "replacement": "دانش خبرگان حوزه کاربرد در زمان طراحی",
+      "desc": "Stacked 4-noun Ezafe chain; use دانش خبرگان حوزه کاربرد در زمان طراحی"
+    },
+    {
+      "pattern": "تله[\\s\\u200c]*(?:های)?[\\s\\u200c]+بهینگی[\\s\\u200c]+محلی",
+      "replacement": "نقاط بهینه محلی",
+      "desc": "تله‌های بهینگی محلی is semantically awkward; use نقاط بهینه محلی"
+    },
+    {
+      "pattern": "غیر[\\s\\u200c]*مدل[\\s\\u200c]*محور",
+      "replacement": "بدون مدل",
+      "desc": "غیرمدل‌محور is a clunky hybrid; standardize on بدون مدل"
+    },
+    {
+      "pattern": "تپه[\\s\\u200c]*های[\\s\\u200c]+متعدد",
+      "replacement": "قله‌های محلی متعدد (چندمُد)",
+      "desc": "تپه‌های متعدد is a literal calque for multimodal functions; use قله‌های محلی متعدد"
+    },
+    {
+      "pattern": "انتخاب[\\s\\u200c]+بهینه[\\s\\u200c]+آنی",
+      "replacement": "بیشینه‌سازی محلی در هر گام",
+      "desc": "انتخاب بهینه آنی contradicts local-optima trapping; use بیشینه‌سازی محلی در هر گام"
+    },
+    {
+      "pattern": "\\bریاضیاتی\\b",
+      "replacement": "ریاضی",
+      "desc": "Prefer standard academic adjective ریاضی over double-suffixed ریاضیاتی"
+    },
+    {
+      "pattern": "(?<![آ-ی\\u200c])هرس[\\s\\u200c]+فضا(?![آ-ی\\u200c])",
+      "replacement": "کاهش فضای وفقی",
+      "desc": "Bare هرس فضا is abrupt; standardize on کاهش فضای وفقی"
+    },
+    {
+      "pattern": "نوسانات[\\s\\u200c]+تداخل[\\s\\u200c]+سیگنال",
+      "replacement": "نوسانات تداخل رادیویی",
+      "desc": "3-noun Ezafe calque; use نوسانات تداخل رادیویی"
+    },
+    {
+      "pattern": "روش[\\s\\u200c]+مدل[\\s\\u200c]*سازی[\\s\\u200c]+ریاضی[\\s\\u200c]+تصمیم[\\s\\u200c]*گیری[\\s\\u200c]+پیاپی",
+      "replacement": "چارچوب ریاضی برای مدل‌سازی تصمیم‌گیری‌های متوالی",
+      "desc": "5-Ezafe stack; break with برای and standardize on تصمیم‌گیری‌های متوالی"
+    },
+    {
+      "pattern": "محیط[\\s\\u200c]+تصمیم[\\s\\u200c]*گیری",
+      "replacement": "فضای وفقی / فضای تصمیم‌گیری",
+      "desc": "Do not conflate adaptation/decision space with environment (محیط)"
+    },
+    {
+      "pattern": "داده[\\s\\u200c]*های[\\s\\u200c]+برچسب[\\s\\u200c]*دار[\\s\\u200c]+غیر[\\s\\u200c]*برخط",
+      "replacement": "داده‌های آموزشی برچسب‌دار در زمان طراحی",
+      "desc": "Avoid colliding design-time supervised data with SG-OS offline operational logs"
+    },
+    {
+      "pattern": "تصمیمات[\\s\\u200c]+مخرب",
+      "replacement": "تصمیم منسوخ‌شده / پاسخ دیرهنگام / اقدامات پرخطا",
+      "desc": "Latency-induced stale responses are not destructive decisions; distinguish stale vs hazardous actions"
+    },
+    {
+      "pattern": "طاعون[\\s\\u200c]+بعد[\\s\\u200c]*نمایی",
+      "replacement": "نفرین ابعاد",
+      "desc": "طاعون بعدنمایی is a jarring calque of Curse of Dimensionality; use نفرین ابعاد"
+    },
+    {
+      "pattern": "فضاهای[\\s\\u200c]+حالت[\\s\\u200c]+و[\\s\\u200c]+عمل[\\s\\u200c]+بزرگ",
+      "replacement": "فضاهای حالت و اقدام با ابعاد بالا",
+      "desc": "Avoid parsing ambiguity (عمل بزرگ) and standardize on اقدام"
+    },
+    {
+      "pattern": "تله[\\s\\u200c]+(?:عمیق[\\s\\u200c]+)?بهینه[\\s\\u200c]*های[\\s\\u200c]+محلی",
+      "replacement": "گرفتار شدن در بهینه‌های محلی / فرار از بهینه‌های محلی",
+      "desc": "Avoid تله عمیق / تله بهینه‌های محلی; use گرفتار شدن در / فرار از بهینه‌های محلی"
+    },
+    {
+      "pattern": "یادگیری[\\s\\u200c]+تقویتی[\\s\\u200c]+عمیق[\\s\\u200c]+سنتی",
+      "replacement": "یادگیری تقویتی عمیق متعارف (بدون هدایت)",
+      "desc": "یادگیری تقویتی عمیق سنتی is an oxymoron; use متعارف (بدون هدایت)"
+    },
+    {
+      "pattern": "پاداش[\\s\\u200c]*های[\\s\\u200c]+ملایم[\\s\\u200c]*تر",
+      "replacement": "پاداش‌های تدریجی و پیوسته",
+      "desc": "پاداش‌های ملایم‌تر is colloquial/imprecise for Soft HER; use پاداش‌های تدریجی و پیوسته"
+    },
+    {
+      "pattern": "(?:پژوهش|کارهای)[\\s\\u200c]+کلاسیک",
+      "replacement": "پژوهش بنیادین / پژوهش‌های پیشگامانه",
+      "desc": "Avoid English calque کلاسیک for modern RL papers; use بنیادین / پیشگامانه"
+    },
+    {
+      "pattern": "موقعیت[\\s\\u200c]*دهی(?:[\\s\\u200c]+علمی)?",
+      "replacement": "جایگاه علمی / طراحی شدن",
+      "desc": "موقعیت‌دهی is a spatial/GPS calque; use جایگاه علمی"
+    },
+    {
+      "pattern": "متقاطع[\\s\\u200c]*سازی",
+      "replacement": "کنار هم قرار دادن / تطبیق",
+      "desc": "متقاطع‌سازی is an opaque geometric calque of cross-referencing; use کنار هم قرار دادن / تطبیق"
+    },
+    {
+      "pattern": "مقایسه[\\s\\u200c]+تطبیقی",
+      "replacement": "تحلیل تطبیقی / مقایسه جامع",
+      "desc": "مقایسه تطبیقی is a semantic pleonasm (comparative comparison); use تحلیل تطبیقی or مقایسه جامع"
+    },
+    {
+      "pattern": "ماتریس[\\s\\u200c]+ارزیابی[\\s\\u200c]+و[\\s\\u200c]+تلفیق[\\s\\u200c]+پیشینه[\\s\\u200c]+پژوهش",
+      "replacement": "جدول مقایسه‌ای و ارزیابی جامع پیشینه پژوهش",
+      "desc": "Dense 3-noun stack; use جدول مقایسه‌ای و ارزیابی جامع پیشینه پژوهش"
+    },
+    {
+      "pattern": "تقابل[\\s\\u200c]+مقیاس[\\s\\u200c]*پذیری[\\s\\u200c]+و[\\s\\u200c]+ت[اأ]خیر",
+      "replacement": "تعارض میان مقیاس‌پذیری و تأخیر تصمیم‌گیری",
+      "desc": "Prefer تعارض میان مقیاس‌پذیری و تأخیر تصمیم‌گیری over تقابل for Scale-Latency Dilemma"
+    },
+    {
+      "pattern": "غایت[\\s\\u200c]*محور",
+      "replacement": "محیط‌های هدف‌محور",
+      "desc": "Avoid pseudo-philosophical غایت‌محور; use محیط‌های هدف‌محور"
+    },
+    {
+      "pattern": "پاداش(?:[\\s\\u200c]*های)?[\\s\\u200c]+کمکی[\\s\\u200c]+صوری",
+      "replacement": "سیگنال اعتبارسنجی صوری",
+      "desc": "Avoid پاداش کمکی صوری (ambiguous/inaccurate for RS-DRL multiplicative UPPAAL-SMC signal)"
+    },
+    {
+      "pattern": "پتانسیل[\\s\\u200c]+ایستای[\\s\\u200c]+نگ",
+      "replacement": "تابع پتانسیل ایستای متعارف در PBRS",
+      "desc": "Avoid bare monosyllabic نگ on static potential function; cite PBRS"
+    },
+    {
+      "pattern": "مسیر[\\s\\u200c]+تحلیل[\\s\\u200c]+پیشینه",
+      "replacement": "در گام نخست / بررسی پیشینه",
+      "desc": "Avoid mixed metaphor مسیر تحلیل پیشینه; collides with system control paths"
+    },
+    {
+      "pattern": "فضا(?:ی|های)[\\s\\u200c]+وفقی[\\s\\u200c]+مقیاس[\\s\\u200c]*بزرگ",
+      "replacement": "فضای/فضاهای وفقی بزرگ",
+      "desc": "Avoid post-nominal مقیاس‌بزرگ on فضاهای وفقی; use فضاهای وفقی بزرگ"
+    },
+    {
+      "pattern": "کارایی[\\s\\u200c]+علمی",
+      "replacement": "کارایی عملی / کارآمدی",
+      "desc": "کارایی علمی is a typo/semantic mismatch for practical algorithm effectiveness; use کارایی عملی"
+    },
+    {
+      "pattern": "سناریوهای[\\s\\u200c]+دشواری[\\s\\u200c]+س[هە][\\s\\u200c]*گانه|سطوح[\\s\\u200c]+دشواری[\\s\\u200c]+فزاینده",
+      "replacement": "سه سناریوی پایه، متوسط و سخت با دشواری تدریجی",
+      "desc": "Avoid سناریوهای دشواری سه‌گانه and abstract stack سطوح دشواری فزاینده"
+    },
+    {
+      "pattern": "بوته[\\s\\u200c]+آزمایش",
+      "replacement": "پاسخ تجربی / آزمون و ارزیابی روش‌ها",
+      "desc": "Avoid journalistic cliché بوته آزمایش"
+    },
+    {
+      "pattern": "مشخصات[\\s\\u200c]+(?:12|۱۲)[\\s\\u200c]+قیدی",
+      "replacement": "نسخه حلقه‌بسته \\lr{SEAMS} با ۱۲ قید قابلیت اعتماد",
+      "desc": "Unpack cramped synthetic adjective مشخصات ۱۲ قیدی"
+    },
+    {
+      "pattern": "چگالی[\\s\\u200c]+(?:بالا(?:تر)?[\\s\\u200c]+)?تهدید[\\s\\u200c]+و[\\s\\u200c]+هدف",
+      "replacement": "تعداد (بیشتر) تهدیدها و اهداف",
+      "desc": "In DARTSim scenarios, threat/target counts increase while map area grows; use تعداد تهدیدها و اهداف"
+    },
+    {
+      "pattern": "تفاوت[\\s\\u200c]+در[\\s\\u200c]+چیدمان[\\s\\u200c]+نقشه",
+      "replacement": "از نظر ساختار نقشه",
+      "desc": "Avoid telegraphic semicolon fragment تفاوت در چیدمان نقشه"
+    },
+    {
+      "pattern": "محک[\\s\\u200c]+شاخص[\\s\\u200c]+رساله",
+      "replacement": "بستر آزمایشی اصلی رساله / سیستم مورد مطالعه رساله",
+      "desc": "Avoid stacked Ezafe محک شاخص رساله; use بستر آزمایشی اصلی رساله"
+    },
+    {
+      "pattern": "اعتبارسنجی[\\s\\u200c]+تجربی[\\s\\u200c]+چند[\\s\\u200c]*دامن[هە][\\s\\u200c]*ای",
+      "replacement": "ارزیابی تجربی در دو بستر متفاوت",
+      "desc": "Reserve اعتبارسنجی for formal verification and unpack dense 3-word stack"
+    },
+    {
+      "pattern": "معماری[\\s\\u200c]*های[\\s\\u200c]+مرجع[\\s\\u200c]+حلق[هە][\\s\\u200c]*های[\\s\\u200c]+بازخورد[\\s\\u200c]+کنترلی",
+      "replacement": "معماری‌های مرجع و حلقه‌های بازخورد خودمختار",
+      "desc": "Break 5-level Ezafe chain and distinguish reference architectures from MAPE-K"
+    },
+    {
+      "pattern": "داکر[\\s\\u200c]+دسکتاپ",
+      "replacement": "زیرساخت کانتینری شبیه‌ساز / محیط کانتینری داکر",
+      "desc": "Informal workstation product name داکر دسکتاپ; use زیرساخت کانتینری شبیه‌ساز"
+    },
+    {
+      "pattern": "(?<![آ-ی\\u200c])لود(?![آ-ی\\u200c])",
+      "replacement": "بارگذاری",
+      "desc": "Colloquial loanword لود; use بارگذاری"
+    },
+    {
+      "pattern": "تکرار[\\s\\u200c]*پذیری[\\s\\u200c]+مطلق",
+      "replacement": "تکرارپذیری دقیق / بازتولیدپذیری کنترل‌شده",
+      "desc": "Hyperbolic تکرارپذیری مطلق; use تکرارپذیری دقیق"
+    },
+    {
+      "pattern": "انرژی[\\s\\u200c]+اخلال[\\s\\u200c]*گر",
+      "replacement": "مصرف انرژی زیرسیستم اخلال‌گر الکترونیکی",
+      "desc": "Ambiguous انرژی اخلال‌گر (reads as disruptive energy); specify زیرسیستم اخلال‌گر الکترونیکی"
+    },
+    {
+      "pattern": "پله[\\u200cی]*(?:[\\s\\u200c]*های)?[\\s\\u200c]+(?:ارتفاع|سرعت)",
+      "replacement": "سطح ارتفاع / سطوح گسسته سرعت پرواز",
+      "desc": "Calqued پله ارتفاع/سرعت; standardize on سطح / سطوح گسسته"
+    },
+    {
+      "pattern": "سراسر[\\s\\u200c]+پیامد",
+      "replacement": "در تمامی پیامدهای محتمل",
+      "desc": "Spatial calque سراسر of English 'across' on outcomes; use در تمامی پیامدهای محتمل"
+    },
+    {
+      "pattern": "سناریو[\\u200cی]*\\s+پایه[\\u200cی]*\\s+سوابق[\\s\\u200c]+غیر[\\s\\u200c]*برخط",
+      "replacement": "مجموعه سوابق غیربرخطِ برگرفته از سناریوی پایه",
+      "desc": "Inverted Ezafe stack سناریوی پایه‌ی سوابق غیربرخط; unpack relationship"
+    },
+    {
+      "pattern": "گیت[\\s\\u200c]*وی",
+      "replacement": "دروازه مرکزی",
+      "desc": "Unassimilated loanword گیت‌وی; use دروازه مرکزی"
+    },
+    {
+      "pattern": "اسلات(?:[\\s\\u200c]*بندی|[\\s\\u200c]*های|[\\s\\u200c]*محلی)?",
+      "replacement": "شیار زمانی / شیارهای زمانی / شیار زمانی محلی",
+      "desc": "Unassimilated loanword اسلات; use شیار زمانی"
+    },
+    {
+      "pattern": "\\bمعاصر\\b",
+      "replacement": "امروزی / کنونی / مدرن (یا حذف)",
+      "desc": "Literal calque of Contemporary; use امروزی / کنونی / مدرن or omit"
+    },
+    {
+      "pattern": "\\bمت[اأ]خرتر\\b",
+      "replacement": "جدیدتر / اخیر",
+      "desc": "Archaic Arabic comparative متأخرتر; use جدیدتر / اخیر"
+    },
+    {
+      "pattern": "\\bف[اآ][یئ]ق\\b",
+      "replacement": "غلبه بر / برآورده ساختن",
+      "desc": "Replace فائق/فایق with غلبه بر (challenges) or برآورده ساختن (constraints)"
+    },
+    {
+      "pattern": "کیفیت\\s+خدمات\\s+نرم",
+      "replacement": "زمان‌بندی نرم کیفیت خدمات / الزامات زمان‌بندی نرم کیفیت خدمات",
+      "desc": "Ambiguous calque کیفیت خدمات نرم; clarify soft timing constraints"
+    },
+    {
+      "pattern": "تنزیل\\s+آتی\\s+پاداش[\\u200c ]*ها",
+      "replacement": "تنزیل پاداش‌های آتی",
+      "desc": "Inverted modifier تنزیل آتی پاداش‌ها; use تنزیل پاداش‌های آتی"
+    },
+    {
+      "pattern": "عامل[\\s\\u200c]*های?\\s+انطباقی",
+      "replacement": "عامل وفقی / عامل‌های وفقی",
+      "desc": "Use relative adjective وفقی for adaptive agent: عامل وفقی"
+    },
+    {
+      "pattern": "انطباق\\s+مقید(?:\\s+شبکه)?",
+      "replacement": "بهینه‌سازی مقید انطباق / مسئله انطباق شبکه تحت قیود کیفی",
+      "desc": "Opaque phrase انطباق مقید; use بهینه‌سازی مقید انطباق"
+    },
+    {
+      "pattern": "(?<![آ-ی\\u200c])بی[\\s\\u200c]*بدیل[آ-ی\\u200c]*",
+      "replacement": "مرجع و محوری / رایج",
+      "desc": "Promotional hyperbole بی‌بدیل banned; state exact technical role"
+    },
+    {
+      "pattern": "مقیاس[\\s\\u200c]*وسیع|شبکه[\\s\\u200c]*های\\s+حسگر\\s+بی[\\s\\u200c]*سیم\\s+وسیع",
+      "replacement": "در مقیاس بزرگ / فضای وفقی بزرگ",
+      "desc": "Avoid stacked مقیاس‌وسیع or bare وسیع on networks/spaces; use در مقیاس بزرگ / بزرگ"
+    },
+    {
+      "pattern": "مداوم[\\s\\u200c]+زمان[\\s\\u200c]*اجرا",
+      "replacement": "مستمر در زمان اجرا",
+      "desc": "Unprepositioned مداوم زمان اجرا; restore preposition در زمان اجرا"
+    },
+    {
+      "pattern": "(?<![آ-ی\\u200c])مستحکم[آ-ی\\u200c]*",
+      "replacement": "منسجم / دقیق و اثبات‌پذیر / دقیق و قابل اعتماد",
+      "desc": "Promotional/vague مستحکم banned on frameworks and formal tools"
+    },
+    {
+      "pattern": "(?<![آ-ی\\u200c])پی[\\s\\u200c]*ریزی(?![آ-ی\\u200c])",
+      "replacement": "تبیین (مبانی) / طراحی و تدوین (معماری)",
+      "desc": "Avoid metaphorical پی‌ریزی; distinguish background exposition from original design"
+    },
+    {
+      "pattern": "تابع\\s+هزینه\\s+لایه[\\s\\u200c]*ای",
+      "replacement": "تابع هزینه خطای تفاضل زمانی",
+      "desc": "تابع هزینه لایه‌ای is technically incorrect for DQN TD-error loss; use تابع هزینه خطای تفاضل زمانی"
+    },
+    {
+      "pattern": "سازوکارهای\\s+تثبیت(?![\\s\\u200c]+(?:آموزش|یادگیری|وزن))|معماری[\\s\\u200c]*های\\s+تثبیت",
+      "replacement": "سازوکارهای پایدارسازی آموزش / سازوکارهای پایدارسازی",
+      "desc": "Unqualified تثبیت is ambiguous; specify پایدارسازی آموزش"
+    },
+    {
+      "pattern": "(?:یادگیری\\s+تقویتی(?:\\s+عمیق)?|الگوریتم(?:[\\s\\u200c]*های)?\\s+یادگیری\\s+تقویتی)\\s+استاندارد",
+      "replacement": "یادگیری تقویتی (عمیق) پایه",
+      "desc": "Casual استاندارد calque banned on RL; use پایه or omit"
+    },
+    {
+      "pattern": "(?:\\\\lr\\{(?:DQN|MDP)\\}|حلقه|بازه|پاداش\\s+ایمن|سناریوی)\\s+استاندارد|استاندارد\\s+(?:\\\\lr\\{(?:SEAMS|DeltaIoT)\\}|تفاضل\\s+زمانی)",
+      "replacement": "پایه / مرجع / منتشرشده / نرمال‌شده / ثابت (یا حذف)",
+      "desc": "Avoid casual استاندارد outside formal standards and خطای استاندارد"
+    },
+    {
+      "pattern": "بخش[ااً][\\s\\u200c]+مشاهده[\\s\\u200c]*پذیر",
+      "replacement": "با مشاهده‌پذیری جزئی",
+      "desc": "Stiff tanvin calque بخشاً مشاهده‌پذیر; use با مشاهده‌پذیری جزئی"
+    },
+    {
+      "pattern": "حالت[\\s\\u200c]+باور",
+      "replacement": "توزیع احتمال وضعیت‌های پنهان",
+      "desc": "Opaque literal calque حالت باور (Belief State); use توزیع احتمال وضعیت‌های پنهان"
+    },
+    {
+      "pattern": "هسته[\\s\\u200c]+تقریب[\\s\\u200c]*گر",
+      "replacement": "تقریب‌گر عصبی عمیق / شبکه عصبی عمیق",
+      "desc": "Avoid هسته تقریب‌گر (kernel ambiguity + noun stack); use تقریب‌گر عصبی عمیق"
+    },
+    {
+      "pattern": "پرسرعت[\\s\\u200c]+و[\\s\\u200c]+پرریسک",
+      "replacement": "با سرعت هوایی بالا و حاشیه ایمنی اندک",
+      "desc": "Avoid vague/colliding پرسرعت و پرریسک on configurations; state airspeed and safety margin"
+    },
+    {
+      "pattern": "پنجره[\\s\\u200c]+آیرودینامیکی",
+      "replacement": "بازه ایمن آیرودینامیکی",
+      "desc": "Reserve پنجره for time windows; use بازه ایمن آیرودینامیکی for numeric speed intervals"
+    },
+    {
+      "pattern": "تصدیق[\\s\\u200c]+(?:تجربی|می[\\u200c]*نمایند|کننده)",
+      "replacement": "تأیید تجربی / تأیید می‌کنند / مؤید برقراری",
+      "desc": "Avoid legal/colloquial polysemy of تصدیق; use تأیید تجربی / مؤید برقراری"
+    },
+    {
+      "pattern": "دو[\\s\\u200c]+طیف[\\s\\u200c]+متمایز",
+      "replacement": "دو رده عملیاتی متمایز",
+      "desc": "A spectrum is continuous; use دو رده عملیاتی متمایز before discrete system classes"
+    },
+    {
+      "pattern": "دانش[\\s\\u200c]+صریح[\\s\\u200c]+دامنه",
+      "replacement": "دانش تخصصی دامنه / دانش خبرگان حوزه کاربرد",
+      "desc": "Literal calque of explicit domain knowledge; standardize on دانش تخصصی دامنه"
+    },
+    {
+      "pattern": "الگو(?:ی|های)[\\s\\u200c]+معماری[\\s\\u200c]+مهندسی[\\s\\u200c]+نرم[\\s\\u200c ]*افزار",
+      "replacement": "الگو(های) معماری نرم‌افزار",
+      "desc": "4-noun Ezafe stack; use الگوی معماری نرم‌افزار"
+    },
+    {
+      "pattern": "تغذیه[\\s\\u200c]+(?:می[\\s\\u200c]*کند|می[\\s\\u200c]*کنند|می[\\s\\u200c]*شود|شده)",
+      "replacement": "به ورودی اعمال می‌شود / سیگنال ... را فراهم می‌آورد",
+      "desc": "Literal calque of feeds/fed into; describe signal supply or neural input directly"
+    },
+    {
+      "pattern": "سربار[\\s\\u200c]+مسدودکننده",
+      "replacement": "تأخیر مسدودکننده / مسدودسازی مسیر کنترل برخط",
+      "desc": "Category clash between overhead and blocking execution mode; use مسدودسازی مسیر کنترل برخط"
+    },
+    {
+      "pattern": "شبکه[\\s\\u200c]*های\\s+عصبی\\s+فشرده",
+      "replacement": "شبکه‌های عصبی در یادگیری تقویتی عمیق",
+      "desc": "فشرده falsely implies compressed/pruned or DenseNet networks"
+    },
+    {
+      "pattern": "فضا(?:ی|های)\\s+(?:پیکربندی\\s+)?وسیع",
+      "replacement": "فضاهای وفقی بزرگ / فضاهای پیکربندی بزرگ",
+      "desc": "Avoid spatial وسیع for discrete configuration spaces; standardize on بزرگ"
+    },
+    {
+      "pattern": "فروکاهش",
+      "replacement": "کاهش می‌یابد / تبدیل می‌شود",
+      "desc": "Avoid philosophical calque فروکاهش in mathematical limit reductions"
+    },
+    {
+      "pattern": "تعاریف\\s+صوری",
+      "replacement": "تعاریف دقیق ریاضی / تعاریف ریاضی",
+      "desc": "Avoid تعاریف صوری outside Formal Methods; use تعاریف ریاضی"
+    },
+    {
+      "pattern": "سیر\\s+تکاملی|معماری\\s+دوسطحی\\s+تکاملی",
+      "replacement": "سیر تحول / معماری دوسطحی پیشرفته",
+      "desc": "Avoid تکاملی outside Evolutionary Algorithms to prevent confusion"
+    },
+    {
+      "pattern": "حساس\\s+برتر",
+      "replacement": "با بالاترین حساسیت",
+      "desc": "Avoid literal calque حساس برتر; use با بالاترین حساسیت"
+    },
+    {
+      "pattern": "سیستم\\s+مرجع",
+      "replacement": "روش جستجوی جامع",
+      "desc": "Exhaustive search baseline is a method, not a system; use روش جستجوی جامع"
+    },
+    {
+      "pattern": "جستجوی\\s+کامل\\s+تمامی\\s+حالات",
+      "replacement": "جستجوی جامع (بررسی تمامی گزینه‌های وفقی)",
+      "desc": "Pleonastic and conflates adaptation options with MDP states"
+    },
+    {
+      "pattern": "پیکربندی[\\s\\u200c]*های\\s+انطباق",
+      "replacement": "پیکربندی‌های وفقی",
+      "desc": "Use relative adjective وفقی for configurations: پیکربندی‌های وفقی"
+    },
+    {
+      "pattern": "اتلاف\\s+پاداش",
+      "replacement": "افت پاداش انباشته",
+      "desc": "Avoid colliding اتلاف with اتلاف بسته (Packet Loss); use افت پاداش انباشته"
+    },
+    {
+      "pattern": "شبیه‌سازی\\s+شرایط\\s+واقعی\\s+حین\\s+اجرا",
+      "replacement": "بازآفرینی شرایط متغیر محیط در زمان اجرا",
+      "desc": "Clarify trace replay and avoid واقعی in simulated runtime descriptions"
+    },
+    {
+      "pattern": "اهداف\\s+ترکیبی\\s+دوآستانه[\\s\\u200c]*ای\\s+و\\s+نقطه\\s+تنظیم",
+      "replacement": "اهداف ترکیبی شامل دو آستانه و یک نقطه تنظیم",
+      "desc": "Avoid unbalanced adjective+noun coordination"
+    },
+    {
+      "pattern": "گونه(?:[\\s\\u200c]*های)?\\s+حذفی",
+      "replacement": "نسخه غیربرخط / نسخه‌های غیربرخط",
+      "desc": "گونه حذفی is an opaque calque of ablated variant; use نسخه غیربرخط (use بررسی / آزمایش حذف اجزای معماری for Ablation Study)"
+    },
+    {
+      "pattern": "حلقه\\s+کنترلی\\s+بسته",
+      "replacement": "پرواز حلقه‌بسته",
+      "desc": "Use consistent compound پرواز حلقه‌بسته"
+    },
+    {
+      "pattern": "دسته\\s+معماری",
+      "replacement": "گروه",
+      "desc": "Avoid calling non-architectural methods دسته معماری; use گروه"
+    },
+    {
+      "pattern": "یادگیری\\s+تقویتی\\s+تفاضل\\s+زمانی\\s+متعارف",
+      "replacement": "الگوریتم \\lr{DQN} پایه",
+      "desc": "Avoid 5-word noun stack; use الگوریتم DQN پایه"
+    },
+    {
+      "pattern": "\\bسپر(?:های)?(?:\\s+ایمنی|\\s+صوری|\\s+سنتی|\\s+ایستا)?\\b",
+      "replacement": "فیلتر ایمنی زمان اجرا / فیلتر ایمنی",
+      "desc": "Standardize Safety Shield as فیلتر ایمنی زمان اجرا / فیلتر ایمنی (keeping Runtime Safety Shield footnote on first mention)"
+    },
+    {
+      "pattern": "\\bمرسوم\\b",
+      "replacement": "پیشین / رایج / استاندارد / پایه (یا حذف)",
+      "desc": "Avoid redundant filler مرسوم"
+    },
+    {
+      "pattern": "مرز\\s+نامغلوب",
+      "replacement": "مرز بهینه پارتو",
+      "desc": "Avoid literal مرز نامغلوب; use مرز بهینه پارتو"
+    },
+    {
+      "pattern": "عملکرد\\s+جامع",
+      "replacement": "عملکرد / مقایسه عملکرد",
+      "desc": "Avoid unidiomatic عملکرد جامع; use عملکرد or مقایسه جامع عملکرد"
+    },
+    {
+      "pattern": "گزینه[\\u200c\\s]*های\\s+مجاز",
+      "replacement": "فضای وفقی",
+      "desc": "Random search samples the entire adaptation space, not feasible options; use فضای وفقی"
+    },
+    {
+      "pattern": "(?:ایمنی\\s+اجرای\\s+فیزیکی\\s+در\\s+برابر\\s+انطباق\\s+جانشین|(?<![آ-ی\\u200c])انطباق\\s+جانشین|هم[\\u200c\\s]*ترازی\\s+جانشین)",
+      "replacement": "انطباق در مدل جانشین / پیش‌بینی مدل جانشین",
+      "desc": "Avoid ambiguous انطباق جانشین (reads as replacement adaptation); specify مدل جانشین"
+    },
+    {
+      "pattern": "تصویر(?:سازی)?\\s+حساسیت\\s+شاپلی",
+      "replacement": "انتخاب زیرفضای حساسیت شاپلی / محدودسازی جستجو به زیرفضای حساسیت شاپلی",
+      "desc": "Avoid picture-connoting تصویر/تصویرسازی for Shapley subspace projection"
+    },
+    {
+      "pattern": "شکل[\\s\\u200c]*دهی\\s+پاداش\\s+تصادفی",
+      "replacement": "شکل‌دهی تصادفی پاداش",
+      "desc": "Fix modifier order: randomized modifies shaping, not reward"
+    },
+    {
+      "pattern": "کیفیت\\s+عملیاتی",
+      "replacement": "مطلوبیت مأموریت",
+      "desc": "Avoid عملیاتی inflation; use مطلوبیت مأموریت for d_norm"
+    },
+    {
+      "pattern": "تجربیات\\s+مردود",
+      "replacement": "تجربه‌های ناموفق",
+      "desc": "Avoid exam/rejection word مردود in RL; use تجربه‌های ناموفق"
+    },
+    {
+      "pattern": "پاداش\\s+متوسط",
+      "replacement": "میانگین پاداش",
+      "desc": "Avoid متوسط ('mediocre'); align with Chapter 5 میانگین پاداش"
+    },
+    {
+      "pattern": "ت[اأ]خیر\\s+متوازنی",
+      "replacement": "تأخیر اندک و رقابتی",
+      "desc": "Avoid awkward/imprecise تأخیر متوازنی"
+    },
+    {
+      "pattern": "سیستم[\\s\\u200c]*های\\s+یادگیری\\s+تقویتی",
+      "replacement": "یادگیری تقویتی (عمیق) / روش‌های یادگیری تقویتی",
+      "desc": "Reserve سیستم for self-adaptive systems, not RL algorithms"
+    },
+    {
+      "pattern": "دلالت[\\s\\u200c]*های\\s+معماری",
+      "replacement": "رهنمودهای معماری",
+      "desc": "Avoid literal philosophical calque دلالت‌ها in SE headings"
+    },
+    {
+      "pattern": "اهداف\\s+تلویحی",
+      "replacement": "اهداف آستانه‌محور",
+      "desc": "QoS thresholds are explicit, not implicit (تلویحی)"
+    },
+    {
+      "pattern": "تعاملات\\s+چند[\\s\\u200c]*معیاره\\s+اهداف",
+      "replacement": "موازنه میان اهداف متعارض",
+      "desc": "Objectives have trade-offs (موازنه), not interactions (تعاملات)"
+    },
+    {
+      "pattern": "\\bمتعارف\\b",
+      "replacement": "پایه / رایج (یا حذف در موارد زاید)",
+      "desc": "Prefer standard CS Persian پایه or omit متعارف when redundant"
+    },
+    {
+      "pattern": "\\bموتور(?:ها|های|ی)?\\b",
+      "replacement": "ابزار / واحد / بخش (یا حذف)",
+      "desc": "Avoid mechanical موتور; use ابزار UPPAAL-SMC, واحد اعتبارسنجی صوری, or omit"
+    },
+    {
+      "pattern": "\\bغالب\\b",
+      "replacement": "بیشتر / اغلب",
+      "desc": "Avoid archaic/ambiguous در غالب; use در بیشتر / در اغلب"
+    },
+    {
+      "pattern": "سیستم[\\s\\u200c]*های\\s+عملیاتی\\s+و\\s+پویا",
+      "replacement": "سیستم‌های توزیع‌شده و پویا",
+      "desc": "Avoid redundant عملیاتی and repeated عملیاتی; use سیستم‌های توزیع‌شده و پویا"
+    },
+    {
+      "pattern": "واماندگی(?:\\s+(?:آیرودینامیکی|فیزیکی))?",
+      "replacement": "ناپایداری پروازی / خطر سقوط یا برخورد فیزیکی",
+      "desc": "Avoid obscure aerospace jargon واماندگی in CS thesis; use ناپایداری پروازی"
+    },
+    {
+      "pattern": "تحلیل\\s+حذفی(?:\\s+مؤلفه‌ها)?",
+      "replacement": "بررسی اثر حذف اجزای معماری / آزمایش حذف اجزای معماری",
+      "desc": "Avoid opaque تحلیل حذفی مؤلفه‌ها; use بررسی/آزمایش حذف اجزای معماری"
+    },
+    {
+      "pattern": "(?<![آ-ی\\u200c])مولفه(?:ها|های|ای|ی)?(?![آ-ی\\u200c])",
+      "replacement": "مؤلفه*",
+      "desc": "Spell مؤلفه with hamza (ؤ), never مولفه"
+    },
+    {
+      "pattern": "مؤلفه[\\s\\u200c]+(?:پایش|تحلیل|برنامه‌ریزی|برنامه‌ریز|اجرا|اعتبارسنجی[\\s\\u200c]+صوری)(?![آ-ی\\u200c])",
+      "replacement": "واحد پایش / واحد تحلیل / واحد برنامه‌ریزی / برنامه‌ریز / واحد اجرا / واحد اعتبارسنجی صوری",
+      "desc": "Avoid pleonastic مؤلفه before MAPE-K roles; use واحد or برنامه‌ریز"
+    },
+    {
+      "pattern": "بخش[\\s\\u200c]+(?:پایش|تحلیل|برنامه‌ریزی|اجرا|اعتبارسنجی[\\s\\u200c]+صوری|یادگیری[\\s\\u200c]+(?:تقویتی|برخط))(?![آ-ی\\u200c])",
+      "replacement": "واحد پایش / واحد تحلیل / واحد برنامه‌ریزی / واحد اجرا / واحد اعتبارسنجی صوری / واحد یادگیری",
+      "desc": "Reserve بخش for document sections and non-architectural parts; use واحد for architectural/functional units"
+    },
+    {
+      "pattern": "واحد[\\s\\u200c]+ارزیابی[\\s\\u200c]+صوری",
+      "replacement": "واحد اعتبارسنجی صوری",
+      "desc": "Standardize formal verification unit as واحد اعتبارسنجی صوری"
+    },
+    {
+      "pattern": "معماری[\\s\\u200c]*های\\s+پیشنهادی",
+      "replacement": "راهکارهای پیشنهادی / روش و معماری پیشنهادی",
+      "desc": "Only RS-DRL+ is an architecture; use راهکارهای پیشنهادی or روش و معماری پیشنهادی for collective references"
+    },
+    {
+      "pattern": "(?<![آ-ی\\u200c])مصالح[هە](?:[\\u200c ]*(?:های|ی|ای))?(?![آ-ی\\u200c])",
+      "replacement": "موازنه / موازنه‌های",
+      "desc": "Standardize Trade-off 100% on موازنه across the thesis; avoid مصالحه"
+    },
+    {
+      "pattern": "تبادل\\s+تجزی[هە][\\u200c\\s]?ناپذیر\\s+وزن[\\u200c\\s]?ها",
+      "replacement": "تبادل تجزیه‌ناپذیر اشاره‌گر وزن‌ها",
+      "desc": "The pointer is atomically swapped while weights are copied; specify اشاره‌گر"
+    },
+    {
+      "pattern": "تمامی\\s+انتقال[\\u200c\\s]?ها",
+      "replacement": "تمامی گذارها",
+      "desc": "RL experience tuples in replay buffers are گذارها, not انتقال‌ها"
+    },
+    {
+      "pattern": "\\bمعماریمحور\\b",
+      "replacement": "معماری‌محور",
+      "desc": "Missing ZWNJ in معماری‌محور"
+    },
+    {
+      "pattern": "معماری[\\s\\u200c]*های\\s+آکتور-کریتیک",
+      "replacement": "الگوریتم‌های آکتور-کریتیک",
+      "desc": "Actor-Critic is an RL algorithm family, not a software architecture"
+    },
+    {
+      "pattern": "معماری[\\s\\u200c]*های\\s+(?:ترکیبی\\s+)?متوالی",
+      "replacement": "رویکردهای ترکیبی متوالی",
+      "desc": "Tandem Approaches are رویکردهای ترکیبی متوالی, not معماری‌های متوالی"
+    },
+    {
+      "pattern": "مرزهای\\s+معماری\\s+روش\\s+پیشنهادی",
+      "replacement": "مرزهای ساختاری سیستم در روش پیشنهادی",
+      "desc": "Do not apply معماری directly to روش پیشنهادی (RS-DRL)"
+    },
+    {
+      "pattern": "معماری\\s+تک[\\s\\u200c]*سطحی",
+      "replacement": "روش تک‌سطحی",
+      "desc": "RS-DRL is a single-tier method (روش تک‌سطحی), not معماری تک‌سطحی"
+    },
+    {
+      "pattern": "واحد[\\s\\u200c]+وارسی[\\s\\u200c]+صوری",
+      "replacement": "واحد اعتبارسنجی صوری",
+      "desc": "Standardize MAPE-K verification unit as واحد اعتبارسنجی صوری"
+    },
+    {
+      "pattern": "(?<!واحد\\s)(?<!واحد\\u200c)وارسی[\\s\\u200c]+صوری",
+      "replacement": "اعتبارسنجی صوری / وارسی مدل صوری",
+      "desc": "Avoid bare وارسی صوری shorthand; use اعتبارسنجی صوری or explicit وارسی مدل صوری"
+    },
+    {
+      "pattern": "بازبینی[\\s\\u200c]+صوری",
+      "replacement": "وارسی مدل آماری / اعتبارسنجی صوری",
+      "desc": "Per AGENTS.md, avoid بازبینی صوری; use وارسی مدل آماری or اعتبارسنجی صوری"
+    },
+    {
+      "pattern": "وارسی[\\s\\u200c]+دفاعی",
+      "replacement": "پالایش محلی ایمنی‌بخش",
+      "desc": "Reserve وارسی for Model Checking and replace bare دفاعی with پالایش محلی ایمنی‌بخش"
+    },
+    {
+      "pattern": "وارسی[\\s\\u200c]+(?:کامل|جامع)(?![\\s\\u200c]+مدل)",
+      "replacement": "جستجوی کامل / ارزیابی جامع",
+      "desc": "Reserve وارسی strictly for Formal Model Checking (وارسی مدل)"
+    },
+    {
+      "pattern": "پیچیدگی[\\s\\u200c]+وارسی(?![\\s\\u200c]+مدل)",
+      "replacement": "پیچیدگی ارزیابی کاندیداها",
+      "desc": "Use ارزیابی کاندیداها for PG-ALR surrogate evaluation complexity; reserve وارسی for Model Checking"
+    },
+    {
+      "pattern": "پاسخ[\\s\\u200c]*های\\s+منسجم\\s+و\\s+صوری",
+      "replacement": "پاسخ‌های منسجم و مستند به شواهد تجربی",
+      "desc": "Avoid colloquial ambiguity of صوری on research question answers"
+    },
+    {
+      "pattern": "متن\\s+صوری\\s+و\\s+شب[هە][\\u200c\\s]?کد",
+      "replacement": "شرح و شبه‌کد",
+      "desc": "Avoid calling pseudocode متن صوری"
+    },
+    {
+      "pattern": "ساختار\\s+صوری\\s+و\\s+تعریف",
+      "replacement": "ساختار داده‌ای و تعریف",
+      "desc": "Avoid صوری on concurrent data structure definitions"
+    },
+    {
+      "pattern": "(?:عدم\\s+)?تضعیف\\s+صوری",
+      "replacement": "عدم تضعیف سازگاری (یکنوایی قیدی)",
+      "desc": "Proposition 2 checks surrogate constraint satisfaction, not temporal logic"
+    },
+    {
+      "pattern": "(?:شاخص\\s+|نشانگر\\s+)?سازگاری\\s+صوری",
+      "replacement": "سازگاری با قیود",
+      "desc": "Use سازگاری با قیود for surrogate satisfaction indicator I_sat"
+    },
+    {
+      "pattern": "سیگنال[\\s\\u200c]+صوری",
+      "replacement": "سیگنال اعتبارسنجی صوری",
+      "desc": "Per AGENTS.md, prohibit bare سیگنال صوری; use سیگنال اعتبارسنجی صوری or سیگنال پاداش صوری"
+    },
+    {
+      "pattern": "فیلتر(?:های)?[\\s\\u200c]+صوری",
+      "replacement": "فیلتر(های) ایمنی صوری",
+      "desc": "Per AGENTS.md, always specify ایمنی in فیلتر(های) ایمنی صوری"
+    },
+    {
+      "pattern": "ت[أا]یید[\\s\\u200c]+صوری",
+      "replacement": "اعتبارسنجی صوری",
+      "desc": "Standardize Formal Verification on اعتبارسنجی صوری instead of تأیید/تایید صوری"
+    },
+    {
+      "pattern": "احراز[\\s\\u200c]+صوری",
+      "replacement": "اعتبارسنجی صوری",
+      "desc": "Standardize Formal Verification on اعتبارسنجی صوری instead of احراز صوری"
+    },
+    {
+      "pattern": "\\bاعتبارسنج\\s+صوری",
+      "replacement": "واحد اعتبارسنجی صوری",
+      "desc": "Standardize MAPE-K formal verification unit as واحد اعتبارسنجی صوری"
+    },
+    {
+      "pattern": "بررسی\\s+مدل\\s+صوری",
+      "replacement": "وارسی مدل آماری",
+      "desc": "Standardize model checking phrase on وارسی مدل آماری / صوری"
+    },
+    {
+      "pattern": "سیستم[\\s\\u200c]*های\\s+شکل[\\s\\u200c]*دهی",
+      "replacement": "روش‌های شکل‌دهی",
+      "desc": "Reward shaping approaches are روش‌های شکل‌دهی, not سیستم‌های شکل‌دهی"
+    },
+    {
+      "pattern": "سیستم\\s+تحت\\s+مدیریت",
+      "replacement": "سیستم مدیریت‌شونده",
+      "desc": "Unify Managed System naming across chapters and appendices on سیستم مدیریت‌شونده"
+    },
+    {
+      "pattern": "سیستم\\s+کنترل\\s+خودوفق",
+      "replacement": "کنترل‌کننده خودوفق",
+      "desc": "Unify Autonomic Controller naming on کنترل‌کننده خودوفق"
+    },
+    {
+      "pattern": "سنتز\\s+غیربرخط\\s+هدایت[\\s\\u200c]*شده\\s+با\\s+مشخصه",
+      "replacement": "سنتز غیربرخط سیاست با هدایت مشخصه‌ها",
+      "desc": "Preserve canonical SG-OS pattern name including سیاست"
+    },
+    {
+      "pattern": "تلفیق[\\s\\u200c]+با[\\s\\u200c]+سیگنال",
+      "replacement": "ترکیب با سیگنال",
+      "desc": "Combining reward scalars with formal signals is ترکیب, not تلفیق"
+    },
+    {
+      "pattern": "تلفیق[\\s\\u200c]+سازوکار[\\s\\u200c]+شکل[\\s\\u200c]*دهی[\\s\\u200c]+تصادفی[\\s\\u200c]+پاداش[\\s\\u200c]+در",
+      "replacement": "تلفیق سازوکار شکل‌دهی تصادفی پاداش با",
+      "desc": "تلفیق pairs with با, not در"
+    },
+    {
+      "pattern": "کاوش[\\s\\u200c]+و[\\s\\u200c]+استخراج",
+      "replacement": "کاوش و بهره‌برداری",
+      "desc": "Exploration-Exploitation in RL is کاوش و بهره‌برداری, never استخراج"
+    },
+    {
+      "pattern": "کنترل\\s+سیستم\\s+اخلال[\\u200c\\s]*گر",
+      "replacement": "کنترل زیرسیستم اخلال‌گر الکترونیکی",
+      "desc": "Standardize ECM unit across thesis as زیرسیستم اخلال‌گر الکترونیکی"
+    },
+    {
+      "pattern": "استنتاج\\s+بلادرنگ\\s+سیستم\\b",
+      "replacement": "استنتاج بلادرنگ برنامه‌ریز",
+      "desc": "Real-time inference belongs to the planner/network, not the managed سیستم"
+    },
+    {
+      "pattern": "سیستم\\s+از\\s+دو\\s+سازوکار\\s+همروندی",
+      "replacement": "معماری چندریسمانی پیشنهادی از دو سازوکار همروندی",
+      "desc": "Lock-free concurrency belongs to the proposed multi-threaded architecture, not سیستم"
+    },
+    {
+      "pattern": "واحد(?:های)?\\s+سیستم",
+      "replacement": "واحد(های) کنترل‌کننده",
+      "desc": "MAPE-K/learner units in Knowledge Base interaction tables are واحدهای کنترل‌کننده"
+    },
+    {
+      "pattern": "استنتاج[\\s\\u200c]*گر\\b",
+      "replacement": "واحد استنتاج / عامل",
+      "desc": "Use واحد استنتاج (architectural unit) or عامل (RL policy agent) instead of استنتاج‌گر"
+    },
+    {
+      "pattern": "تبعیت\\s+می[\\s\\u200c]*نماید",
+      "replacement": "عمل می‌کند / پیروی می‌کند",
+      "desc": "Avoid bureaucratic می‌نماید and reserve تبعیت for mathematical bounds"
+    },
+    {
+      "pattern": "(?:گذار|معیارهای\\s+اصلی\\s+فیلترینگ|در\\s+شرایطی)\\s+(?:ثبت[\\s\\u200c]*شده\\s+.*\\s+)?استفاده\\s+(?:شد|شده‌اند|می‌شود)\\b",
+      "replacement": "به‌کار گرفته شد / به‌کار می‌رود",
+      "desc": "Do not omit از before passive استفاده شد/شده‌اند; prefer به‌کار گرفته شد / به‌کار می‌رود"
+    },
+    {
+      "pattern": "عامل\\s+یادگیرنده.*?\\bتا\\s+او\\b",
+      "replacement": "تا سرعت یادگیری خود را بهبود بخشد",
+      "desc": "Eliminate human-pronoun anthropomorphism (او) for RL agents"
+    },
+    {
+      "pattern": "چند[\\s\\u200c]*عامل[هە]\\b",
+      "replacement": "چندعاملی",
+      "desc": "Standardize Multi-Agent / Multi-Loop spelling as چندعاملی (not چندعامله)"
+    },
+    {
+      "pattern": "عوامل\\s+پیکربندی\\s+تحت\\s+کنترل\\s+عامل",
+      "replacement": "متغیرهای پیکربندی تحت کنترل عامل",
+      "desc": "Avoid عوامل ... تحت کنترل عامل clash; use متغیرهای پیکربندی for CF"
+    },
+    {
+      "pattern": "عملکرد\\s+عوامل\\s+کنترلی",
+      "replacement": "رفتار روش‌های یادگیری",
+      "desc": "Compared RL baselines are روش‌های یادگیری, not عوامل کنترلی"
+    },
+    {
+      "pattern": "عامل\\s+تصمیم[\\s\\u200c]*ساز",
+      "replacement": "عامل یادگیرنده",
+      "desc": "Standardize RL agent naming on عامل یادگیرنده / وفقی (avoid one-off عامل تصمیم‌ساز)"
+    },
+    {
+      "pattern": "سناریوهای\\s+کلیدی",
+      "replacement": "مقایسه‌های اصلی",
+      "desc": "Specify exact comparisons (مقایسه‌های اصلی) rather than vague سناریوهای کلیدی"
+    },
+    {
+      "pattern": "محیط[\\u200c\\s]*های\\s+غیرایستایی\\b",
+      "replacement": "محیط‌های غیرایستا",
+      "desc": "Use adjective غیرایستا (non-stationary) instead of noun غیرایستایی (non-stationarity)"
+    },
+    {
+      "pattern": "الگوی\\s+سنتز\\s+غیربرخط\\s+با\\s+هدایت",
+      "replacement": "الگوی سنتز غیربرخط سیاست با هدایت مشخصه‌ها",
+      "desc": "Preserve سیاست in canonical SG-OS pattern name"
+    },
+    {
+      "pattern": "مشخصه[\\u200c\\s]*های\\s+جانشین",
+      "replacement": "قیود جانشین / مدل‌های جانشین",
+      "desc": "Reserve مشخصه‌ها for formal specs; surrogate evaluators are قیود جانشین / مدل‌های جانشین"
+    },
+    {
+      "pattern": "شکست\\s+قوانین\\b",
+      "replacement": "ناکارآمدی قواعد / نقض قوانین",
+      "desc": "Avoid metaphorical شکست قوانین on static design-time rules"
+    },
+    {
+      "pattern": "بدون\\s+هدایت\\s+مشخصه(?![\\u200c\\s]*ها)",
+      "replacement": "بدون هدایت مشخصه‌های صوری",
+      "desc": "Avoid ambiguous bare singular مشخصه; use مشخصه‌های صوری"
+    },
+    {
+      "pattern": "نرخی\\s+درجه[\\u200c\\s]*دوم",
+      "replacement": "نرخ درجه‌دوم",
+      "desc": "Avoid English-calque indefinite -ی in با نرخی درجه‌دوم"
+    },
+    {
+      "pattern": "موازنه[\\u200c\\s]*های\\s+عملیاتی\\s+مهندسی",
+      "replacement": "موازنه‌های مهندسی",
+      "desc": "Avoid redundant عملیاتی before مهندسی نرم‌افزار"
+    },
+    {
+      "pattern": "موازنه\\s+بهینه\\s+پارتو\\s+بازیابی",
+      "replacement": "موازنه بهینه پارتو برقرار می‌شود",
+      "desc": "Pareto trade-off is established (برقرار می‌شود), not recovered (بازیابی می‌گردد)"
+    },
+    {
+      "pattern": "نمودارهای\\s+مرز\\s+پارتو\\b",
+      "replacement": "نمودارهای مرز بهینه پارتو",
+      "desc": "Standardize Pareto frontier plots as مرز بهینه پارتو"
+    },
+    {
+      "pattern": "مطلوبیت\\s+پارتو\\b",
+      "replacement": "مطلوبیت چندهدفه (پارتو)",
+      "desc": "Clarify isolated مطلوبیت پارتو metric as مطلوبیت چندهدفه (پارتو)"
+    },
+    {
+      "pattern": "با\\s+ابعاد\\s+هزاران\\s+گره",
+      "replacement": "در مقیاس هزاران گره",
+      "desc": "Node count scales are مقیاس, not geometric ابعاد"
+    },
+    {
+      "pattern": "به\\s+صورت\\s+برخط\\s+و\\s+ناهمگام",
+      "replacement": "در زمان اجرا و به صورت ناهمگام",
+      "desc": "Avoid pairing synchronous برخط directly with ناهمگام"
+    },
+    {
+      "pattern": "اعتبارسنجی\\s+آماری",
+      "replacement": "تحلیل و آزمون‌های آماری",
+      "desc": "Reserve اعتبارسنجی for formal verification; use تحلیل و آزمون‌های آماری for statistics"
+    },
+    {
+      "pattern": "مؤلفه[\\u200c\\s]*های\\s+یادگیری",
+      "replacement": "واحدهای یادگیری و اعتبارسنجی صوری",
+      "desc": "MAPE-K loop blocks are واحدها, not مؤلفه‌ها"
+    },
+    {
+      "pattern": "تعاملات\\s+میان[\\u200c\\s]*مؤلفه",
+      "replacement": "تعاملات میان واحدها",
+      "desc": "MAPE-K workflow interactions are میان واحدها"
+    },
+    {
+      "pattern": "بازآموزی[\\u200c\\s]*های\\s+محاسباتی",
+      "replacement": "بازآموزی‌های مکرر / پرهزینه",
+      "desc": "Remove redundant محاسباتی qualifier from retraining"
+    },
+    {
+      "pattern": "واحد\\s+محاسباتی\\s+یادگیری",
+      "replacement": "واحد یادگیری",
+      "desc": "Standardize Knowledge-Base learning block as واحد یادگیری"
+    },
+    {
+      "pattern": "چارچوب[\\u200c\\s]*های\\s+محاسباتی\\s+شناخته‌شده",
+      "replacement": "ابزارها و چارچوب‌های نرم‌افزاری شناخته‌شده",
+      "desc": "Gymnasium/SB3 are RL/software frameworks, not generic computational frameworks"
+    },
+    {
+      "pattern": "الگوی\\s+اعتبارسنجی\\s+(?!کشسان)",
+      "replacement": "الگوی اعتبارسنجی کشسان ...",
+      "desc": "Include کشسان (Elastic) in canonical CA-EPV pattern title"
+    },
+    {
+      "pattern": "فیلترینگ\\b",
+      "replacement": "گزینش / پالایش",
+      "desc": "Avoid English loanword فیلترینگ in literature review screening"
+    },
+    {
+      "pattern": "فیلترهای\\s+ایمنی\\s+سنتی",
+      "replacement": "فیلترهای ایمنی زمان اجرا",
+      "desc": "Avoid سنتی on runtime safety shields; unify as فیلترهای ایمنی زمان اجرا"
+    },
+    {
+      "pattern": "مدل[\\u200c\\s]*های\\s+ریاضی\\s+احتمالات\\b",
+      "replacement": "مدل‌های ریاضی احتمالی",
+      "desc": "Use adjective احتمالی instead of noun احتمالات"
+    },
+    {
+      "pattern": "منطق[\\u200c\\s]*های\\s+زمانی\\s+احتمالات\\b",
+      "replacement": "منطق‌های زمانی احتمالی",
+      "desc": "Use adjective احتمالی instead of noun احتمالات"
+    },
+    {
+      "pattern": "محاسبات\\s+احتمالات\\b",
+      "replacement": "درخت محاسباتی احتمالی",
+      "desc": "Translate PCTL as منطق زمانی درخت محاسباتی احتمالی"
+    },
+    {
+      "pattern": "امنیت\\s+بالای\\s+روش",
+      "replacement": "ایمنی بالای روش",
+      "desc": "Distinguish safety (ایمنی) from security (امنیت)"
+    },
+    {
+      "pattern": "سرعت\\s+و\\s+امنیت\\b",
+      "replacement": "سرعت و ایمنی",
+      "desc": "Distinguish latency-safety trade-off (سرعت و ایمنی) from security (امنیت)"
+    },
+    {
+      "pattern": "زمان\\s+آگاه\\b",
+      "replacement": "زمان‌آگاه",
+      "desc": "Enforce ZWNJ spelling زمان‌آگاه"
+    },
+    {
+      "pattern": "بر\\s+خلاف\\b",
+      "replacement": "برخلاف",
+      "desc": "Standard Persian orthography joins برخلاف without space"
+    },
+    {
+      "pattern": "انطباق\\s+پیش[\\u200c\\s]*بینانه",
+      "replacement": "انطباق پیش‌نگرانه",
+      "desc": "Translate Proactive Adaptation as انطباق پیش‌نگرانه (distinct from predictive)"
+    },
+    {
+      "pattern": "تمایز\\s+ماهوی",
+      "replacement": "تفاوت ساختاری",
+      "desc": "Replace philosophical تمایز ماهوی with engineering prose تفاوت ساختاری"
+    },
+    {
+      "pattern": "شناسایی\\s+و\\s+رزمی",
+      "replacement": "شناسایی و تاکتیکی",
+      "desc": "DARTSim UAV missions are tactical/reconnaissance (تاکتیکی), not رزمی"
+    },
+    {
+      "pattern": "عمق\\s+بیشینه",
+      "replacement": "حداکثر عمق / بیشینه عمق",
+      "desc": "Place حداکثر consistently before depth parallel to حداکثر $L$"
+    },
+    {
+      "pattern": "شبیه\\s+ساز",
+      "replacement": "شبیه‌ساز / شبیه‌سازی",
+      "desc": "Enforce ZWNJ in شبیه‌ساز / شبیه‌سازی"
+    },
+    {
+      "pattern": "(?<![\\w\\u200c])ماموریت",
+      "replacement": "مأموریت",
+      "desc": "Enforce hamza orthography in مأموریت"
+    },
+    {
+      "pattern": "عدم[\\u200c\\s]*قطعیت\\s+سنگین",
+      "replacement": "عدم قطعیت شدید",
+      "desc": "Avoid literal English calque 'heavy uncertainty' (عدم قطعیت سنگین); use عدم قطعیت شدید / بالا"
+    },
+    {
+      "pattern": "آموزش\\s+سنگین\\s+عمیق\\s+شبکه",
+      "replacement": "آموزش سنگین شبکه عصبی عمیق",
+      "desc": "Avoid stacked adjectives (سنگین عمیق) before شبکه عصبی"
+    },
+    {
+      "pattern": "در\\s+مواجهه\\s+با\\s+سیستم[\\u200c\\s]*های\\s+خودوفق",
+      "replacement": "در به‌کارگیری برای سیستم‌های خودوفق",
+      "desc": "DRL is applied to (در به‌کارگیری برای) self-adaptive systems, not confronting them"
+    },
+    {
+      "pattern": "در\\s+مواجهه\\s+با\\s+پیکربندی\\s+[۰-۹0-9]+",
+      "replacement": "در فضای پیکربندی ...",
+      "desc": "Controllers scale across configuration spaces (در فضای پیکربندی), not confronting them as threats"
+    },
+    {
+      "pattern": "عدم\\s+قابلیت\\s+تطبیق",
+      "replacement": "ناتوانی در تطبیق",
+      "desc": "Avoid nominalized English calque عدم قابلیت; use ناتوانی در تطبیق"
+    },
+    {
+      "pattern": "قابل\\s+اعتماد",
+      "replacement": "قابل‌اعتماد",
+      "desc": "Enforce ZWNJ orthography in قابل‌اعتماد / قابل‌اعتمادتری"
+    },
+    {
+      "pattern": "حلقه\\s+بسته",
+      "replacement": "حلقه‌بسته",
+      "desc": "Enforce ZWNJ orthography in حلقه‌بسته (closed-loop)"
+    },
+    {
+      "pattern": "[۰-۹0-9]+\\s+گانه(?![\\w\\u200c])",
+      "replacement": "۶۰گانه / ۸گانه",
+      "desc": "Join numeric *-گانه compounds without space (۶۰گانه، ۸گانه)"
+    },
+    {
+      "pattern": "سیگنال\\s+ترکیبی",
+      "replacement": "پاداش ترکیبی",
+      "desc": "Use پاداش ترکیبی (not سیگنال ترکیبی) for the multiplicative RS-DRL reward"
+    },
+    {
+      "pattern": "اهداف\\s+آستانه[\\u200c\\s]*ای\\s+ترکیبی",
+      "replacement": "اهداف ترکیبی",
+      "desc": "TTS denotes اهداف ترکیبی (Threshold-Threshold-Setpoint), not اهداف آستانه‌ای ترکیبی"
+    },
+    {
+      "pattern": "قابلیت\\s+اعتماد\\s+ملموس",
+      "replacement": "۱۲ الزام صوری مشخص قابلیت اعتماد",
+      "desc": "Avoid literal calque قابلیت اعتماد ملموس; concrete qualifies الزام (مشخص), not dependability"
+    },
+    {
+      "pattern": "مسیرهای\\s+فعال[\\u200c\\s]*سازی\\s+سه[\\u200c\\s]*گانه",
+      "replacement": "تصمیم‌گیری سه‌مرحله‌ای و فعال‌سازی پالایش",
+      "desc": "PG-ALR has 3 stages (تصمیم‌گیری سه‌مرحله‌ای) across 2 paths, not 3 activation paths"
+    },
+    {
+      "pattern": "حول\\s+مفهوم\\s+محوری",
+      "replacement": "حول موازنه / مفهوم اصلی",
+      "desc": "Avoid pleonastic حول مفهوم محوری clustering"
+    },
+    {
+      "pattern": "مخزن\\s+دانش\\s+محوری",
+      "replacement": "مخزن دانش مشترک",
+      "desc": "Use مخزن دانش مشترک (not محوری) when paired with حول"
+    },
+    {
+      "pattern": "\\bمجرد(?:ی)?\\b",
+      "replacement": "انتزاعی",
+      "desc": "مجرد/مجردی connotes single/bachelor; use انتزاعی for Abstract"
+    },
+    {
+      "pattern": "بودجه[\\u200c\\s]+زمانی[\\u200c\\s]+قرارداد\\b",
+      "replacement": "بودجه زمانی مقید",
+      "desc": "Avoid literal calque بودجه زمانی قرارداد for Contract-Anytime"
+    },
+    {
+      "pattern": "قرارداد[\\u200c\\s]+کیفی\\b",
+      "replacement": "هدف کیفی",
+      "desc": "Use هدف کیفی instead of legalistic قرارداد کیفی"
+    },
+    {
+      "pattern": "در\\s+چارچوب\\s+(?:بودجه[\\u200c\\s]+زمانی|مهلت[\\u200c\\s]*های)",
+      "replacement": "در سقف بودجه زمانی / با رعایت مهلت‌های",
+      "desc": "Avoid prepositional calque در چارچوب for time budgets and deadlines"
+    },
+    {
+      "pattern": "استقلال\\s+دامنه\\b",
+      "replacement": "استقلال از دامنه",
+      "desc": "Require preposition از in استقلال از دامنه (Domain Independence)"
+    },
+    {
+      "pattern": "الگوی\\s+فعال[\\u200c\\s]*سازی\\s+اخلال[\\u200c\\s]*گر",
+      "replacement": "راهبرد فعال‌سازی اخلال‌گر",
+      "desc": "Use راهبرد فعال‌سازی اخلال‌گر for ECM jammer activation"
+    },
+    {
+      "pattern": "الگوی\\s+مسیر\\b",
+      "replacement": "مسیر پرواز",
+      "desc": "Use مسیر پرواز instead of الگوی مسیر for flight trajectory"
+    },
+    {
+      "pattern": "روش(?:[\\s\\u200c]*های)?[\\s\\u200c]+مقایسه[\\u200c\\s]*ای",
+      "replacement": "روش(های) رقیب / روش مورد مقایسه / روش‌های پایه",
+      "desc": "Reserve مقایسه‌ای for evaluation/analysis/tables; use روش‌های رقیب / مورد مقایسه for benchmarked algorithms"
+    },
+    {
+      "pattern": "یادگیری[\\s\\u200c]+پیشرفته",
+      "replacement": "روش‌های کاهش فضای وفقی مبتنی بر یادگیری / یادگیری ماشین",
+      "desc": "Avoid vague یادگیری پیشرفته on ML4EAS/DLASER+; specify learning-based adaptation space reduction"
+    },
+    {
+      "pattern": "(?:در\\s+مقایسه\\s+با\\s+(?:[\\d۰-۹]+\\s+)?|[\\d۰-۹]+\\s+)روش(?:[\\s\\u200c]*های)?[\\s\\u200c]+(?:مقایسه[\\u200c\\s]*ای[\\s\\u200c]+)?پیشرفته(?![\\u200c\\s]*تر)|روش(?:[\\s\\u200c]*های)?[\\s\\u200c]+پیشرفته[\\s\\u200c]+نظیر\\b",
+      "replacement": "روش‌های رقیب",
+      "desc": "Avoid SOTA calque روش‌های پیشرفته on competitor methods (preserves Ch.3 RL extensions)"
+    },
+    {
+      "pattern": "الگوریتم[\\s\\u200c]+مبنای\\b",
+      "replacement": "روش پایه",
+      "desc": "Standardize baseline DQN naming on روش پایه instead of الگوریتم مبنای"
+    },
+    {
+      "pattern": "مبنای[\\s\\u200c]+کنترلی\\b",
+      "replacement": "مرجع کنترلی / مبنای مقایسه",
+      "desc": "Avoid مبنای کنترلی pleonasm next to مبنای مقایسه; use مرجع کنترلی"
+    },
+    {
+      "pattern": "کمینه\\s+سازی",
+      "replacement": "کمینه‌سازی",
+      "desc": "Enforce ZWNJ in کمینه‌سازی"
+    },
+    {
+      "pattern": "سیاست\\s+آموخته\\s+شده",
+      "replacement": "سیاست آموخته‌شده",
+      "desc": "Enforce ZWNJ in سیاست آموخته‌شده"
+    },
+    {
+      "pattern": "اتلاف\\s+پاداش",
+      "replacement": "افت پاداش انباشته",
+      "desc": "Use افت پاداش انباشته instead of اتلاف پاداش to prevent collision with اتلاف بسته"
+    },
+    {
+      "pattern": "برآورده[\\s\\u200c]+شدن\\s+(?:اهداف|آستانه)",
+      "replacement": "تحقق اهداف / تحقق آستانه‌ها",
+      "desc": "Prefer تحقق over passive infinitive برآورده شدن/برآورده‌شدن for goals and thresholds"
+    },
+    {
+      "pattern": "سنجش[\\s\\u200c]*های\\s+زمانی",
+      "replacement": "اندازه‌گیری‌های زمانی",
+      "desc": "Avoid plural سنجش‌های زمانی; use اندازه‌گیری‌های زمانی"
+    },
+    {
+      "pattern": "تنش\\s+پیوسته",
+      "replacement": "شاخص پیوسته تنش محیطی",
+      "desc": "تنش پیوسته reads as chronic/uninterrupted stress; use شاخص پیوسته تنش محیطی"
+    },
+    {
+      "pattern": "شرایط\\s+حاد\\s+فیزیکی",
+      "replacement": "شرایط شدید محیطی",
+      "desc": "Avoid clinical حاد in CPS/environmental conditions; use شرایط شدید محیطی"
+    },
+    {
+      "pattern": "(?<!ضریب\\s)مقیاس\\s+کسری",
+      "replacement": "ضریب مقیاس انحراف کسری / جمله تضعیف نمایی انحراف کسری",
+      "desc": "Avoid truncated مقیاس کسری for sigma_Delta or exp(-Delta_def/sigma_Delta)"
+    },
+    {
+      "pattern": "بافر\\s+کل\\b",
+      "replacement": "بافر بازپخش با ظرفیت کل",
+      "desc": "Avoid calqued بافر کل; qualify capacity instead (بافر بازپخش با ظرفیت کل)"
+    },
+    {
+      "pattern": "ز[یي]رمجموعه[\\s\\u200c]+منتخب",
+      "replacement": "زیرمجموعه برگزیده",
+      "desc": "Avoid pleonastic/election-tinged زیرمجموعه منتخب; use زیرمجموعه برگزیده"
+    },
+    {
+      "pattern": "معماری[\\s\\u200c]+لایه[\\u200c ]*ها",
+      "replacement": "ساختار لایه‌ها",
+      "desc": "Reserve معماری for software/system architectures, not MLP layer dimensions; use ساختار لایه‌ها"
+    },
+    {
+      "pattern": "ردپا(?:ی|های)?[\\s\\u200c]+(?:محیطی|پروازی)",
+      "replacement": "داده‌های ثبت‌شده محیطی / داده‌های ثبت‌شده پروازی",
+      "desc": "Avoid ecological-footprint ambiguity of ردپاهای محیطی/پروازی; reserve ردپا for footprints"
+    },
+    {
+      "pattern": "دامنه(?:[\\s\\u200c]*های)?[\\s\\u200c]+کاربرد(?:ی|ها)?",
+      "replacement": "حوزه کاربرد / بسترهای کاربردی",
+      "desc": "Reserve دامنه for دانش دامنه / مستقل از دامنه / بین‌دامنه‌ای; use حوزه کاربرد for application scope"
+    },
+    {
+      "pattern": "مدیریت[\\s\\u200c]+هم(?:روندی|زمانی)",
+      "replacement": "کنترل همروندی",
+      "desc": "Concurrency control is کنترل همروندی, never مدیریت همروندی/همزمانی"
+    },
+    {
+      "pattern": "\\bتاخیر(?:ی|ات|های)?\\b",
+      "replacement": "تأخیر",
+      "desc": "Enforce mandatory hamza orthography in تأخیر"
+    },
+    {
+      "pattern": "آرایش(?:\\s+پروازی)?\\s+گسسته",
+      "replacement": "آرایش پراکنده / آرایش پروازی پراکنده",
+      "desc": "DARTSim GoLoose formation is آرایش پراکنده, not آرایش گسسته"
+    },
+    {
+      "pattern": "فضا(?:ها|های)?[\\s\\u200c]+گسسته[\\s\\u200c]+شبکه‌ای|گزینه‌های[\\s\\u200c]+شبکه‌ای",
+      "replacement": "فضاهای گسسته ترکیبی / گزینه‌های قابل بررسی",
+      "desc": "Avoid grid/network collision (شبکه‌ای) on DARTSim combinatorial spaces; preserve جستجوی شبکه‌ای for Grid Search"
+    },
+    {
+      "pattern": "محیط‌های[\\s\\u200c]+نرم(?![\\s\\u200c]*(?:افزار|کیفیت))",
+      "replacement": "محیط‌های با نیازمندی‌های نرم کیفیت خدمات",
+      "desc": "Avoid truncated calque محیط‌های نرم; specify نیازمندی‌های نرم کیفیت خدمات"
+    },
+    {
+      "pattern": "(?:قید|در)[\\s\\u200c]+نرم[\\s\\u200c]+\\$?L_1",
+      "replacement": "قید نُرم برداری L_1 / در نُرم L_1",
+      "desc": "Use damma نُرم on mathematical L_1 norm to prevent collision with نَرم (Soft)"
+    },
+    {
+      "pattern": "چندمحوره[\\s\\u200c]+نامقید|آستانه[\\s\\u200c]+مجاز[\\s\\u200c]+ت[أا]خیر[\\s\\u200c]+بلادرنگ",
+      "replacement": "همسایگی مکعبی بدون قید در نُرم L_∞ / سقف بودجه زمانی بلادرنگ",
+      "desc": "Avoid awkward چندمحوره نامقید calque and conflating QoS آستانه مجاز with real-time deadline budget"
+    },
+    {
+      "pattern": "(?<![آ-ی\\u200c])فضای[\\s\\u200c]+حساسیت",
+      "replacement": "زیرفضای حساسیت",
+      "desc": "Standardize S_XAI subspace on زیرفضای حساسیت (never bare فضای حساسیت)"
+    },
+    {
+      "pattern": "تحلیل[\\s\\u200c]+حساسیت[\\s\\u200c]+ب[عُ]د[\\s\\u200c]+زیرفضای[\\s\\u200c]+(?:حساسیت\\s+)?شاپلی",
+      "replacement": "تحلیل اثر بُعد زیرفضای حساسیت شاپلی",
+      "desc": "Avoid duplicate حساسیت ... حساسیت echo on m ablation"
+    },
+    {
+      "pattern": "پشته[\\s\\u200c]+کامپایل[\\s\\u200c]*شده[\\s\\u200c]+یکپارچه|پشته[\\s\\u200c]+پایتون[\\s\\u200c]+بدون[\\s\\u200c]+کامپایل",
+      "replacement": "نسخه کامپایل‌شده / نسخه پایتون",
+      "desc": "Avoid calqued پشته کامپایل‌شده یکپارچه and پشته پایتون بدون کامپایل"
+    },
+    {
+      "pattern": "مقایسه[\\s\\u200c]+هم[\\s\\u200c]*تراز",
+      "replacement": "مقایسه",
+      "desc": "Avoid literal calque مقایسه هم‌تراز; use مقایسه"
+    },
+    {
+      "pattern": "کمتر[\\s\\u200c]+بهتر|بیشتر[\\s\\u200c]+بهتر",
+      "replacement": "(omit informal axis direction)",
+      "desc": "Avoid informal English calques کمتر بهتر / بیشتر بهتر in captions"
+    },
+    {
+      "pattern": "موقعیت[\\s\\u200c]+بهینه[^\\n.،؛:]{0,60}اشغال[\\s\\u200c]+کرد[ه\\u200c]+اند",
+      "replacement": "در موقعیت بهینه ... قرار دارند",
+      "desc": "Avoid literal calque اشغال کرده‌اند for Pareto frontier position"
+    },
+    {
+      "pattern": "مستهلک\\b",
+      "replacement": "جبران هزینه / به نقطه سربه‌سر رسیدن",
+      "desc": "Avoid accounting/wear-and-tear calque مستهلک; use جبران هزینه/سربار"
+    },
+    {
+      "pattern": "سناریو(?:ی|های)\\s+پردازشی",
+      "replacement": "دو حالت / وضعیت",
+      "desc": "Avoid vague filler adjective پردازشی in سناریوی پردازشی"
+    },
+    {
+      "pattern": "بار\\s+پس[\\s\\u200c]*زمینه",
+      "replacement": "آموزش پس‌زمینه",
+      "desc": "Avoid literal calque بار پس‌زمینه; use آموزش پس‌زمینه"
+    },
+    {
+      "pattern": "بستر[\\s\\u200c]+مقیاس[\\s\\u200c]*بزرگ",
+      "replacement": "بستر بزرگ‌مقیاس / در مقیاس بزرگ",
+      "desc": "Avoid English-order compound بستر مقیاس‌بزرگ; use بستر بزرگ‌مقیاس or در مقیاس بزرگ"
+    },
+    {
+      "pattern": "(?<![آ-ی\\u200c])سنسور(?:ها|های|ی)?(?![آ-ی\\u200c])",
+      "replacement": "حسگر / گره حسگر",
+      "desc": "Unify sensor terminology on حسگر / گره حسگر instead of loanword سنسور"
+    },
+    {
+      "pattern": "خطر[\\s\\u200c]+شکست[\\u200c ]*های[\\s\\u200c]+فیزیکی[\\s\\u200c]+ناگهانی",
+      "replacement": "خطر سقوط یا برخورد فیزیکی",
+      "desc": "Replace clunky 4-word calque خطر شکست‌های فیزیکی ناگهانی with خطر سقوط یا برخورد فیزیکی"
+    },
+    {
+      "pattern": "تصحیح[\\s\\u200c]+خطای[\\s\\u200c]+خانواده",
+      "replacement": "تصحیح مقایسه‌های چندگانه",
+      "desc": "Avoid literal Family-Wise Error calque تصحیح خطای خانواده; use تصحیح مقایسه‌های چندگانه"
+    },
+    {
+      "pattern": "نرخ[\\s\\u200c]+خطای[\\s\\u200c]+خانواده[\\s\\u200c]+آزمون[\\u200c ]*ها",
+      "replacement": "نرخ خطای کلی آزمون‌های چندگانه",
+      "desc": "Clarify FWER in CS/SE Persian as نرخ خطای کلی آزمون‌های چندگانه"
+    },
+    {
+      "pattern": "تفاوت[\\u200c ]*های[\\s\\u200c]+زوجی",
+      "replacement": "مقایسه زوجی",
+      "desc": "Avoid marital-sounding calque تفاوت‌های زوجی; use مقایسه زوجی"
+    },
+    {
+      "pattern": "سنجش[\\s\\u200c]+ناپارامتری",
+      "replacement": "مقایسه زوجی و ناپارامتری",
+      "desc": "Avoid stiff calque سنجش ناپارامتری; use مقایسه زوجی و ناپارامتری"
+    },
+    {
+      "pattern": "معیارهای[\\s\\u200c]+پیوسته[\\s\\u200c]+مطلوبیت[\\s\\u200c]+م[اأ]موریت",
+      "replacement": "معیار پیوسته مطلوبیت مأموریت",
+      "desc": "d_norm is a single continuous metric; use singular معیار پیوسته مطلوبیت مأموریت"
+    },
+    {
+      "pattern": "(?<![آ-ی\\u200c])گوناگون(?:ی)?(?![آ-ی\\u200c])",
+      "replacement": "مختلف / متفاوت",
+      "desc": "Prefer simpler CS/SE-standard مختلف / متفاوت over literary گوناگون"
+    },
+    {
+      "pattern": "شکست[\\u200c ]*های[\\s\\u200c]+چندگانه[\\s\\u200c]+حاد",
+      "replacement": "شکست‌های چندقیدی شدید",
+      "desc": "Replace clinical حاد in شکست‌های چندگانه حاد with شکست‌های چندقیدی شدید"
+    },
+    {
+      "pattern": "انحراف(?:ات)?[\\s\\u200c]+حاد",
+      "replacement": "انحراف / انحرافات شدید",
+      "desc": "Replace clinical حاد in انحراف(ات) حاد with انحراف(ات) شدید"
+    },
+    {
+      "pattern": "با[\\s\\u200c]+فاصله[\\s\\u200c]+اطمینان[\\s\\u200c]+زیاد",
+      "replacement": "با فاصله مطمئن و حاشیه اطمینان بالا",
+      "desc": "Avoid colliding فاصله اطمینان (Confidence Interval) with safety/confidence margin; use فاصله مطمئن / حاشیه اطمینان"
+    },
+    {
+      "pattern": "دست[\\s\\u200c]*ساز",
+      "replacement": "وابسته به خبره / تعریف‌شده به‌صورت دستی",
+      "desc": "Avoid artisanal دست‌ساز in SE/RL prose; use وابسته به خبره or طراحی دستی"
+    },
+    {
+      "pattern": "کورکورانه",
+      "replacement": "بدون بررسی خطای تقریب / تصادفی محض / بدون قید",
+      "desc": "Avoid anthropomorphic/judgmental کورکورانه; state exact technical condition"
+    },
+    {
+      "pattern": "الگوی[\\s\\u200c]+تخصصی[\\s\\u200c]+معماری",
+      "replacement": "الگوی معماری نرم‌افزار",
+      "desc": "Remove redundant تخصصی and 4-noun Ezafe stack"
+    },
+    {
+      "pattern": "پیکربندی[\\s\\u200c]+کنترلی[\\s\\u200c]+برگزیده",
+      "replacement": "پیکربندی انتخاب‌شده",
+      "desc": "Remove stiff/literary برگزیده and redundant کنترلی"
+    },
+    {
+      "pattern": "(?:آموزش|بازآموزی)[\\s\\u200c]+شبکه(?![\\u200c\\s]*(?:های[\\s\\u200c]+(?:عصبی|هدف|اصلی|حسگر|بی‌سیم)|عصبی|هدف|اصلی|حسگر|بی‌سیم))",
+      "replacement": "آموزش / بازآموزی شبکه(های) عصبی",
+      "desc": "Always include عصبی in neural network training to avoid sensor/network collisions"
+    },
+    {
+      "pattern": "استقرار[\\s\\u200c]+(?:فیلترهای|تحلیل[\\s\\u200c]*های|واحد\\b)",
+      "replacement": "قرار دادن / به‌کارگیری",
+      "desc": "Reserve استقرار for operational systems/Docker/policies, not filters, analyses, or thread paths"
+    },
+    {
+      "pattern": "لایه[\\s\\u200c]*محرک",
+      "replacement": "محرک‌ها و بخش‌های اجرایی سیستم مدیریت‌شونده",
+      "desc": "Avoid phantom actuator layer; use محرک‌ها و بخش‌های اجرایی سیستم مدیریت‌شونده"
+    },
+    {
+      "pattern": "خط[\\s\\u200c]*مشی",
+      "replacement": "سیاست",
+      "desc": "Standardize RL/adaptive policy on سیاست instead of administrative خط‌مشی"
+    },
+    {
+      "pattern": "خواندن[\\s\\u200c]*بریده",
+      "replacement": "خواندن ناقص",
+      "desc": "Replace literal Torn Reads calque خواندن بریده with CS/concurrency term خواندن ناقص"
+    }
+  ],
+  "raw_line_rules": [
+    {
+      "pattern": "چارچوب(?:\\s+پایه‌ای|\\s+پیشنهادی)?\\s*\\\\lr\\{RS-DRL\\}",
+      "replacement": "روش \\lr{RS-DRL}",
+      "desc": "RS-DRL is a method (روش), not a framework (چارچوب)"
+    },
+    {
+      "pattern": "(?:روش|چارچوب|الگوریتم|رویکرد|معماری)\\s+پایه‌ای\\s*\\\\lr\\{RS-DRL\\}|\\\\lr\\{RS-DRL\\}\\s+پایه‌ای",
+      "replacement": "روش \\lr{RS-DRL}",
+      "desc": "Remove Foundational/پایه‌ای qualifier from RS-DRL"
+    },
+    {
+      "pattern": "(?:روش\\s+)?سطح\\s+(?:نخست|اول)\\s+\\\\lr\\{RS-DRL\\}|\\\\lr\\{RS-DRL\\}\\s*\\(?\\s*سطح\\s+(?:نخست|اول)\\s*\\)?",
+      "replacement": "روش \\lr{RS-DRL} / \\lr{RS-DRL}",
+      "desc": "Refer to RS-DRL simply without attached tier qualifiers"
+    },
+    {
+      "pattern": "\\b[Ff]oundational[-\\s]+(?:Randomized\\s+Reward-Shaped\\s+DRL\\s*\\()?RS-DRL",
+      "replacement": "RS-DRL",
+      "desc": "Remove Foundational qualifier from RS-DRL"
+    },
+    {
+      "pattern": "\\bBaseline\\s+RS-DRL\\b",
+      "replacement": "RS-DRL",
+      "desc": "Remove Baseline qualifier from RS-DRL"
+    },
+    {
+      "pattern": "مدل\\s+(?:\\\\lr\\{RS-DRL\\}|\\\\lr\\{ML4EAS\\}|\\\\lr\\{DLASER\\+\\}|\\\\rsdrlplus)",
+      "replacement": "روش / الگوریتم ...",
+      "desc": "Methods and algorithms (RS-DRL, ML4EAS, DLASER+) are روش, not مدل"
+    },
+    {
+      "pattern": "رویکرد(?:های)?\\s+(?:\\\\lr\\{RS-DRL\\}|\\\\mursdrl|\\\\cmrsdrl)",
+      "replacement": "روش \\lr{RS-DRL} / روش‌های \\mursdrl و \\cmrsdrl",
+      "desc": "Named algorithms (RS-DRL, MU-RS-DRL, CM-RS-DRL) are روش, not رویکرد"
+    },
+    {
+      "pattern": "رویکرد(?:\\s+پایه)?\\s+\\\\lr\\{\\$?\\\\epsilon\\$-greedy\\s+DQN\\}",
+      "replacement": "روش پایه \\lr{$\\epsilon$-greedy DQN}",
+      "desc": "Specific baseline DQN is a method (روش), not an overarching approach (رویکرد)"
+    },
+    {
+      "pattern": "رویکرد\\s+بازپخش\\s+تجربه",
+      "replacement": "روش / سازوکار بازپخش تجربه",
+      "desc": "HER / Soft HER is a method/mechanism (روش/سازوکار), not an overarching approach (رویکرد)"
+    },
+    {
+      "pattern": "رویکرد\\s+\\\\lr\\{FEMOSAA\\}",
+      "replacement": "چارچوب / روش \\lr{FEMOSAA}",
+      "desc": "FEMOSAA is a specific named framework/method, not a generic approach (رویکرد)"
+    },
+    {
+      "pattern": "(?:روش|رویکرد)\\s+\\\\rsdrlplus",
+      "replacement": "معماری دوسطحی \\rsdrlplus",
+      "desc": "RS-DRL+ is a two-tier architecture (معماری), not a single method or approach"
+    },
+    {
+      "pattern": "(?:معماری(?:\\s+پیشنهادی)?|الگوریتم(?:\\s+پیشنهادی|\\s+هسته‌ای)?|راهکار(?:\\s+پیشنهادی)?)\\s+\\\\lr\\{RS-DRL\\}",
+      "replacement": "روش \\lr{RS-DRL} / روش پیشنهادی \\lr{RS-DRL}",
+      "desc": "Introduce RS-DRL as روش, not معماری/الگوریتم/راهکار"
+    },
+    {
+      "pattern": "الگو(?:\\s+در\\s+سطح\\s+(?:نخست|اول))?\\s*\\(\\\\lr\\{RS-DRL\\}\\)",
+      "replacement": "سازوکار در سطح نخست (روش \\lr{RS-DRL})",
+      "desc": "Never frame RS-DRL parenthetically as الگو (pattern); always frame it as روش"
+    },
+    {
+      "pattern": "فرآیند\\s+خودوفقی(?:\\s+روش)?\\s*\\\\lr\\{RS-DRL\\}",
+      "replacement": "فرآیند انطباق روش \\lr{RS-DRL}",
+      "desc": "Use فرآیند انطباق روش \\lr{RS-DRL} consistently in UML workflow captions"
+    },
+    {
+      "pattern": "\\\\lr\\{RS-DRL\\s+پایه\\}",
+      "replacement": "\\lr{RS-DRL}",
+      "desc": "Avoid پایه inside \\lr{} for RS-DRL; simply use \\lr{RS-DRL}"
+    },
+    {
+      "pattern": "انتقال[\\u200c\\s]*های\\s*\\$\\(s,\\s*a",
+      "replacement": "گذارهای $(s, a",
+      "desc": "RL experience tuples in replay buffers are گذارها, not انتقال‌ها"
+    },
+    {
+      "pattern": "معماری\\s*\\\\sgos\\b",
+      "replacement": "الگوی \\sgos",
+      "desc": "SG-OS is an architectural pattern (الگوی \\sgos), not standalone معماری"
+    },
+    {
+      "pattern": "معماری(?:[\\s\\u200c]*های)?\\s*\\\\rsdrlplus\\s+و\\s+\\\\mursdrl",
+      "replacement": "معماری \\rsdrlplus و روش \\mursdrl",
+      "desc": "MU-RS-DRL is a method (روش), not an architecture"
+    },
+    {
+      "pattern": "معماری\\s+عمیق\\s+\\\\lr\\{DQN\\}",
+      "replacement": "شبکه $Q$ عمیق (\\lr{DQN})",
+      "desc": "DQN is a deep Q-network/algorithm, not معماری عمیق"
+    },
+    {
+      "pattern": "معماری\\s+\\\\lr\\{SASS\\}",
+      "replacement": "چارچوب \\lr{SASS}",
+      "desc": "SASS is a stochastic-search framework, not معماری"
+    },
+    {
+      "pattern": "معماری(?:\\s+سطح\\s+بالای|\\s+و\\s+ساختار\\s+اجرای)?\\s+روش\\s+\\\\lr\\{RS-DRL\\}",
+      "replacement": "روش \\lr{RS-DRL} / ساختار سیستم در روش \\lr{RS-DRL}",
+      "desc": "Do not apply معماری directly to روش \\lr{RS-DRL}"
+    },
+    {
+      "pattern": "در\\s+سطح\\s+اول\\s+معماری\\b",
+      "replacement": "در سطح اول (روش \\lr{RS-DRL})",
+      "desc": "Refer to Tier 1 as سطح اول (روش \\lr{RS-DRL}) rather than سطح اول معماری"
+    },
+    {
+      "pattern": "(?:در|اجرای)\\s+وارسی(?:\\s+ناهمگام)?\\s+\\\\lr\\{UPPAAL-SMC\\}",
+      "replacement": "وارسی مدل آماری (ناهمگام) \\lr{UPPAAL-SMC}",
+      "desc": "Always specify مدل آماری when referring to UPPAAL-SMC model checking"
+    },
+    {
+      "pattern": "چارچوب\\s+دوسطحی\\s+(?:سیستم\\s+)?پیشرفته\\s*(?:\\\\texorpdfstring\\{\\\\rsdrlplus\\}|\\\\rsdrlplus)",
+      "replacement": "معماری دوسطحی پیشرفته \\rsdrlplus",
+      "desc": "RS-DRL+ is a two-tier architecture (معماری دوسطحی پیشرفته), not a چارچوب or سیستم"
+    },
+    {
+      "pattern": "چارچوب[\\u200c\\s]*های\\s+\\\\lr\\{ActivFORMS\\}",
+      "replacement": "چارچوب \\lr{ActivFORMS}",
+      "desc": "ActivFORMS is a single framework, not plural چارچوب‌های"
+    },
+    {
+      "pattern": "شکل[\\s\\u200c]*دهی\\s+پاداش\\s+با\\s+هدایت\\s+مشخصه[\\s\\u200c]*ها\\s*\\(\\\\sgos\\)",
+      "replacement": "سنتز غیربرخط سیاست با هدایت مشخصه‌ها (\\sgos)",
+      "desc": "Preserve canonical SG-OS name rather than relabeling it as reward shaping"
+    },
+    {
+      "pattern": "سنتز\\s+غیربرخط\\s+سیاست\\s+با\\s+هدایت\\s+حاشیه\\s*\\(\\\\mursdrl\\)",
+      "replacement": "شکل‌دهی پاداش هدایت‌شده با حاشیه و مطلوبیت (\\mursdrl)",
+      "desc": "MU-RS-DRL is reward shaping, not policy synthesis (which is SG-OS)"
+    },
+    {
+      "pattern": "روش[\\u200c\\s]*های\\s*\\\\rsdrlplus\\s+و\\s+\\\\mursdrl",
+      "replacement": "معماری \\rsdrlplus و روش \\mursdrl",
+      "desc": "RS-DRL+ is an architecture (معماری), not a method (روش)"
+    },
+    {
+      "pattern": "معماری\\s+(?:جامع(?:\\s+دوسطحی)?|ارتقایافته|سطح\\s+دوم)\\s*\\\\rsdrlplus",
+      "replacement": "معماری دوسطحی \\rsdrlplus",
+      "desc": "Standardize RS-DRL+ qualifier on معماری دوسطحی \\rsdrlplus"
+    },
+    {
+      "pattern": "معماری\\s+پیشرفته\\s*\\\\rsdrlplus",
+      "replacement": "معماری دوسطحی پیشرفته \\rsdrlplus",
+      "desc": "Include دوسطحی in معماری دوسطحی پیشرفته \\rsdrlplus"
+    },
+    {
+      "pattern": "خط(?:وط)?[\\s\\u200c]+شناوری",
+      "replacement": "خط مسئولیت / خطوط مسئولیت",
+      "desc": "Avoid literal UML Swimlanes calque خط/خطوط شناوری; use خط/خطوط مسئولیت"
+    },
+    {
+      "pattern": "خودوفق[\\u200c\\s]*سازی",
+      "replacement": "انطباق / خودوفقی",
+      "desc": "Avoid non-standard coinage خودوفق‌سازی; use انطباق or خودوفقی"
+    },
+    {
+      "pattern": "(?<![آ-ی\\u200c])سرویس(?:ها|های|ی)?(?![آ-ی\\u200c])",
+      "replacement": "خدمات",
+      "desc": "Use خدمات (e.g., سطح خدمات / کیفیت خدمات) instead of loanword سرویس"
+    },
+    {
+      "pattern": "(?<![آ-ی\\u200c])انطباقی(?![آ-ی\\u200c])",
+      "replacement": "انطباق / وفقی",
+      "desc": "Avoid relative adjective انطباقی; use انطباق (for fixed nouns) or وفقی (for adaptive adjectives)"
+    },
+    {
+      "pattern": "مدیریت\\s+تطابق",
+      "replacement": "مدیریت انطباق",
+      "desc": "Use مدیریت انطباق instead of مدیریت تطابق"
+    },
+    {
+      "pattern": "تطبیق\\s+پویا",
+      "replacement": "انطباق پویا",
+      "desc": "Use انطباق پویا instead of تطبیق پویا"
+    },
+    {
+      "pattern": "فرآیند\\s+انجام\\s+تطبیق",
+      "replacement": "فرآیند انطباق",
+      "desc": "Use فرآیند انطباق instead of hybrid فرآیند انجام تطبیق"
+    },
+    {
+      "pattern": "راهبردهای\\s+خودوفقی",
+      "replacement": "راهبردهای انطباق",
+      "desc": "Use راهبردهای انطباق instead of راهبردهای خودوفقی"
+    },
+    {
+      "pattern": "تلاطم(?:‌های|های)?\\s+(?:شدید\\s+)?جوی\\s+نادیده\\b",
+      "replacement": "تلاطم‌های (شدید) جوی دیده‌نشده در آموزش",
+      "desc": "Avoid calque نادیده for unseen turbulence; use دیده‌نشده در آموزش"
+    },
+    {
+      "pattern": "مشوق\\s+بازیابی",
+      "replacement": "مشوق مطلوبیت / حاشیه بازیابی",
+      "desc": "Avoid conflating حاشیه بازیابی with مشوق مطلوبیت"
+    },
+    {
+      "pattern": "پالایش\\s+یا\\s+نادیده\\s+گرفتن",
+      "replacement": "حذف یا نادیده گرفتن",
+      "desc": "Reserve پالایش for PG-ALR local refinement; use حذف/فیلتر for log filtering"
+    },
+    {
+      "pattern": "پالایش\\s+گزینه‌های\\s+ناکارآمد",
+      "replacement": "حذف گزینه‌های ناکارآمد",
+      "desc": "Reserve پالایش for PG-ALR local refinement; use حذف/فیلتر for pruning"
+    },
+    {
+      "pattern": "(?:یافته‌های|برتری|محدودیت‌های|فرضیات)\\s+ساختاری\\b",
+      "replacement": "یافته‌های مهم / برتری آماری / محدودیت‌های / فرضیات پایه",
+      "desc": "Avoid vague AI-style padding ساختاری in non-structural contexts"
+    },
+    {
+      "pattern": "سازوکار(?:های)?\\s+(?:\\\\mursdrl|\\\\cmrsdrl)",
+      "replacement": "روش(\\u200cهای) \\mursdrl / \\cmrsdrl",
+      "desc": "MU-RS-DRL and CM-RS-DRL are methods (روش), not سازوکار"
+    },
+    {
+      "pattern": "سازوکار\\s+\\\\sgos\\b",
+      "replacement": "الگوی \\sgos",
+      "desc": "SG-OS is an architectural pattern (الگو), not سازوکار"
+    },
+    {
+      "pattern": "ساده‌سازی\\s+فرضیات",
+      "replacement": "فرضیات ساده‌ساز",
+      "desc": "Avoid calque ساده‌سازی فرضیات for simplifying assumptions; use فرضیات ساده‌ساز"
+    },
+    {
+      "pattern": "گونه‌های\\s+مرحله\\s+نخست",
+      "replacement": "گونه‌های غیربرخط",
+      "desc": "MU-RS-DRL and CM-RS-DRL are Tier 2 offline variants (گونه‌های غیربرخط), not stage 1"
+    },
+    {
+      "pattern": "(?<!بقای\\s)(?<!موفقیت\\s)پرواز(?:های)?\\s+فیزیکی",
+      "replacement": "پرواز(های) حلقه‌بسته / بقای پرواز فیزیکی",
+      "desc": "Use پرواز(های) حلقه‌بسته for 6-DOF simulated flights; reserve فیزیکی for physical survival"
+    },
+    {
+      "pattern": "بازدارندگی\\s+ایمنی[\\s\\u200c]*بخش",
+      "replacement": "اثر بازدارنده",
+      "desc": "Avoid heavy calque بازدارندگی ایمنی‌بخش; use simpler CS/SE phrasing اثر بازدارنده"
+    },
+    {
+      "pattern": "انحرافات\\s+حاشیه‌ای",
+      "replacement": "انحرافات مرزی",
+      "desc": "Avoid حاشیه ... حاشیه‌ای echo and literal Marginal calque; use انحرافات مرزی"
+    },
+    {
+      "pattern": "در\\s+مجاورت\\s+مرزها",
+      "replacement": "در نزدیکی مرزهای ایمنی",
+      "desc": "Avoid formal مجاورت مرزها; use consistent نزدیکی مرزهای ایمنی"
+    },
+    {
+      "pattern": "نرمال\\s+شده\\b",
+      "replacement": "نرمال‌شده",
+      "desc": "Enforce ZWNJ orthography in نرمال‌شده"
+    },
+    {
+      "pattern": "\\bپادکار\\b",
+      "replacement": "اخلال‌گر الکترونیکی",
+      "desc": "Unify ECM across all chapters on اخلال‌گر الکترونیکی"
+    },
+    {
+      "pattern": "سرعت\\s+هوایی\\s+هدف",
+      "replacement": "سرعت هوایی مطلوب",
+      "desc": "Target Airspeed is desired/commanded airspeed (سرعت هوایی مطلوب), not ground target airspeed"
+    },
+    {
+      "pattern": "ابزار\\s+تنظیم\\s+مهندسی",
+      "replacement": "پارامتر تنظیم",
+      "desc": "Avoid calque ابزار تنظیم مهندسی; use پارامتر تنظیم"
+    },
+    {
+      "pattern": "\\bترکیباتی\\b",
+      "replacement": "ترکیبیاتی",
+      "desc": "Use ترکیبیاتی (combinatorial), not ترکیباتی"
+    },
+    {
+      "pattern": "تطابق\\s+زوجی",
+      "replacement": "مقایسه زوجی",
+      "desc": "Align paired statistical tests on مقایسه زوجی instead of تطابق زوجی"
+    },
+    {
+      "pattern": "عدم\\s+توافق\\s+کاملاً?\\s*متوازنی?",
+      "replacement": "اختلافی کاملاً متوازن",
+      "desc": "Avoid awkward indefinite متوازنی and عدم توافق calque; use اختلافی کاملاً متوازن"
+    },
+    {
+      "pattern": "هدف\\s+چندهدفه",
+      "replacement": "حالت چندهدفه",
+      "desc": "Avoid pleonastic echo هدف چندهدفه; use حالت چندهدفه"
+    },
+    {
+      "pattern": "سنجه\\s+متمایز",
+      "replacement": "این نرخ اتلاف با ... متفاوت است",
+      "desc": "Avoid stiff literary phrasing سنجه متمایز"
+    },
+    {
+      "pattern": "تحت\\s+بودجه\\s+زمانی\\s+محدود",
+      "replacement": "با محدودیت زمانی",
+      "desc": "Avoid calque تحت بودجه زمانی محدود; use با محدودیت زمانی"
+    },
+    {
+      "pattern": "اثبات\\s+تجربی\\s+اصل\\s+شمول\\s+معماری",
+      "replacement": "تأیید تجربی اصل شمول معماری",
+      "desc": "Use تأیید تجربی (empirical confirmation) instead of اثبات تجربی"
+    },
+    {
+      "pattern": "زمان\\s+گسسته",
+      "replacement": "زمان‌گسسته",
+      "desc": "Enforce ZWNJ orthography in زمان‌گسسته (Discrete-Time)"
+    },
+    {
+      "pattern": "زمان\\s+پیوسته",
+      "replacement": "زمان‌پیوسته",
+      "desc": "Enforce ZWNJ orthography in زمان‌پیوسته (Continuous-Time)"
+    },
+    {
+      "pattern": "تفکیک\\s+ناهمگام[^\\n.،؛:]{0,30}\\s+به\\s+مسیر",
+      "replacement": "جداسازی و اجرای ناهمگام ... در مسیر",
+      "desc": "تفکیک pairs with از, not به; use جداسازی و اجرای ناهمگام ... در مسیر پس‌زمینه"
+    },
+    {
+      "pattern": "قطع\\s+هرزمانی",
+      "replacement": "توقف زودهنگام در سقف بودجه زمانی",
+      "desc": "Avoid opaque calque قطع هرزمانی; use توقف زودهنگام در سقف بودجه زمانی"
+    },
+    {
+      "pattern": "(?:پیامدهای|گزینه‌های\\s+غیرمفید\\s+و|اقدامات\\s+غیربهینه\\s+یا|نوسان)\\s+مخرب\\b",
+      "replacement": "پیامدهای فاجعه‌بار / گزینه‌های ناکارآمد و نامطلوب / اقدامات غیربهینه یا ناامن / نوسان ناپایدار",
+      "desc": "Avoid security/sabotage-tinged مخرب for RL failures or instability"
+    },
+    {
+      "pattern": "فضاهای\\s+م[اأ]موریتی",
+      "replacement": "محیط‌های فیزیکی-سایبری",
+      "desc": "Avoid colliding فضاهای مأموریتی with mathematical/search spaces (فضای وفقی); use محیط‌های فیزیکی-سایبری"
+    },
+    {
+      "pattern": "سیستم[\\u200c\\s]*های\\s+حساس\\s+فیزیکی",
+      "replacement": "سیستم‌های فیزیکی-سایبری حساس به ایمنی",
+      "desc": "Avoid ambiguous سیستم‌های حساس فیزیکی; use سیستم‌های فیزیکی-سایبری حساس به ایمنی"
+    },
+    {
+      "pattern": "فیزیک\\s+اجرا(?:ی\\s+(?:پرواز|سیستم))?",
+      "replacement": "دینامیک فیزیکی واقعی / فیزیک پرواز",
+      "desc": "Avoid awkward software-physics blend فیزیک اجرا; use دینامیک فیزیکی واقعی (CPS) or فیزیک پرواز (DARTSim)"
+    },
+    {
+      "pattern": "(?:نمرات|نمره|ایمنی|فضای|قید(?:های)?)\\s+جانشین\\b|(?<!مدل\\s)حاشیه\\s+جانشین\\b",
+      "replacement": "مدل جانشین (... در مدل جانشین)",
+      "desc": "Always include مدل before جانشین (مدل جانشین); avoid bare جانشین"
+    },
+    {
+      "pattern": "ساختار\\s+سایبری[-\\s\\u200c]+فیزیکی",
+      "replacement": "ساختار فیزیکی-سایبری",
+      "desc": "Standardize CPS word order on فیزیکی-سایبری across all chapters"
+    }
+  ]
+}

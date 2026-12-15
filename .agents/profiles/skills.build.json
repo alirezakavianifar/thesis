@@ -1,0 +1,10 @@
+{
+  "exclude": [
+    "thesis-quick-edit",
+    "refine-thesis",
+    "thesis-persian-terminology",
+    "thesis-scholarly-writing",
+    "thesis-chapter-architect",
+    "thesis-bibliography-manager"
+  ]
+}

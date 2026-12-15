@@ -18,6 +18,16 @@ This workspace skill orchestrates the authoritative 4-phase contextual audit and
 
 ---
 
+## Core Lexical & Sentence Selection Principle
+
+Every term choice, sentence rewrite, and Living Catalog rule proposed under `/refine-thesis` MUST satisfy two ordered criteria:
+
+1. **First — Common in Software Engineering & Computer Science**: Prefer words, collocations, and sentence patterns that are **widely established and commonly used in Software Engineering and Computer Science** (Persian SE/AI/Formal Methods literature), avoiding literary, legalistic, philosophical, humanities, or literal English-calque phrasing.
+2. **Second — As Simple to Understand as Possible**: Among alternatives that satisfy Criterion 1 and preserve exact technical/mathematical meaning, choose the **simplest, clearest, and easiest-to-read** word and sentence structure for the reader (short declarative clauses, direct verbs, minimal *Ezafe* stacking, and zero unnecessary jargon).
+3. **Active Simplification Search**: Never settle for a dense, heavy, or ornate phrasing merely because it is technically valid—**always actively look for simpler words and simpler sentences** that satisfy both criteria above.
+
+---
+
 ## Authoritative Governance & References
 
 Always cross-check candidate changes against the workspace rules and sibling skills before proposing replacements:
@@ -42,15 +52,16 @@ Always cross-check candidate changes against the workspace rules and sibling ski
 3. **Inspect 100% of Matches**: Read every generated `extract_<term>.txt` file completely (using `ByteOffset` chunks if $>46\text{ KB}$). Never rely only on top matches or counts. For candidate edits requiring surrounding paragraph/table/caption context, read bounded `<100`-line slices of the target `.tex` files.
 
 ### Phase 2: Four-Axis Contextual Evaluation
-Evaluate **every occurrence** in its syntactic, mathematical, and chapter context across four axes:
+Evaluate **every occurrence** in its syntactic, mathematical, and chapter context across four axes, applying the **Core Lexical & Sentence Selection Principle** (CS/SE-common first, simplest to understand second) as the overarching decision rule:
 
 1. **Epistemological & Architectural Taxonomy**:
    - Enforce `روش` (`RS-DRL`, named baselines) vs. `رویکرد` (paradigms/families, `رویکرد فیلتر ایمنی زمان اجرا`) vs. `معماری`/`الگو`/`چارچوب` (`معماری دوسطحی \rsdrlplus`, `الگوی \sgos`, `الگوی \caepv`).
    - Enforce `وارسی مدل [آماری]` (`UPPAAL-SMC`/`PRISM`) vs. `اعتبارسنجی صوری` (`Formal Verification`) vs. exhaustive/surrogate candidate checks.
    - Enforce strict domain distinctions: `ایمنی` (*Safety*) vs. `امنیت` (*Security*), `محرک‌ها` (*Actuators*) vs. `عملگرها` (*Operators*), `سیستم` (managed/CPS) vs. `سامانه` (banned), `واحد` (`MAPE-K` blocks) vs. `مؤلفه` (vector elements/CBSE), and exact PG-ALR framing (3 sequential stages across 2 execution branches).
-2. **Calque & Semantic Precision**:
+2. **CS/SE Standard Phrasing, Simplicity & Calque Elimination**:
    - Flag literal English calques (e.g., `عدم‌قطعیت سنگین`, `جریمه سنگین مصرف باتری`, `تضعیف صوری`, `در مواجهه با ... روبه‌روست`, `با نرخی درجه‌دوم`, `عدم قابلیت تطبیق`, `قابلیت اعتماد ملموس`, subjectless passives lacking `از`).
    - Check false cognates and mathematical pairings (`بازه` vs. `دامنه`, `تأخیر` vs. `زمان اجرا`, geometric `حول $a_0$`, `پاداش ترکیبی` in Eq. `\ref{eq:rsdrl_mult_reward}`, `اهداف ترکیبی \lr{TTS}`).
+   - Actively seek **simpler words and shorter, clearer sentence structures** that are standard in Software Engineering and Computer Science—breaking deep *Ezafe* chains, unpacking compressed nominalizations, and replacing stiff or obscure words whenever a simpler CS/SE-standard wording preserves exact meaning.
 3. **Persian Orthography & ZWNJ Uniformity**:
    - Standardize ZWNJ compounds (`حلقه‌بسته`, `قابل‌اعتماد`, `زمان‌آگاه`, `شبیه‌ساز`, `پنج‌گانه`/`شش‌گانه`, `پیش‌نگرانه`, `گوش‌دادن`) and joined forms (`برخلاف`, numeric `۶۰گانه`/`۸گانه`).
    - Enforce hamza (`مأموریت`, `مؤلفه`) and remove archaic extra `ی` (`شبکه‌ی` $\rightarrow$ `شبکه`).
@@ -60,7 +71,7 @@ Evaluate **every occurrence** in its syntactic, mathematical, and chapter contex
 ### Phase 3: Triage, Approval Gate & Synchronized Edits
 1. **Present Plan & Edge Cases**: Group findings into **definite defects** vs. **stylistic/nuanced candidates**. Present concrete diffs with clickable `file:///path#L...` links and 2–4 sharp Open Questions (using an Implementation Plan artifact with `RequestFeedback: true` when `/plan` is active or when multi-file changes span chapters). Stop and wait for explicit approval before editing repository files.
 2. **Apply Surgical Edits**: After approval, edit only the verified lines in `.tex` files without disturbing unrelated prose, citations, or labels.
-3. **Synchronize the Living Catalog** (for reusable generalizable rules resolved in the batch):
+3. **Synchronize the Living Catalog** (ensuring all newly codified equivalents are first CS/SE-common and second as simple as possible):
    - Append concise rule bullets in Section 4 of [AGENTS.md](../../../AGENTS.md).
    - Add a summary row to [terminology_dictionary.md](../thesis-persian-terminology/references/terminology_dictionary.md).
    - Add precision-tested regex checks to [audit_terms.py](../thesis-persian-terminology/scripts/audit_terms.py) (`COMPOUND_RULES` or `RAW_LINE_RULES`), verifying zero false positives against valid usages.

@@ -1,0 +1,9 @@
+{
+  "exclude": [
+    "thesis-chapter-architect",
+    "thesis-bibliography-manager",
+    "thesis-latex-typesetting",
+    "thesis-build-cleanup",
+    "thesis-git-discipline"
+  ]
+}
