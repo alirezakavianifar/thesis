@@ -69,6 +69,13 @@ These structural granularity terms are **strictly non-interchangeable** across t
 - **`بخش` / `عنصر`** (*Section / Part* vs *Architectural Element*): Reserve `بخش` for document sections (`بخش اول`) and non-architectural portions; use `عنصر معماری` / `اجزای معماری` for architectural elements (e.g., *Ablation Study*, pattern contract tables).
 - **`وفقی`** (*Adaptive* — relative adjective): Modifies decision spaces, options, actions, goals, agents, and algorithms (`فضای وفقی`, `گزینه وفقی`, `اقدامات وفقی`, `اهداف وفقی`, `عامل وفقی`, `الگوریتم وفقی`). Never substitute `انطباقی` or `تطبیق‌پذیر`.
 
+### 2.7 «معادله» vs «رابطه» vs «نامساوی» vs «فرمول»
+These four mathematical expression terms are **strictly non-interchangeable** across the dissertation:
+- **`معادله` / `معادلات`** (*Equation* / *System of Equations*): Strictly reserved for (1) equalities (`=`) containing unknown(s) to be solved (`معادله اول`, `معادله دوم`, `دستگاه معادلات خطی` in Ch. 2), and (2) canonical named mathematical equations (`معادله معروف بلمن`, `معادله بهینگی بلمن`, `معادلات بلمن`). Never apply `معادله` to inequalities, defining metric/reward formulas, set-builder definitions, piecewise selection rules, or limit equivalences.
+- **`رابطه` / `روابط`** (*Mathematical Relation / Defining Formula / Rule* — never archaic `رابطه‌ی`): Standard umbrella for closed-form metric/loss/reward definitions (`eq:rsdrl_mult_reward`, `eq:dqn_loss_rsdrlplus`, `eq:recoverability_margin`, `eq:utility_incentive`, `eq:norm_conf_buffer`, `eq:shap_projection`, `eq:margin_gate`, `رابطه پولییاک`), set-builder definitions (`eq:xai_neighborhood`), temporal/statistical specifications (`eq:pctl_query`, `eq:smc_acceptance_rule`, `eq:r_smc_conjunction`), piecewise selection rules (`eq:alr_selection`), and limit equivalences (`eq:subsumption_limit`).
+- **`نامساوی`** (*Inequality*): Strictly used for mathematical inequalities ($\le, \ge, <, >$), including `eq:chernoff_bound`, `eq:complexity_bound`, `eq:app_invariant3_formal`, and strict analytical bounds (`نامساوی اکید`).
+- **`فرمول`** (*Explicit Closed-Form Formula / Symbolic Expression*): Reserved for explicit closed-form transition/reward functions (`فرمول صریح تابع انتقال`), tabular update expressions (`فرمول به‌روزرسانی`), model-checking formula solving (`فرمول‌های پیچیده`), and named statistical formulas (`فرمول دوجمله‌ای دقیق`).
+
 ---
 
 ## 3. Automated Arbitration Workflow with Academic MCPs

@@ -2574,6 +2574,41 @@
       "pattern": "خواندن[\\s\\u200c]*بریده",
       "replacement": "خواندن ناقص",
       "desc": "Replace literal Torn Reads calque خواندن بریده with CS/concurrency term خواندن ناقص"
+    },
+    {
+      "pattern": "همبسته[\\s\\u200c]*سازی",
+      "replacement": "تکمیل ناهمگام گذارها / تطبیق ناهمگام بازخورد",
+      "desc": "Replace opaque correlation calque همبسته‌سازی with clear CS/SE phrasing"
+    },
+    {
+      "pattern": "تنگنای[\\s\\u200c]+زمانی",
+      "replacement": "گلوگاه زمانی",
+      "desc": "Use standard CS/SE گلوگاه زمانی instead of تنگنای زمانی"
+    },
+    {
+      "pattern": "(?<![\\w\\u200c])تعبیه(?![\\s\\u200c]*شده)",
+      "replacement": "قرار دادن / گنجاندن",
+      "desc": "Use simpler CS/SE قرار دادن or گنجاندن instead of تعبیه outside embedded systems"
+    },
+    {
+      "pattern": "حلقه[\\s\\u200c]+پایش",
+      "replacement": "واحد پایش",
+      "desc": "MAPE-K is the control loop; Monitor is an architectural unit (واحد پایش) inside it"
+    },
+    {
+      "pattern": "\\bبرنامه[\\s\\u200c]*ریز\\b",
+      "replacement": "واحد برنامه‌ریزی",
+      "desc": "Use واحد برنامه‌ریزی for the MAPE-K Plan architectural unit rather than bare برنامه‌ریز"
+    },
+    {
+      "pattern": "\\bلیست\\b",
+      "replacement": "فهرست",
+      "desc": "Replace English loanword لیست with standard Persian فهرست"
+    },
+    {
+      "pattern": "\\bمساله\\b",
+      "replacement": "مسئله",
+      "desc": "Enforce hamza orthography مسئله over مساله"
     }
   ],
   "raw_line_rules": [
@@ -2936,6 +2971,21 @@
       "pattern": "ساختار\\s+سایبری[-\\s\\u200c]+فیزیکی",
       "replacement": "ساختار فیزیکی-سایبری",
       "desc": "Standardize CPS word order on فیزیکی-سایبری across all chapters"
+    },
+    {
+      "pattern": "رابطه‌ی\\b",
+      "replacement": "رابطه",
+      "desc": "Archaic extra ی on رابطه; use رابطه"
+    },
+    {
+      "pattern": "تعریف\\s+معادله\\b",
+      "replacement": "تعریف رابطه",
+      "desc": "Set/metric definitions are رابطه, not معادله"
+    },
+    {
+      "pattern": "معادله[\\s~\\u200c]*\\\\ref\\{eq:(?:chernoff_bound|recoverability_margin|utility_incentive|norm_conf_buffer|shap_projection|margin_gate|xai_neighborhood|alr_selection|app_invariant3_formal|subsumption_limit|complexity_bound|tensor_eval_bound|compliance_vector|rsdrl_mult_reward|dqn_loss_rsdrlplus|pctl_query|smc_acceptance_rule|r_smc_conjunction|bernoulli_shaping|shaped_bellman_target|delta_def_formula|guided_prob|dynamic_ropt|r_safe_cm|r_cm_reshaped)\\}",
+      "replacement": "رابطه / نامساوی \\ref{...}",
+      "desc": "Do not use معادله for defining formulas, set definitions, selection rules, equivalences, or inequalities"
     }
   ]
 }

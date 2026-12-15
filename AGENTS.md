@@ -70,6 +70,10 @@ Core non-negotiable invariants (full list enforced by `audit_terms.py`):
 - `آموزش شبکه(های) عصبی [عمیق]` (never bare `آموزش شبکه`) | `الگوی معماری نرم‌افزار` (never `الگوی تخصصی معماری دوسطحی`) | `پیکربندی انتخاب‌شده` (never `پیکربندی کنترلی برگزیده`)
 - `وابسته به خبره` (never `دست‌ساز`) | `بدون بررسی خطای تقریب / تصادفی محض / بدون قید` (never `کورکورانه`) | `استقرار` only for systems/Docker/policies (`قرار دادن / به‌کارگیری` for units, filters, methods)
 - `سیاست` (never `خط‌مشی`) | `محرک‌ها و بخش‌های اجرایی` (never `لایه محرک‌ها و اجزای اجرایی`) | `خواندن ناقص` (*Torn Reads*, never `خواندن بریده`)
+- `گلوگاه زمانی` (never `تنگنای زمانی`) | `قرار دادن / گنجاندن` (never `تعبیه` outside embedded systems) | `تکمیل ناهمگام گذارها` (never `همبسته‌سازی`)
+- `واحد پایش / واحد تحلیل / واحد برنامه‌ریزی / واحد اجرا` (for `MAPE-K` architectural units; never `حلقه پایش` or bare `برنامه‌ریز`)
+- `فهرست` (never `لیست`) | `مسئله` (never `مساله`) | Clear, self-explanatory section/paragraph titles naming the target mechanism, metric, or testbed (never bare `چالش‌ها`, `مسیر سریع:`, or `نکات تحلیلی پیرامون...`)
+- `معادله / معادلات` strictly for equations with unknowns to solve or canonical named equations (e.g., `معادلات بلمن`); `رابطه / روابط` (never `رابطه‌ی`) for defining formulas, set-builder definitions, selection rules, and equivalences (`\equiv`); `نامساوی` for $\le, \ge, <, >$ bounds (`eq:chernoff_bound`, `eq:complexity_bound`, `eq:app_invariant3_formal`)
 
 ---
 

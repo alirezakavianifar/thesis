@@ -8,3 +8,8 @@
 | **Tier-1 Method** | **`روش \lr{RS-DRL}`** | ❌ `چارچوب/پایه‌ای RS-DRL` | Never attach `Foundational` or `سطح نخست`. |
 | **Two-Tier Arch** | **`معماری دوسطحی \rsdrlplus`** | ❌ `تعمیم‌یافته` (repetitive) | Patterns: `الگوهای \sgos و \caepv`. |
 | **Architectural Contracts** | **`قراردادهای معماری`** | ❌ deep Ezafe chains in captions | Anchor with `\LTRfootnote{Architectural Contracts}` on first mention. |
+| **Async Feedback Completion & Timing Bottleneck** | **`تکمیل ناهمگام گذارها / تطبیق ناهمگام بازخورد`** | ❌ `همبسته[\s\u200c]*سازی` | Replace opaque correlation calque همبسته‌سازی with clear CS/SE phrasing |
+| **MAPE-K Monitor Unit** | **`واحد پایش`** | ❌ `حلقه[\s\u200c]+پایش` | MAPE-K is the control loop; Monitor is an architectural unit (واحد پایش) inside it |
+| **MAPE-K Plan Unit** | **`واحد برنامه‌ریزی`** | ❌ `\bبرنامه[\s\u200c]*ریز\b` | Use واحد برنامه‌ریزی for the MAPE-K Plan architectural unit rather than bare برنامه‌ریز |
+| **List (Catalog / Inventory)** | **`فهرست`** | ❌ `\bلیست\b` | Replace English loanword لیست with standard Persian فهرست |
+| **Problem (Orthography)** | **`مسئله`** | ❌ `\bمساله\b` | Enforce hamza orthography مسئله over مساله |
