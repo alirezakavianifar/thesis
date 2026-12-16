@@ -19,3 +19,15 @@
 | **Asynchronous UPPAAL-SMC Model Checking** | **`وارسی مدل ناهمگام با \lr{UPPAAL-SMC}`** | ❌ `ارزیابی\s+ناهمگام\s+آپال` | Use canonical \lr{UPPAAL-SMC} and exact formal-methods phrasing in body prose instead of bare آپال |
 | **Lock-Free Atomic Pointer Swap** | **`تبادل تجزیه‌ناپذیر اشاره‌گر (به‌صورت بدون قفل)`** | ❌ `تبادل\s+تجزی[هە][\u200c\s]?ناپذیر\s+بدون\s+قفل\s+اشار[هە][\u200c\s]?گر` | Avoid stacked 3-modifier Ezafe calque separating تبادل from اشاره‌گر |
 | **Algorithm & Weight Update** | **`به‌روزرسانی`** | ❌ `به[\s]+روزرسانی|به[\s\u200c]+روزرسانی[\s\u200c]+جامع` | Use ZWNJ in به‌روزرسانی and avoid inflated qualifier جامع |
+| **Large-Scale Infrastructure & Missing ZWNJ** | **`بزرگ‌مقیاس / در مقیاس بزرگ`** | ❌ `بزرگ\s+مقیاس` | Require ZWNJ in بستر بزرگ‌مقیاس or natural Persian در مقیاس بزرگ for infrastructures |
+| **Concept Drift (vs تغییر توزیع محیطی)** | **`تغییر شرایط محیطی (رانش مفهومی) / رانش مفهومی`** | ❌ `تغییر[\s\u200c]+توزیع[\s\u200c]+محیطی` | Avoid calqued تغییر توزیع محیطی for Concept Drift |
+| **Low Error Rate (vs بسیار کوچک)** | **`نرخ خطای مجاز بسیار پایین`** | ❌ `نرخ[\s\u200c]+خطا(?:ی)?[\s\u200c]+(?:قابل[\s\u200c]+قبول|مجاز)?[\s\u200c]*بسیار[\s\u200c]+کوچک` | Rates are پایین/کم, not کوچک (calque of very small error rate) |
+| **Core Paradigm (پارادایم اصلی)** | **`پارادایم اصلی`** | ❌ `پارادایم[\s\u200c]+اساسی` | Replace calqued پارادایم اساسی with simpler پارادایم اصلی |
+| **Quality Assurance (تضمین کیفیت)** | **`تضمین کیفیت`** | ❌ `تضمین[\s\u200c]*های[\s\u200c]+کیفیت(?![\s\u200c]+خدمات)` | Replace plural calque تضمین‌های کیفیت with standard SE تضمین کیفیت |
+| **Two-Tier Framework (چارچوب دوسطحی)** | **`چارچوب دوسطحی`** | ❌ `چارچوب\s+معماری` | Avoid double-noun stack چارچوب معماری; use چارچوب دوسطحی for the overarching two-tier framework |
+| **Catastrophic Failure Exclusion** | **`حذف شکست‌های فاجعه‌بار`** | ❌ `فیلتر\s+کردن\s+شکست(?:‌های)?\s+فاجعه‌بار` | Use simpler CS/SE-standard حذف شکست‌های فاجعه‌بار instead of loan-verb فیلتر کردن شکست‌های فاجعه‌بار |
+| **Constraint Violation (نقض)** | **`نقض`** | ❌ `\bتخطی` | Avoid legalistic تخطی; use CS/SE standard نقض (constraint/requirement violation) |
+| **Minor Violation (نقض جزئی)** | **`نقض جزئی / نقض‌های جزئی`** | ❌ `نقض[\u200c ]*(?:های\s+)?خفیف` | Avoid medical/colloquial خفیف on violations; use CS/SE standard نقض جزئی |
+| **MAPE-K Control Loop** | **`حلقه کنترلی / چرخه انطباق`** | ❌ `حلقه مرجع` | Use حلقه کنترلی MAPE-K instead of حلقه مرجع |
+| **Methodology** | **`روش / روش پیشنهادی`** | ❌ `متدولوژی` | Use simple CS/SE روش instead of loanword متدولوژی |
+| **Decentralized** | **`غیرمتمرکز`** | ❌ `نامتمرکز` | Standardize Decentralized to غیرمتمرکز |

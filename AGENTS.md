@@ -18,7 +18,7 @@ This document is the concise master directive for AI agents operating on this do
 6. **`thesis-bibliography-manager`** (`.agents/skills/thesis-bibliography-manager/`): BibTeX integrity, `ieeetr-fa` styling, citation resolution, and footnote conventions (`audit_citations.py`).
 7. **`thesis-git-discipline`** (`.agents/skills/thesis-git-discipline/`): Safe version control, 100MB file protection, automated push pipeline, and pre-receive hook defense (`safe_push.py`).
 8. **`thesis-build-cleanup`** (`.agents/skills/thesis-build-cleanup/`): Post-compilation build hygiene and automated auxiliary file cleanup (`clean_build.py`).
-9. **`refine-thesis`** (`.agents/skills/refine-thesis/`): Slash-command orchestrator (`/refine-thesis <terms>`) for multi-file extraction (`extract_batch.py`), 4-axis audit, Living Catalog sync, and full verification.
+9. **`refine-thesis`** (`.agents/skills/refine-thesis/`): Slash-command orchestrator (`/refine-thesis <terms | sentences | images>`) for multi-file extraction (`extract_batch.py`), 4-axis audit, Living Catalog sync, and full verification.
 
 > **Token-Saving Skill Profiles**: Switch active workspace skill sets with `.agents/switch_profile.ps1 -Profile <writing|authoring|build|full>` (updates `.agents/skills.json`).
 
@@ -92,6 +92,14 @@ Core non-negotiable invariants (full list enforced by `audit_terms.py`):
 - `به‌روزرسانی` with ZWNJ and without inflated `جامع` (never `به روزرسانی` / `به‌روزرسانی جامع`) | `تزریق تصادفی پاداش خوش‌بینانه` with ZWNJ in `خوش‌بینانه` (never `خوش بینانه`) and `بافر بازپخش` (never `بازپخش تجارب گذشته`)
 - `خروج از این وضعیت / حل این مشکل` (never literary `برون‌رفت / برون رفت`) | `تزریق پاداش خوش‌بینانه (با احتمال برنولی $\rho$)` (never `تزریق متغیر برنولی`)
 - `الگوریتم‌های پایه یادگیری تقویتی` / `یادگیری تقویتی پایه` (never `الگوریتم‌های سنتی یادگیری تقویتی`) | `جداگانه / جدا از / متمایز` (over blanket `مجزا`) | `بسیار کم / کوتاه / اندک` (never pleonastic `بسیار ناچیز`) | `حجم محاسبات یادگیری` (over calqued `مقیاس محاسبات یادگیری`) & `حدود $0.3\,\text{ms}$` (never calqued `نمونه نماینده`)
+- `در مقیاس بزرگ` (for infrastructures/networks, e.g., `زیرساخت‌های ابری در مقیاس بزرگ`) vs. `بستر بزرگ‌مقیاس \lr{DeltaIoTv2}` (never ZWNJ-less `بزرگ مقیاس`) | `تغییر شرایط محیطی (رانش مفهومی)` / `رانش مفهومی` (never `تغییر توزیع محیطی`) | `نرخ خطای مجاز بسیار پایین` (for rates; reserve `کوچک` for scalar values like `مقادیر بسیار کوچک`) | `اینترنت اشیاء` (with hamza)
+- `افت عملکرد` (for *performance degradation*; never literary `زوال عملکرد`) | `قواعد ثابت / ایستا` (never mechanical `قواعد صلب`) | `شرایط پیش‌بینی‌نشده` (over stacked `سناریوهای خارج از پیش‌بینی‌های اولیه`), `محیط‌های عملیاتی پیچیده` (over `محیط‌های پیچیده واقعی`), and `مسئله‌ای صرفاً نظری ... یک نیاز عملی و فوری است` (over `چالش دانشگاهی محض` / `ضرورتی عملی ... به شمار می‌آید`)
+- `برای` (simpler CS/SE standard; over bureaucratic `به منظور` / `به‌منظور`) | `پارادایم اصلی` (over calqued `پارادایم اساسی`) | `تضمین کیفیت` (standard SE; over plural calque `تضمین‌های کیفیت`) | `ترکیب` for algorithmic/component combinations (reserve `تلفیق` for `تلفیق یافته‌ها` and `تلفیق ناهمگام`)
+- `هدف اصلی` (never pleonastic `هدف اصلی جامع`) | `چارچوب دوسطحی` (never stacked `چارچوب معماری [دوسطحی]`) | Match lead-in counts directly to numbered lists (avoid vague `دو مرحله تکمیلی` before a 4-item list)
+- `حذف شکست‌های فاجعه‌بار` (over loan-verb `فیلتر کردن شکست‌های فاجعه‌بار`) | `شبیه‌سازی پرهزینه فیزیکی` (over calqued `شبیه‌سازی سنگین فیزیکی`) | `نسخه کامپایل‌شده` (over calqued `پشته کامپایل‌شده`)
+- `چند ثانیه زمان می‌برند` (never calqued `ثانیه‌ها طول می‌کشند`) | `بافر بازپخش مأموریت` (never hybrid `سوابق بازپخش`) | `نقض` & `نقض جزئی` (never legalistic `تخطی` or medical `خفیف`) | `ضریب تنزیل` (for $\gamma$, never `نرخ تنزیل`)
+- `بدون اختلال در عملکرد بلادرنگ` & `مختل‌کننده عملکرد` (never `اخلال` / `اخلال‌گر` outside `اخلال‌گر الکترونیکی` *ECM*) | `بررسی انتقادی / تحلیل انتقادی` (never literary `نقادانه`) | `پیشینه پژوهش` & `شکاف پژوهشی اصلی` (never `ادبیات موجود` / `شکاف پژوهشی کلیدی`) | `ارائه و اعتبارسنجی می‌کند` (never `پیشنهاد و اعتبارسنجی می‌کند`)
+- `حلقه کنترلی \lr{MAPE-K}` (never `حلقه مرجع \lr{MAPE-K}`) | `روش یادگیری / روش پیشنهادی` (never loanword `متدولوژی`) | `غیرمتمرکز` (standardize over `نامتمرکز`) | `نظریه` (over loanword `تئوری`) | `برطرف کردن / رفع کردن` (over informal `حل کردن` for imbalance/issues) | `الگوریتم‌های آکتور-کریتیک برای فضاهای عمل پیوسته` (avoid redundant `آکتور-کریتیک پیوسته`) & `ارزیابی و تأیید شده است` (never `به صورت تجربی اثبات شده است`)
 
 ---
 

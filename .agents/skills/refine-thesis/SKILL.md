@@ -2,16 +2,16 @@
 name: refine-thesis
 description: >-
   Runs an end-to-end contextual terminology, orthography, and scholarly prose audit
-  for a list of target Persian/English terms across all dissertation LaTeX files
-  (thesis_full_toc_persian_v3.tex, chapters/*.tex). Triggered by `/refine-thesis`
-  (e.g. `/refine-thesis معماری, رویکرد`) or whenever auditing specific words across the
-  dissertation and synchronizing the Living Catalog (AGENTS.md, terminology_dictionary.md,
-  audit_terms.py).
+  for target Persian/English terms, full sentences/passages, or text inside attached
+  images across all dissertation LaTeX files (thesis_full_toc_persian_v3.tex, chapters/*.tex).
+  Triggered by `/refine-thesis` (e.g. `/refine-thesis معماری, رویکرد`, `/refine-thesis "<sentence>"`,
+  or `/refine-thesis` with attached PDF/screenshot images) and synchronizes the Living Catalog
+  (AGENTS.md, terminology_dictionary.md, rules.json).
 ---
 
 # Dissertation Contextual Term Refinement Skill (`/refine-thesis`)
 
-This workspace skill orchestrates the authoritative 4-phase contextual audit and Living Catalog synchronization workflow for the doctoral dissertation whenever the user invokes `/refine-thesis <terms>` (optionally paired with `/plan`).
+This workspace skill orchestrates the authoritative 4-phase contextual audit and Living Catalog synchronization workflow for the doctoral dissertation whenever the user invokes `/refine-thesis <terms | sentences | images>` (optionally paired with `/plan`).
 
 > [!IMPORTANT]
 > **Plan-First Gate**: By default, execute Phases 1–3 first to present a structured diagnostic plan (summary table, edge-case Open Questions, and concrete diffs) — writing an Implementation Plan artifact when `/plan` is active or presenting a clear change proposal — and **wait for explicit user approval** (`proceed` / artifact approval) before modifying `.tex` files, `AGENTS.md`, `terminology_dictionary.md`, or `audit_terms.py`.
@@ -42,14 +42,23 @@ Always cross-check candidate changes against the workspace rules and sibling ski
 ## Step-by-Step Refinement Pipeline
 
 ### Phase 1: Input Triage & Full Multi-File Extraction
-1. **Parse Target Terms**: Accept comma- (`،` / `,`) or whitespace-separated terms after `/refine-thesis`. If a token appears to have a user typo (e.g., missing delimiter `مداجههقابلیت` or misspelled root `تیمن`), split/include **both** the exact literal token (to prove `0` matches) and the intended root.
+1. **Classify Input Mode(s)** (one or more may be present simultaneously):
+   - **1A. Term Mode**: Short 1–4 word tokens separated by `,`, `،`, or whitespace. If a token appears to have a user typo (e.g., missing delimiter `مداجههقابلیت` or misspelled root `تیمن`), split/include **both** the exact literal token (to prove `0` matches) and the intended root.
+   - **1B. Sentence / Passage Mode**: Full clauses, sentences, or multi-sentence excerpts (e.g., containing verbs, punctuation, quotes, or `>= 5` words). **Never** split a sentence on its internal `,` or `،`! Extract **both**:
+     1. The full sentence via `--sentences` (to locate its exact `.tex` file and line(s)), and
+     2. Any suspect technical terms, calques, or verbs inside that sentence via `--terms` (to verify consistency across all 8 canonical `.tex` files).
+   - **1C. Image Mode (Multimodal Text & Typography Extraction)**: When one or more images (PDF screenshots, footnotes, tables, captions, headings) are attached:
+     1. Transcribe **every** visible text block from the image(s) (body prose, footnotes, table cells, captions), noting rendered numbers/BiDi artifacts.
+     2. Strip rendered footnote numbers/line-wraps and convert rendered math/decimals (e.g., `۳/۵` $\rightarrow$ `$3.5$`) into clean search anchors.
+     3. Map every visible text block back to its exact `.tex` file and line number(s) using `extract_batch.py --sentences ...` (or `rg -n`) across all 8 canonical files.
+     4. If the user provides **only** image(s) without narrowing instructions, audit **all** visible text blocks in the image(s); if paired with terms/sentences, audit both.
 2. **Extract Every Occurrence Across All 8 Canonical Files**:
-   Run the workspace batch extractor:
+   Run the workspace batch extractor (with `--terms`, `--sentences`, or both):
    ```powershell
-   python .agents/skills/refine-thesis/scripts/extract_batch.py --terms "<term1>" "<term2>" --out-dir "<scratch_dir>"
+   python .agents/skills/refine-thesis/scripts/extract_batch.py --terms "<term1>" "<term2>" --sentences "<sentence1>" --out-dir "<scratch_dir>"
    ```
-   (When executing inside a conversation with an artifact scratch folder, pass `--out-dir "<appDataDir>\brain\<conversation-id>\scratch"` so extract logs stay cleanly separated from the repository.)
-3. **Inspect 100% of Matches**: Read every generated `extract_<term>.txt` file completely (using `ByteOffset` chunks if $>46\text{ KB}$). Never rely only on top matches or counts. For candidate edits requiring surrounding paragraph/table/caption context, read bounded `<100`-line slices of the target `.tex` files.
+   (`--sentences` automatically falls back to sliding 5-word anchor n-grams if inline `\footnote{...}`, `\lr{...}`, or `$...$` blocks exact matching. When executing inside a conversation with an artifact scratch folder, pass `--out-dir "<appDataDir>\brain\<conversation-id>\scratch"`.)
+3. **Inspect 100% of Matches**: Read every generated `extract_*.txt` and `sentence_*.txt` file completely (using `ByteOffset` chunks if $>46\text{ KB}$). Never rely only on top matches or counts. For candidate edits requiring surrounding paragraph/table/caption context, read bounded `<100`-line slices of the target `.tex` files.
 
 ### Phase 2: Four-Axis Contextual Evaluation
 Evaluate **every occurrence** in its syntactic, mathematical, and chapter context across four axes, applying the **Core Lexical & Sentence Selection Principle** (CS/SE-common first, simplest to understand second) as the overarching decision rule:
@@ -67,6 +76,9 @@ Evaluate **every occurrence** in its syntactic, mathematical, and chapter contex
    - Enforce hamza (`مأموریت`, `مؤلفه`) and remove archaic extra `ی` (`شبکه‌ی` $\rightarrow$ `شبکه`).
 4. **Clustering, Pleonasm & Anti-Hype Check**:
    - Eliminate nearby lexical echoes (e.g., adjacent `محوری` + `حول`, repeated `در مواجهه با ... روبه‌روست`, duplicate `برخط` in the same clause), stacked modifiers (`آموزش سنگین عمیق`), and banned bureaucratic/AI fillers (`می‌گردد`, `می‌نماید`, `نوین`, `چشمگیر`, `فوق‌العاده`).
+5. **Sentence-Level & Image-Typography Checks** (when auditing sentences or attached images):
+   - **Sentence structure**: Break run-on clauses (`بوده و ... و ...`) into crisp declarative sentences, eliminate sentence fragments (e.g., unanchored `که ...` clauses in footnotes), replace passive agent calques (`توسط ...`) with active or subjectless CS/SE constructions, and check every embedded term against `manage_catalog.py --lookup`.
+   - **Rendered image typography**: Inspect attached screenshots for BiDi isolation defects (`\lr{...}`), math-mode numeral formatting (`۳/۵` vs `$3.5$`), broken ZWNJ compounds, overflowing lines, and footnote/caption consistency.
 
 ### Phase 3: Triage, Approval Gate & Synchronized Edits
 1. **Present Plan & Edge Cases**: Group findings into **definite defects** vs. **stylistic/nuanced candidates**. Present concrete diffs with clickable `file:///path#L...` links and 2–4 sharp Open Questions (using an Implementation Plan artifact with `RequestFeedback: true` when `/plan` is active or when multi-file changes span chapters). Stop and wait for explicit approval before editing repository files.

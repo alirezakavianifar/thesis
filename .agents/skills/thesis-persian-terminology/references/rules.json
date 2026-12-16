@@ -2909,6 +2909,146 @@
       "pattern": "نمونه[\\s\\u200c]+نماینده",
       "replacement": "حدود (مقدار معمول)",
       "desc": "Eliminate literal calque of representative sample"
+    },
+    {
+      "pattern": "بزرگ\\s+مقیاس",
+      "replacement": "بزرگ‌مقیاس / در مقیاس بزرگ",
+      "desc": "Require ZWNJ in بستر بزرگ‌مقیاس or natural Persian در مقیاس بزرگ for infrastructures"
+    },
+    {
+      "pattern": "تغییر[\\s\\u200c]+توزیع[\\s\\u200c]+محیطی",
+      "replacement": "تغییر شرایط محیطی (رانش مفهومی) / رانش مفهومی",
+      "desc": "Avoid calqued تغییر توزیع محیطی for Concept Drift"
+    },
+    {
+      "pattern": "نرخ[\\s\\u200c]+خطا(?:ی)?[\\s\\u200c]+(?:قابل[\\s\\u200c]+قبول|مجاز)?[\\s\\u200c]*بسیار[\\s\\u200c]+کوچک",
+      "replacement": "نرخ خطای مجاز بسیار پایین",
+      "desc": "Rates are پایین/کم, not کوچک (calque of very small error rate)"
+    },
+    {
+      "pattern": "زوال\\s+عملکرد",
+      "replacement": "افت عملکرد",
+      "desc": "Use CS/SE-standard افت عملکرد instead of literary زوال عملکرد"
+    },
+    {
+      "pattern": "قواعد\\s+صلب",
+      "replacement": "قواعد ثابت / قواعد ایستا",
+      "desc": "Use CS/SE-standard قواعد ثابت/ایستا instead of mechanical calque قواعد صلب"
+    },
+    {
+      "pattern": "چالش\\s+دانشگاهی\\s+محض",
+      "replacement": "مسئله‌ای صرفاً نظری / چالش پژوهشی",
+      "desc": "Avoid calqued چالش دانشگاهی محض in favor of simpler CS/SE phrasing"
+    },
+    {
+      "pattern": "به[\\s\\u200c]+منظور",
+      "replacement": "برای",
+      "desc": "Replace bureaucratic به منظور / به‌منظور with simpler CS/SE برای"
+    },
+    {
+      "pattern": "پارادایم[\\s\\u200c]+اساسی",
+      "replacement": "پارادایم اصلی",
+      "desc": "Replace calqued پارادایم اساسی with simpler پارادایم اصلی"
+    },
+    {
+      "pattern": "تضمین[\\s\\u200c]*های[\\s\\u200c]+کیفیت(?![\\s\\u200c]+خدمات)",
+      "replacement": "تضمین کیفیت",
+      "desc": "Replace plural calque تضمین‌های کیفیت with standard SE تضمین کیفیت"
+    },
+    {
+      "pattern": "تلفیق[\\s\\u200c]+(?:شکل[\\s\\u200c]*دهی[\\s\\u200c]+(?:تصادفی[\\s\\u200c]+)?پاداش|حلق[هە][\\s\\u200c]*های[\\s\\u200c]+کنترلی|سنتز[\\s\\u200c]+غیربرخط)",
+      "replacement": "ترکیب",
+      "desc": "Use ترکیب for algorithmic/component combinations; reserve تلفیق for تلفیق یافته‌ها and تلفیق ناهمگام"
+    },
+    {
+      "pattern": "هدف\\s+اصلی\\s+جامع",
+      "replacement": "هدف اصلی",
+      "desc": "Eliminate pleonastic جامع on هدف اصلی"
+    },
+    {
+      "pattern": "چارچوب\\s+معماری",
+      "replacement": "چارچوب دوسطحی",
+      "desc": "Avoid double-noun stack چارچوب معماری; use چارچوب دوسطحی for the overarching two-tier framework"
+    },
+    {
+      "pattern": "فیلتر\\s+کردن\\s+شکست(?:‌های)?\\s+فاجعه‌بار",
+      "replacement": "حذف شکست‌های فاجعه‌بار",
+      "desc": "Use simpler CS/SE-standard حذف شکست‌های فاجعه‌بار instead of loan-verb فیلتر کردن شکست‌های فاجعه‌بار"
+    },
+    {
+      "pattern": "شبیه‌سازی\\s+سنگین\\s+فیزیکی",
+      "replacement": "شبیه‌سازی پرهزینه فیزیکی",
+      "desc": "Avoid literal English calque سنگین (heavy) in physical simulation; use پرهزینه"
+    },
+    {
+      "pattern": "پشته\\s+کامپایل‌شده",
+      "replacement": "نسخه کامپایل‌شده",
+      "desc": "Avoid calqued پشته کامپایل‌شده (compiled stack); use نسخه کامپایل‌شده"
+    },
+    {
+      "pattern": "ثانیه[\\u200c ]*ها\\s+طول\\s+می[\\u200c ]*کش",
+      "replacement": "چند ثانیه زمان می‌برد / می‌برند",
+      "desc": "Avoid literal English calque ثانیه‌ها طول می‌کشند (take seconds); use چند ثانیه زمان می‌برند"
+    },
+    {
+      "pattern": "سوابق\\s+بازپخش",
+      "replacement": "بافر بازپخش / داده‌های ثبت‌شده",
+      "desc": "Avoid hybrid calque سوابق بازپخش; use بافر بازپخش (Replay Buffer) or داده‌های ثبت‌شده (traces)"
+    },
+    {
+      "pattern": "\\bتخطی",
+      "replacement": "نقض",
+      "desc": "Avoid legalistic تخطی; use CS/SE standard نقض (constraint/requirement violation)"
+    },
+    {
+      "pattern": "نقض[\\u200c ]*(?:های\\s+)?خفیف",
+      "replacement": "نقض جزئی / نقض‌های جزئی",
+      "desc": "Avoid medical/colloquial خفیف on violations; use CS/SE standard نقض جزئی"
+    },
+    {
+      "pattern": "نرخ\\s+تنزیل",
+      "replacement": "ضریب تنزیل",
+      "desc": "In RL/MDP, gamma is Discount Factor (ضریب تنزیل), not financial discount rate (نرخ تنزیل)"
+    },
+    {
+      "pattern": "بدون\\s+ایجاد\\s+اخلال\\s+در\\s+عملکرد",
+      "replacement": "بدون اختلال در عملکرد بلادرنگ",
+      "desc": "Use CS/SE standard اختلال instead of legalistic/ECM-colliding اخلال"
+    },
+    {
+      "pattern": "نقادانه",
+      "replacement": "به‌شکل انتقادی / بررسی انتقادی",
+      "desc": "Use CS/SE standard بررسی/تحلیل انتقادی instead of literary نقادانه"
+    },
+    {
+      "pattern": "شکاف\\s+پژوهشی\\s+کلیدی",
+      "replacement": "شکاف پژوهشی اصلی",
+      "desc": "Use simpler CS/SE شکاف پژوهشی اصلی instead of calqued کلیدی"
+    },
+    {
+      "pattern": "پیشنهاد\\s+و\\s+اعتبارسنجی\\s+می‌کند",
+      "replacement": "ارائه و اعتبارسنجی می‌کند",
+      "desc": "Use standard CS/SE compound verb ارائه و اعتبارسنجی می‌کند"
+    },
+    {
+      "pattern": "حلقه مرجع",
+      "replacement": "حلقه کنترلی / چرخه انطباق",
+      "desc": "Use حلقه کنترلی MAPE-K instead of حلقه مرجع"
+    },
+    {
+      "pattern": "متدولوژی",
+      "replacement": "روش / روش پیشنهادی",
+      "desc": "Use simple CS/SE روش instead of loanword متدولوژی"
+    },
+    {
+      "pattern": "نامتمرکز",
+      "replacement": "غیرمتمرکز",
+      "desc": "Standardize Decentralized to غیرمتمرکز"
+    },
+    {
+      "pattern": "تئوری",
+      "replacement": "نظریه",
+      "desc": "Use نظریه یادگیری تقویتی instead of loanword تئوری"
     }
   ],
   "raw_line_rules": [

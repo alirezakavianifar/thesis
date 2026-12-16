@@ -12,3 +12,4 @@
 | **Torn Reads** | **`خواندن ناقص`** | ❌ `خواندن[\s\u200c]*بریده` | Replace literal Torn Reads calque خواندن بریده with CS/concurrency term خواندن ناقص |
 | **Parameter Physical Bounds** | **`رسیدن پارامترها به مرزهای فیزیکی خود`** | ❌ `اشباع مرزهای فیزیکی` | Boundaries do not saturate; parameters reach their physical bounds |
 | **Physical Bounds Limiting Effect** | **`اثر محدودکننده مرزهای فیزیکی`** | ❌ `اثر\s+انقباضی\s+مرزهای\s+فیزیکی` | Prefer plain CS/SE phrasing اثر محدودکننده over انقباضی |
+| **Costly Physical Simulation** | **`شبیه‌سازی پرهزینه فیزیکی`** | ❌ `شبیه‌سازی\s+سنگین\s+فیزیکی` | Avoid literal English calque سنگین (heavy) in physical simulation; use پرهزینه |

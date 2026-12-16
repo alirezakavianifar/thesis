@@ -26,3 +26,13 @@
 | **Exit from local optima / stagnation** | **`خروج / حل این مشکل`** | ❌ `برون[\s\u200c]*رفت` | Replace literary/economic برون‌رفت with simple CS/SE phrasing (خروج از این وضعیت / حل این مشکل) |
 | **Negligible / Very Low** | **`بسیار کم / بسیار کوتاه / بسیار اندک`** | ❌ `بسیار[\s\u200c]+ناچیز` | Avoid pleonastic بسیار ناچیز; use precise CS/SE latency or probability terms |
 | **Typical / Representative Value** | **`حدود (مقدار معمول)`** | ❌ `نمونه[\s\u200c]+نماینده` | Eliminate literal calque of representative sample |
+| **Performance Degradation** | **`افت عملکرد`** | ❌ `زوال\s+عملکرد` | Use CS/SE-standard افت عملکرد instead of literary زوال عملکرد |
+| **Static/Fixed Rules** | **`قواعد ثابت / قواعد ایستا`** | ❌ `قواعد\s+صلب` | Use CS/SE-standard قواعد ثابت/ایستا instead of mechanical calque قواعد صلب |
+| **Theoretical vs Practical Motivation** | **`مسئله‌ای صرفاً نظری / چالش پژوهشی`** | ❌ `چالش\s+دانشگاهی\s+محض` | Avoid calqued چالش دانشگاهی محض in favor of simpler CS/SE phrasing |
+| **Purpose Preposition (برای)** | **`برای`** | ❌ `به[\s\u200c]+منظور` | Replace bureaucratic به منظور / به‌منظور with simpler CS/SE برای |
+| **Primary Goal (هدف اصلی)** | **`هدف اصلی`** | ❌ `هدف\s+اصلی\s+جامع` | Eliminate pleonastic جامع on هدف اصلی |
+| **Multi-Second Latency (چند ثانیه زمان می‌برند)** | **`چند ثانیه زمان می‌برد / می‌برند`** | ❌ `ثانیه[\u200c ]*ها\s+طول\s+می[\u200c ]*کش` | Avoid literal English calque ثانیه‌ها طول می‌کشند (take seconds); use چند ثانیه زمان می‌برند |
+| **بدون اختلال در عملکرد بلادرنگ** | **`بدون اختلال در عملکرد بلادرنگ`** | ❌ `بدون\s+ایجاد\s+اخلال\s+در\s+عملکرد` | Use CS/SE standard اختلال instead of legalistic/ECM-colliding اخلال |
+| **بررسی/تحلیل انتقادی** | **`به‌شکل انتقادی / بررسی انتقادی`** | ❌ `نقادانه` | Use CS/SE standard بررسی/تحلیل انتقادی instead of literary نقادانه |
+| **شکاف پژوهشی اصلی** | **`شکاف پژوهشی اصلی`** | ❌ `شکاف\s+پژوهشی\s+کلیدی` | Use simpler CS/SE شکاف پژوهشی اصلی instead of calqued کلیدی |
+| **ارائه و اعتبارسنجی می‌کند** | **`ارائه و اعتبارسنجی می‌کند`** | ❌ `پیشنهاد\s+و\s+اعتبارسنجی\s+می‌کند` | Use standard CS/SE compound verb ارائه و اعتبارسنجی می‌کند |

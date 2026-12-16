@@ -27,3 +27,7 @@
 | **Bernoulli Optimistic Reward Injection** | **`تزریق پاداش خوش‌بینانه با احتمال برنولی`** | ❌ `تزریق[\s\u200c]+متغیر[\s\u200c]+برنولی` | Avoid compressed/inaccurate 'injecting a Bernoulli variable'; specify optimistic reward injection with Bernoulli probability |
 | **Baseline RL Algorithms** | **`الگوریتم‌های پایه یادگیری تقویتی`** | ❌ `الگوریتم[\s\u200c]+های[\s\u200c]+سنتی[\s\u200c]+یادگیری[\s\u200c]+تقویتی` | Align baseline RL terminology with یادگیری تقویتی پایه and avoid سنتی on RL |
 | **Learning Computation Volume** | **`حجم محاسبات یادگیری`** | ❌ `مقیاس[\s\u200c]+محاسبات[\s\u200c]+یادگیری` | Replace stiff calque مقیاس محاسبات یادگیری with standard حجم محاسبات یادگیری |
+| **Component Combination (ترکیب vs. تلفیق)** | **`ترکیب`** | ❌ `تلفیق[\s\u200c]+(?:شکل[\s\u200c]*دهی[\s\u200c]+(?:تصادفی[\s\u200c]+)?پاداش|حلق[هە][\s\u200c]*های[\s\u200c]+کنترلی|سنتز[\s\u200c]+غیربرخط)` | Use ترکیب for algorithmic/component combinations; reserve تلفیق for تلفیق یافته‌ها and تلفیق ناهمگام |
+| **Mission Replay Buffer (بافر بازپخش مأموریت)** | **`بافر بازپخش / داده‌های ثبت‌شده`** | ❌ `سوابق\s+بازپخش` | Avoid hybrid calque سوابق بازپخش; use بافر بازپخش (Replay Buffer) or داده‌های ثبت‌شده (traces) |
+| **Discount Factor (ضریب تنزیل)** | **`ضریب تنزیل`** | ❌ `نرخ\s+تنزیل` | In RL/MDP, gamma is Discount Factor (ضریب تنزیل), not financial discount rate (نرخ تنزیل) |
+| **Theory** | **`نظریه`** | ❌ `تئوری` | Use نظریه یادگیری تقویتی instead of loanword تئوری |
