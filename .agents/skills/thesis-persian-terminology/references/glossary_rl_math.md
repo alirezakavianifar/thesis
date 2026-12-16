@@ -18,3 +18,12 @@
 | **Vectorized Candidate Matrix (SIMD)** | **`ماتریس کاندیداها / پردازش موازی برداری`** | ❌ `تانسور\s+کاندیداها|(?:موازی[\s\u200c]+سازی|پردازش\s+موازی)\s+تانسوری` | 2D candidate matrix evaluated via CPU SIMD uses ماتریس کاندیداها and پردازش موازی برداری, not تانسور/تانسوری |
 | **Candidate Count** | **`تعداد کاندیداها`** | ❌ `پیچیدگی\s+کاندیداها` | Candidates have count (تعداد کاندیداها), not complexity |
 | **GPUs vs Heavy Accelerators** | **`پردازنده‌های گرافیکی (\lr{GPU})`** | ❌ `شتاب[\s\u200c]*دهنده[\s\u200c]*های\s+سنگین` | Replace literal heavy accelerators calque with explicit GPU hardware term |
+| **Relaxed Operating Point** | **`نقطه عملیاتی با سخت‌گیری کمتر`** | ❌ `نقطه\s+عملیاتی\s+آسوده[\s\u200c]*تر` | Avoid calque آسوده‌تر for Relaxed Point; use با سخت‌گیری کمتر |
+| **Confidence Interval Half-Width** | **`نصف پهنای بازه اطمینان`** | ❌ `نیم[\s\u200c]+عرض` | Avoid literal calque نیم‌عرض (half-width); use نصف پهنای بازه اطمینان |
+| **Multi-Constraint Conjunction** | **`ترکیب چند قید ایمنی / ترکیب عطفی قیود`** | ❌ `تجمیع[\s\u200c]+چند[\s\u200c]*قیدی` | Avoid dense calque تجمیع چندقیدی for logical conjunction of safety invariants; use ترکیب چند قید ایمنی |
+| **Performance Goal Attainment** | **`دستیابی به اهداف عملکردی / بهبود عملکرد`** | ❌ `پیشروی[\s\u200c]+بهینه` | Avoid literary/vague RL metaphor پیشروی بهینه in domain-agnostic prose; reserve پیشروی for physical UAV motion |
+| **Gradient-Based Update / Backpropagation** | **`مبتنی بر گرادیان / پس‌انتشار گرادیان / به‌روزرسانی گرادیان`** | ❌ `گرادیانی` | Avoid calqued adjective گرادیانی; use standard CS/SE phrasing |
+| **Stochastic Optimistic Reward Injection** | **`خوش‌بینانه`** | ❌ `خوش[\s]+بینانه` | Enforce ZWNJ in خوش‌بینانه (تزریق تصادفی پاداش خوش‌بینانه) |
+| **Bernoulli Optimistic Reward Injection** | **`تزریق پاداش خوش‌بینانه با احتمال برنولی`** | ❌ `تزریق[\s\u200c]+متغیر[\s\u200c]+برنولی` | Avoid compressed/inaccurate 'injecting a Bernoulli variable'; specify optimistic reward injection with Bernoulli probability |
+| **Baseline RL Algorithms** | **`الگوریتم‌های پایه یادگیری تقویتی`** | ❌ `الگوریتم[\s\u200c]+های[\s\u200c]+سنتی[\s\u200c]+یادگیری[\s\u200c]+تقویتی` | Align baseline RL terminology with یادگیری تقویتی پایه and avoid سنتی on RL |
+| **Learning Computation Volume** | **`حجم محاسبات یادگیری`** | ❌ `مقیاس[\s\u200c]+محاسبات[\s\u200c]+یادگیری` | Replace stiff calque مقیاس محاسبات یادگیری with standard حجم محاسبات یادگیری |

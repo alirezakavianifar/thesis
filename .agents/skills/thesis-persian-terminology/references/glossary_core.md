@@ -16,3 +16,6 @@
 | **Parallelization (ZWNJ)** | **`موازی‌سازی`** | ❌ `موازی\s+سازی` | Use ZWNJ in موازی‌سازی |
 | **Online Decision Path** | **`مسیر تصمیم‌گیری برخط`** | ❌ `مسیر[\s\u200c]+مستقیم[\s\u200c]+تصمیم[\s\u200c]*گیری|مسیر[\s\u200c]+تصمیم[\s\u200c]*گیری[\s\u200c]+مستقیم` | Standardize wordy مسیر مستقیم تصمیم‌گیری / مسیر تصمیم‌گیری مستقیم to مسیر تصمیم‌گیری برخط |
 | **Long-Term Steady-State Performance** | **`عملکرد پایدار در بلندمدت`** | ❌ `پایداری[\s\u200c]+بلند[\s\u200c]*مدت` | Avoid ambiguous پایداری بلندمدت in soft-QoS contexts; use عملکرد پایدار در بلندمدت |
+| **Asynchronous UPPAAL-SMC Model Checking** | **`وارسی مدل ناهمگام با \lr{UPPAAL-SMC}`** | ❌ `ارزیابی\s+ناهمگام\s+آپال` | Use canonical \lr{UPPAAL-SMC} and exact formal-methods phrasing in body prose instead of bare آپال |
+| **Lock-Free Atomic Pointer Swap** | **`تبادل تجزیه‌ناپذیر اشاره‌گر (به‌صورت بدون قفل)`** | ❌ `تبادل\s+تجزی[هە][\u200c\s]?ناپذیر\s+بدون\s+قفل\s+اشار[هە][\u200c\s]?گر` | Avoid stacked 3-modifier Ezafe calque separating تبادل from اشاره‌گر |
+| **Algorithm & Weight Update** | **`به‌روزرسانی`** | ❌ `به[\s]+روزرسانی|به[\s\u200c]+روزرسانی[\s\u200c]+جامع` | Use ZWNJ in به‌روزرسانی and avoid inflated qualifier جامع |

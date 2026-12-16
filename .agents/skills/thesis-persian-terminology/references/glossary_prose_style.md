@@ -21,3 +21,8 @@
 | **Formulation and Planning Verbs** | **`تعریف / تولید / طراحی`** | ❌ `(?<![آ-ی\u200c])تدوین(?![آ-ی\u200c])` | Prefer concrete CS/SE verbs over administrative تدوین |
 | **Design / Mechanism (vs تمهید)** | **`طراحی / سازوکار`** | ❌ `تمهید` | تمهید is literary/administrative; use CS/SE-standard طراحی or سازوکار |
 | **Leads to / Results in (vs منجر)** | **`می‌انجامد / باعث ... می‌شود / ایجاد می‌کند`** | ❌ `منجر` | Replace stiff منجر شدن with simpler direct Persian verbs (می‌انجامد، باعث ... می‌شود، ایجاد می‌کند) |
+| **Sufficiency Verb Simplification** | **`کافی است`** | ❌ `کفایت\s+می[\s\u200c]*کند` | Prefer simpler کافی است over formal کفایت می‌کند |
+| **Simple Logical Connectors** | **`به این ترتیب / در نتیجه / بنابراین`** | ❌ `بدین\s+ترتیب` | Prefer simpler به این ترتیب / در نتیجه / بنابراین over bookish بدین ترتیب |
+| **Exit from local optima / stagnation** | **`خروج / حل این مشکل`** | ❌ `برون[\s\u200c]*رفت` | Replace literary/economic برون‌رفت with simple CS/SE phrasing (خروج از این وضعیت / حل این مشکل) |
+| **Negligible / Very Low** | **`بسیار کم / بسیار کوتاه / بسیار اندک`** | ❌ `بسیار[\s\u200c]+ناچیز` | Avoid pleonastic بسیار ناچیز; use precise CS/SE latency or probability terms |
+| **Typical / Representative Value** | **`حدود (مقدار معمول)`** | ❌ `نمونه[\s\u200c]+نماینده` | Eliminate literal calque of representative sample |

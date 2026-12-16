@@ -2824,6 +2824,91 @@
       "pattern": "پایداری[\\s\\u200c]+بلند[\\s\\u200c]*مدت",
       "replacement": "عملکرد پایدار در بلندمدت",
       "desc": "Avoid ambiguous پایداری بلندمدت in soft-QoS contexts; use عملکرد پایدار در بلندمدت"
+    },
+    {
+      "pattern": "نقطه\\s+عملیاتی\\s+آسوده[\\s\\u200c]*تر",
+      "replacement": "نقطه عملیاتی با سخت‌گیری کمتر",
+      "desc": "Avoid calque آسوده‌تر for Relaxed Point; use با سخت‌گیری کمتر"
+    },
+    {
+      "pattern": "کفایت\\s+می[\\s\\u200c]*کند",
+      "replacement": "کافی است",
+      "desc": "Prefer simpler کافی است over formal کفایت می‌کند"
+    },
+    {
+      "pattern": "بدین\\s+ترتیب",
+      "replacement": "به این ترتیب / در نتیجه / بنابراین",
+      "desc": "Prefer simpler به این ترتیب / در نتیجه / بنابراین over bookish بدین ترتیب"
+    },
+    {
+      "pattern": "نیم[\\s\\u200c]+عرض",
+      "replacement": "نصف پهنای بازه اطمینان",
+      "desc": "Avoid literal calque نیم‌عرض (half-width); use نصف پهنای بازه اطمینان"
+    },
+    {
+      "pattern": "تجمیع[\\s\\u200c]+چند[\\s\\u200c]*قیدی",
+      "replacement": "ترکیب چند قید ایمنی / ترکیب عطفی قیود",
+      "desc": "Avoid dense calque تجمیع چندقیدی for logical conjunction of safety invariants; use ترکیب چند قید ایمنی"
+    },
+    {
+      "pattern": "پیشروی[\\s\\u200c]+بهینه",
+      "replacement": "دستیابی به اهداف عملکردی / بهبود عملکرد",
+      "desc": "Avoid literary/vague RL metaphor پیشروی بهینه in domain-agnostic prose; reserve پیشروی for physical UAV motion"
+    },
+    {
+      "pattern": "ارزیابی\\s+ناهمگام\\s+آپال",
+      "replacement": "وارسی مدل ناهمگام با \\lr{UPPAAL-SMC}",
+      "desc": "Use canonical \\lr{UPPAAL-SMC} and exact formal-methods phrasing in body prose instead of bare آپال"
+    },
+    {
+      "pattern": "گرادیانی",
+      "replacement": "مبتنی بر گرادیان / پس‌انتشار گرادیان / به‌روزرسانی گرادیان",
+      "desc": "Avoid calqued adjective گرادیانی; use standard CS/SE phrasing"
+    },
+    {
+      "pattern": "تبادل\\s+تجزی[هە][\\u200c\\s]?ناپذیر\\s+بدون\\s+قفل\\s+اشار[هە][\\u200c\\s]?گر",
+      "replacement": "تبادل تجزیه‌ناپذیر اشاره‌گر (به‌صورت بدون قفل)",
+      "desc": "Avoid stacked 3-modifier Ezafe calque separating تبادل from اشاره‌گر"
+    },
+    {
+      "pattern": "به[\\s]+روزرسانی|به[\\s\\u200c]+روزرسانی[\\s\\u200c]+جامع",
+      "replacement": "به‌روزرسانی",
+      "desc": "Use ZWNJ in به‌روزرسانی and avoid inflated qualifier جامع"
+    },
+    {
+      "pattern": "خوش[\\s]+بینانه",
+      "replacement": "خوش‌بینانه",
+      "desc": "Enforce ZWNJ in خوش‌بینانه (تزریق تصادفی پاداش خوش‌بینانه)"
+    },
+    {
+      "pattern": "برون[\\s\\u200c]*رفت",
+      "replacement": "خروج / حل این مشکل",
+      "desc": "Replace literary/economic برون‌رفت with simple CS/SE phrasing (خروج از این وضعیت / حل این مشکل)"
+    },
+    {
+      "pattern": "تزریق[\\s\\u200c]+متغیر[\\s\\u200c]+برنولی",
+      "replacement": "تزریق پاداش خوش‌بینانه با احتمال برنولی",
+      "desc": "Avoid compressed/inaccurate 'injecting a Bernoulli variable'; specify optimistic reward injection with Bernoulli probability"
+    },
+    {
+      "pattern": "الگوریتم[\\s\\u200c]+های[\\s\\u200c]+سنتی[\\s\\u200c]+یادگیری[\\s\\u200c]+تقویتی",
+      "replacement": "الگوریتم‌های پایه یادگیری تقویتی",
+      "desc": "Align baseline RL terminology with یادگیری تقویتی پایه and avoid سنتی on RL"
+    },
+    {
+      "pattern": "بسیار[\\s\\u200c]+ناچیز",
+      "replacement": "بسیار کم / بسیار کوتاه / بسیار اندک",
+      "desc": "Avoid pleonastic بسیار ناچیز; use precise CS/SE latency or probability terms"
+    },
+    {
+      "pattern": "مقیاس[\\s\\u200c]+محاسبات[\\s\\u200c]+یادگیری",
+      "replacement": "حجم محاسبات یادگیری",
+      "desc": "Replace stiff calque مقیاس محاسبات یادگیری with standard حجم محاسبات یادگیری"
+    },
+    {
+      "pattern": "نمونه[\\s\\u200c]+نماینده",
+      "replacement": "حدود (مقدار معمول)",
+      "desc": "Eliminate literal calque of representative sample"
     }
   ],
   "raw_line_rules": [
