@@ -1607,7 +1607,7 @@
     },
     {
       "pattern": "سیر\\s+تکاملی|معماری\\s+دوسطحی\\s+تکاملی",
-      "replacement": "سیر تحول / معماری دوسطحی پیشرفته",
+      "replacement": "سیر تحول / معماری دوسطحی",
       "desc": "Avoid تکاملی outside Evolutionary Algorithms to prevent confusion"
     },
     {
@@ -2639,6 +2639,191 @@
       "pattern": "(?:رابطه|روابط|معادله|معادلات|نامساوی|نامساوی‌های|فرمول|فرمول‌های|فرمول‌بندی|تساوی)\\s+(?:\\S+\\s+){0,2}?(?:زیر|فوق|بالا|ذیل|پیشین|قبلی|بعدی|آتی|زیرین|بالایی)",
       "replacement": "رابطه / معادله / نامساوی \\ref{eq:...}",
       "desc": "Never use relative positional math references (رابطه زیر, معادلات فوق, نامساوی زیر); always cite the equation number via \\ref{eq:...}"
+    },
+    {
+      "pattern": "بازوزن[\\u200c\\s]*دهی",
+      "replacement": "وزن‌دهی مجدد",
+      "desc": "Avoid literal re- prefix calque بازوزن‌دهی for reweighting"
+    },
+    {
+      "pattern": "آزمون[\\s\\u200c]+پرسش",
+      "replacement": "پاسخ به پرسش‌های پژوهش",
+      "desc": "Research questions are answered (پاسخ به پرسش‌های پژوهش), not tested (آزمون)"
+    },
+    {
+      "pattern": "فصل[\\s\\u200c]+(?:آینده|بعدی?|آتی)",
+      "replacement": "فصل پنجم / فصل \\ref{chap:...}",
+      "desc": "Always refer to chapters by explicit number or label instead of positional فصل آینده/بعدی/آتی"
+    },
+    {
+      "pattern": "(?:چارچوب|نکته|ضرورت)[\\s\\u200c]+روش[\\s\\u200c]*شناختی",
+      "replacement": "روش و معماری ارائه‌شده / نکته پیاده‌سازی / ضرورت طراحی",
+      "desc": "Prefer concrete CS/SE terms over humanities-style روش‌شناختی"
+    },
+    {
+      "pattern": "در\\s+شکل[^\\n]{0,40}مدل[\\s\\u200c]*سازی\\s+شده",
+      "replacement": "در شکل ... نشان داده شده است",
+      "desc": "Figures/plots show or illustrate results (نشان داده شده است), they do not model them"
+    },
+    {
+      "pattern": "مطلوبیت[\\s\\u200c]+عمل-حالت|ارزش[\\s\\u200c]+عمل-حالت",
+      "replacement": "مقادیر \\\\$ / ارزش عمل",
+      "desc": "Avoid conflating Q-value with مطلوبیت or using inverted عمل-حالت; use مقادیر Q or ارزش عمل"
+    },
+    {
+      "pattern": "مقدار[\\s\\u200c]+ارزش[\\s\\u200c]+حالت",
+      "replacement": "ارزش حالت",
+      "desc": "Avoid pleonastic مقدار ارزش حالت; use ارزش حالت"
+    },
+    {
+      "pattern": "تقریب[\\s\\u200c]*زننده[\\s\\u200c]*های[\\s\\u200c]+تابع[\\s\\u200c]+ارزش",
+      "replacement": "تقریب‌گرهای تابع ارزش",
+      "desc": "Harmonize function approximator wording with تقریب‌گر"
+    },
+    {
+      "pattern": "هم\\s?زمان(?:ی)?",
+      "replacement": "هم‌زمان (یا کنترل همروندی در مبحث همروندی)",
+      "desc": "Enforce ZWNJ orthography هم‌زمان; never joined همزمان or space-separated هم زمان"
+    },
+    {
+      "pattern": "به تصویر می‌?کشد",
+      "replacement": "نشان می‌دهد",
+      "desc": "Heavy journalistic compound; use simple CS/SE نشان می‌دهد"
+    },
+    {
+      "pattern": "اشباع مرزهای فیزیکی",
+      "replacement": "رسیدن پارامترها به مرزهای فیزیکی خود",
+      "desc": "Boundaries do not saturate; parameters reach their physical bounds"
+    },
+    {
+      "pattern": "(?:تحمیل (?:تأخیر|پیچیدگی|سربار|بار محاسباتی|هزینه)|ارزیابی تحمیل)",
+      "replacement": "ایجاد کردن / وارد کردن / نیاز داشتن / به همراه داشتن",
+      "desc": "Avoid calqued تحمیل for computational overhead, delay, complexity, or evaluations"
+    },
+    {
+      "pattern": "(?<![آ-ی\\u200c])بهره[\\s\\u200c]+(?:می[\\s\\u200c]*(?:برد|برند|گیرد|گیرند)|گیری)(?![آ-ی\\u200c])",
+      "replacement": "استفاده می‌کند / به کار می‌گیرد",
+      "desc": "Prefer direct CS/SE verbs over literary بهره می‌برد / بهره‌گیری"
+    },
+    {
+      "pattern": "(?<![آ-ی\\u200c])تدوین(?![آ-ی\\u200c])",
+      "replacement": "تعریف / تولید / طراحی",
+      "desc": "Prefer concrete CS/SE verbs over administrative تدوین"
+    },
+    {
+      "pattern": "موازی\\s+سازی",
+      "replacement": "موازی‌سازی",
+      "desc": "Use ZWNJ in موازی‌سازی"
+    },
+    {
+      "pattern": "تانسور\\s+کاندیداها|(?:موازی[\\s\\u200c]+سازی|پردازش\\s+موازی)\\s+تانسوری",
+      "replacement": "ماتریس کاندیداها / پردازش موازی برداری",
+      "desc": "2D candidate matrix evaluated via CPU SIMD uses ماتریس کاندیداها and پردازش موازی برداری, not تانسور/تانسوری"
+    },
+    {
+      "pattern": "پیچیدگی\\s+کاندیداها",
+      "replacement": "تعداد کاندیداها",
+      "desc": "Candidates have count (تعداد کاندیداها), not complexity"
+    },
+    {
+      "pattern": "اثر\\s+انقباضی\\s+مرزهای\\s+فیزیکی",
+      "replacement": "اثر محدودکننده مرزهای فیزیکی",
+      "desc": "Prefer plain CS/SE phrasing اثر محدودکننده over انقباضی"
+    },
+    {
+      "pattern": "شتاب[\\s\\u200c]*دهنده[\\s\\u200c]*های\\s+سنگین",
+      "replacement": "پردازنده‌های گرافیکی (\\lr{GPU})",
+      "desc": "Replace literal heavy accelerators calque with explicit GPU hardware term"
+    },
+    {
+      "pattern": "ابعاد\\s+حساسیت",
+      "replacement": "ابعاد حساس",
+      "desc": "Replace sensitivity dimensions calque with simpler CS/SE ابعاد حساس"
+    },
+    {
+      "pattern": "بعد\\s+حساسیت\\s+برتر",
+      "replacement": "بعد با بیشترین حساسیت",
+      "desc": "Simplify top-m sensitivity dimension calque"
+    },
+    {
+      "pattern": "کران\\s+ثابت\\s+پیشنهادی",
+      "replacement": "کران ثابت روش پیشنهادی",
+      "desc": "Clarify constant bound belongs to the proposed method"
+    },
+    {
+      "pattern": "حول\\s+(?:یک\\s+مخزن|موازنه)",
+      "replacement": "بر پایه",
+      "desc": "Reserve حول for geometric neighborhoods; use بر پایه for non-geometric calques"
+    },
+    {
+      "pattern": "لب[\\s\\u200c]*مرزی",
+      "replacement": "مرزی / نزدیک به مرز",
+      "desc": "Avoid colloquial لب‌مرزی; use CS/SE مرزی or نزدیک به مرز"
+    },
+    {
+      "pattern": "سازوکار[\\s\\u200c]+شکل[\\s\\u200c]*دهی[\\s\\u200c]+تصادفی[\\s\\u200c]+پاداش",
+      "replacement": "روش شکل‌دهی تصادفی پاداش / شکل‌دهی تصادفی پاداش",
+      "desc": "RS-DRL uses روش; reserve سازوکار for PG-ALR and concurrency/stabilization mechanisms"
+    },
+    {
+      "pattern": "(?:60|\\\\$|۶۰)[\\s\\u200c]+حالت[\\s\\u200c]+گسسته",
+      "replacement": "گزینه گسسته / پیکربندی گسسته",
+      "desc": "Do not conflate discrete action/configuration space with state space حالت گسسته"
+    },
+    {
+      "pattern": "برش\\s+داده\\s+می[\\s\\u200c]*شود",
+      "replacement": "به بازه ... محدود می‌شود",
+      "desc": "Avoid literal clipping calque برش داده می‌شود; use محدود می‌شود"
+    },
+    {
+      "pattern": "فاصله\\s+مطمئن(?:\\s+از\\s+مرز)?",
+      "replacement": "فاصله کافی از مرز آستانه / حاشیه اطمینان بالا",
+      "desc": "Avoid مطمئن/اطمینان echo and فاصله مطمئن; use فاصله کافی از مرز آستانه"
+    },
+    {
+      "pattern": "جزء\\s+ریاضی",
+      "replacement": "مؤلفه اصلی",
+      "desc": "Use standard CS/SE مؤلفه اصلی instead of جزء ریاضی"
+    },
+    {
+      "pattern": "بستر(?:های)?\\s+نرم[\\s\\u200c]*افزاری?\\s+و\\s+فیزیکی",
+      "replacement": "سیستم‌های نرم‌افزاری و فیزیکی-سایبری",
+      "desc": "Use سیستم‌های نرم‌افزاری و فیزیکی-سایبری instead of بسترهای نرم‌افزاری و فیزیکی"
+    },
+    {
+      "pattern": "موازنه(?:\\u200c|\\s)*ای?\\s+سنجیده",
+      "replacement": "موازنه‌ای متعادل",
+      "desc": "Use CS/SE موازنه‌ای متعادل instead of literary موازنه‌ای سنجیده"
+    },
+    {
+      "pattern": "مرزهای\\s+بحرانی",
+      "replacement": "مرزهای ایمنی / مرزهای آستانه",
+      "desc": "Avoid rhetorical مرزهای بحرانی; use مرزهای ایمنی or مرزهای آستانه"
+    },
+    {
+      "pattern": "معماری\\s+دوسطحی\\s+پیشرفته",
+      "replacement": "معماری دوسطحی",
+      "desc": "Avoid self-promotional پیشرفته on the proposed two-tier architecture"
+    },
+    {
+      "pattern": "تمهید",
+      "replacement": "طراحی / سازوکار",
+      "desc": "تمهید is literary/administrative; use CS/SE-standard طراحی or سازوکار"
+    },
+    {
+      "pattern": "مسیر[\\s\\u200c]+مستقیم[\\s\\u200c]+تصمیم[\\s\\u200c]*گیری|مسیر[\\s\\u200c]+تصمیم[\\s\\u200c]*گیری[\\s\\u200c]+مستقیم",
+      "replacement": "مسیر تصمیم‌گیری برخط",
+      "desc": "Standardize wordy مسیر مستقیم تصمیم‌گیری / مسیر تصمیم‌گیری مستقیم to مسیر تصمیم‌گیری برخط"
+    },
+    {
+      "pattern": "منجر",
+      "replacement": "می‌انجامد / باعث ... می‌شود / ایجاد می‌کند",
+      "desc": "Replace stiff منجر شدن with simpler direct Persian verbs (می‌انجامد، باعث ... می‌شود، ایجاد می‌کند)"
+    },
+    {
+      "pattern": "پایداری[\\s\\u200c]+بلند[\\s\\u200c]*مدت",
+      "replacement": "عملکرد پایدار در بلندمدت",
+      "desc": "Avoid ambiguous پایداری بلندمدت in soft-QoS contexts; use عملکرد پایدار در بلندمدت"
     }
   ],
   "raw_line_rules": [
@@ -2759,8 +2944,8 @@
     },
     {
       "pattern": "چارچوب\\s+دوسطحی\\s+(?:سیستم\\s+)?پیشرفته\\s*(?:\\\\texorpdfstring\\{\\\\rsdrlplus\\}|\\\\rsdrlplus)",
-      "replacement": "معماری دوسطحی پیشرفته \\rsdrlplus",
-      "desc": "RS-DRL+ is a two-tier architecture (معماری دوسطحی پیشرفته), not a چارچوب or سیستم"
+      "replacement": "معماری دوسطحی \\rsdrlplus",
+      "desc": "RS-DRL+ is a two-tier architecture (معماری دوسطحی), not a چارچوب or سیستم"
     },
     {
       "pattern": "چارچوب[\\u200c\\s]*های\\s+\\\\lr\\{ActivFORMS\\}",
@@ -2789,8 +2974,8 @@
     },
     {
       "pattern": "معماری\\s+پیشرفته\\s*\\\\rsdrlplus",
-      "replacement": "معماری دوسطحی پیشرفته \\rsdrlplus",
-      "desc": "Include دوسطحی in معماری دوسطحی پیشرفته \\rsdrlplus"
+      "replacement": "معماری دوسطحی \\rsdrlplus",
+      "desc": "Include دوسطحی and avoid promotional پیشرفته in معماری دوسطحی \\rsdrlplus"
     },
     {
       "pattern": "خط(?:وط)?[\\s\\u200c]+شناوری",

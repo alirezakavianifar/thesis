@@ -13,3 +13,6 @@
 | **MAPE-K Plan Unit** | **`واحد برنامه‌ریزی`** | ❌ `\bبرنامه[\s\u200c]*ریز\b` | Use واحد برنامه‌ریزی for the MAPE-K Plan architectural unit rather than bare برنامه‌ریز |
 | **List (Catalog / Inventory)** | **`فهرست`** | ❌ `\bلیست\b` | Replace English loanword لیست with standard Persian فهرست |
 | **Problem (Orthography)** | **`مسئله`** | ❌ `\bمساله\b` | Enforce hamza orthography مسئله over مساله |
+| **Parallelization (ZWNJ)** | **`موازی‌سازی`** | ❌ `موازی\s+سازی` | Use ZWNJ in موازی‌سازی |
+| **Online Decision Path** | **`مسیر تصمیم‌گیری برخط`** | ❌ `مسیر[\s\u200c]+مستقیم[\s\u200c]+تصمیم[\s\u200c]*گیری|مسیر[\s\u200c]+تصمیم[\s\u200c]*گیری[\s\u200c]+مستقیم` | Standardize wordy مسیر مستقیم تصمیم‌گیری / مسیر تصمیم‌گیری مستقیم to مسیر تصمیم‌گیری برخط |
+| **Long-Term Steady-State Performance** | **`عملکرد پایدار در بلندمدت`** | ❌ `پایداری[\s\u200c]+بلند[\s\u200c]*مدت` | Avoid ambiguous پایداری بلندمدت in soft-QoS contexts; use عملکرد پایدار در بلندمدت |

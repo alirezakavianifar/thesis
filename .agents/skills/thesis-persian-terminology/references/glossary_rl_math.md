@@ -13,3 +13,8 @@
 | **Relative Deficit & Scale Factor** | **`ضریب مقیاس انحراف نسبی / انحراف نسبی`** | ❌ `(?:ضریب[\s\u200c]+مقیاس[\s\u200c]+(?:خطای[\s\u200c]+)?کسری|خطای[\s\u200c]+کسری|انحراف[\s\u200c]+کسری)` | Use انحراف نسبی instead of کسری/خطای کسری for constraint deficit to avoid collision with surrogate error |
 | **Power Factor** | **`ضریب توانی / جمله توانی`** | ❌ `عبارت[\s\u200c]+توان[\s\u200c]*دار` | Replace literal power-term calque عبارت توان‌دار with standard Persian ضریب توانی / جمله توانی |
 | **Zero Statistical Bias (McNemar)** | **`بدون سوگیری آماری`** | ❌ `شکاف[\s\u200c]+حاشیه[\u200c ]*ای[\s\u200c]+صفر` | Replace opaque McNemar marginal-gap calque شکاف حاشیه‌ای صفر with بدون سوگیری آماری |
+| **Reweighting** | **`وزن‌دهی مجدد`** | ❌ `بازوزن[\u200c\s]*دهی` | Avoid literal re- prefix calque بازوزن‌دهی for reweighting |
+| **Action-Value Function (Q)** | **`مقادیر \\$ / ارزش عمل`** | ❌ `مطلوبیت[\s\u200c]+عمل-حالت|ارزش[\s\u200c]+عمل-حالت` | Avoid conflating Q-value with مطلوبیت or using inverted عمل-حالت; use مقادیر Q or ارزش عمل |
+| **Vectorized Candidate Matrix (SIMD)** | **`ماتریس کاندیداها / پردازش موازی برداری`** | ❌ `تانسور\s+کاندیداها|(?:موازی[\s\u200c]+سازی|پردازش\s+موازی)\s+تانسوری` | 2D candidate matrix evaluated via CPU SIMD uses ماتریس کاندیداها and پردازش موازی برداری, not تانسور/تانسوری |
+| **Candidate Count** | **`تعداد کاندیداها`** | ❌ `پیچیدگی\s+کاندیداها` | Candidates have count (تعداد کاندیداها), not complexity |
+| **GPUs vs Heavy Accelerators** | **`پردازنده‌های گرافیکی (\lr{GPU})`** | ❌ `شتاب[\s\u200c]*دهنده[\s\u200c]*های\s+سنگین` | Replace literal heavy accelerators calque with explicit GPU hardware term |
