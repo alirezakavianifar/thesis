@@ -32,3 +32,4 @@
 | **Methodology** | **`روش / روش پیشنهادی`** | ❌ `متدولوژی` | Use simple CS/SE روش instead of loanword متدولوژی |
 | **Decentralized** | **`غیرمتمرکز`** | ❌ `نامتمرکز` | Standardize Decentralized to غیرمتمرکز |
 | **Uncertainty Conditions** | **`شرایط عدم قطعیت`** | ❌ `محیط‌های عدم قطعیت` | Use standard 'شرایط عدم قطعیت' instead of Ezafe calque 'محیط‌های عدم قطعیت'. |
+| **Slotted Network Structure (TDMA)** | **`تقسیم زمانی (در TDMA) یا مبتنی بر شیارهای زمانی`** | ❌ `شیاربندی[\s\u200c]*شده` | Heavy passive-participle calque شیاربندی‌شده for slotted; use ساختار تقسیم زمانی شبکه (TDMA) or شیارهای زمانی |

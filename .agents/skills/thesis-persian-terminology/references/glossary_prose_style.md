@@ -44,3 +44,8 @@
 | **Clean separation of concerns** | **`جداسازی شفاف`** | ❌ `تفکیک تمیز` | Avoid literal calque of 'clean separation'; use SE-standard 'جداسازی شفاف'. |
 | **Finally / Ultimately** | **`در نهایت`** | ❌ `نهایتاً` | Prefer simpler CS/SE-standard 'در نهایت' over literary 'نهایتاً'. |
 | **High-frequency (noise)** | **`بسامد بالا`** | ❌ `بسامدبالا` | Use standard spaced orthography 'بسامد بالا' instead of joined 'بسامدبالا'. |
+| **Formal Statement** | **`به صورت صوری`** | ❌ `بیان[\s\u200c]+صوری[\s\u200c]+ریاضی` | Eliminate pleonastic صوری ریاضی; use concise به صورت صوری |
+| **Literary Metaphor (در دل)** | **`در یک محیط / در`** | ❌ `(?<![\w\u200c])در\s+دل(?![\w\u200c])` | Avoid literary metaphor در دل in technical CS/SE prose |
+| **Domain Independence Phrasing (استقلال از دامنه در ...)** | **`استقلال از دامنه در ...`** | ❌ `استقلال\s+(?:از\s+دامنه\s+(?:راهکار|الگو|معماری)|راهکارهای\s+پیشنهادی\s+از\s+دامنه)` | Avoid splitting استقلال ... از دامنه or attaching Ezafe directly to دامنه |
+| **Diagram / Figure Reference** | **`شکل / نمودار`** | ❌ `نمودار[\s\u200c]+مفهومی` | Avoid stiff/redundant نمودار مفهومی in figure references and captions |
+| **Derivation Verb (Calque)** | **`به دست می‌آیند / استخراج می‌شوند`** | ❌ `مشتق[\s\u200c]+می[\s\u200c]*(?:شوند|شود|شده)` | Eliminate literal English calque of 'are derived from' outside calculus |

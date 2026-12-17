@@ -31,3 +31,11 @@
 | **Mission Replay Buffer (بافر بازپخش مأموریت)** | **`بافر بازپخش / داده‌های ثبت‌شده`** | ❌ `سوابق\s+بازپخش` | Avoid hybrid calque سوابق بازپخش; use بافر بازپخش (Replay Buffer) or داده‌های ثبت‌شده (traces) |
 | **Discount Factor (ضریب تنزیل)** | **`ضریب تنزیل`** | ❌ `نرخ\s+تنزیل` | In RL/MDP, gamma is Discount Factor (ضریب تنزیل), not financial discount rate (نرخ تنزیل) |
 | **Theory** | **`نظریه`** | ❌ `تئوری` | Use نظریه یادگیری تقویتی instead of loanword تئوری |
+| **Conventional RL Exploration** | **`روش‌های کاوش رایج / کاوش تصادفی رایج`** | ❌ `کاوشگری[\s\u200c]+سنتی` | Avoid non-RL کاوشگری and banned سنتی; use standard CS/RL phrasing |
+| **Weight Stabilization** | **`تثبیت`** | ❌ `تثبیت[\s\u200c]+و[\s\u200c]+انجماد` | Eliminate synonym-pair pleonasm and literal freezing metaphor |
+| **Experience Replay Buffer** | **`بافر بازپخش تجربیات`** | ❌ `لایه[\s\u200c]+بازپخش[\s\u200c]+تجربیات` | Use standard بافر بازپخش تجربیات instead of لایه بازپخش تجربیات |
+| **State Transition Probability** | **`احتمال انتقال حالت / تابع احتمال انتقال حالت`** | ❌ `پویایی[\s\u200c]+احتمالی[\s\u200c]+انتقال[\s\u200c]+حالت` | Replace 4-word Ezafe stack with simple CS/RL phrasing |
+| **Temporal Difference (TD)** | **`تفاضل زمانی`** | ❌ `تفاوت\s+زمانی` | Standardize Temporal Difference (TD) as تفاضل زمانی across all chapters |
+| **Current Policy (On-Policy RL)** | **`سیاست جاری`** | ❌ `بدنه\s+سیاست` | Avoid non-standard RL metaphor بدنه سیاست; use سیاست جاری |
+| **Stabilization Mechanisms** | **`سازوکارهای پایدارسازی پیچیده‌تر`** | ❌ `سازوکارهای\s+پایدارسازی\s+(?:بسیار\s+)?سنگین[\u200c\s]*تر` | Avoid literal English calque سنگین‌تر (heavier) for stabilization mechanisms; use پیچیده‌تر |
+| **Discrete Action Space (DARTSim)** | **`فضای عمل گسسته`** | ❌ `فضای[\s\u200c]+عمل[\s\u200c]+ترکیبی` | Avoid hybrid continuous-discrete ambiguity for discrete DARTSim actions |

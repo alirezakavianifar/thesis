@@ -1307,8 +1307,8 @@
     },
     {
       "pattern": "(?:پژوهش|کارهای)[\\s\\u200c]+کلاسیک",
-      "replacement": "پژوهش بنیادین / پژوهش‌های پیشگامانه",
-      "desc": "Avoid English calque کلاسیک for modern RL papers; use بنیادین / پیشگامانه"
+      "replacement": "پژوهش بنیادین / پژوهش اولیه",
+      "desc": "Avoid English calque کلاسیک for modern RL papers; use بنیادین / اولیه"
     },
     {
       "pattern": "موقعیت[\\s\\u200c]*دهی(?:[\\s\\u200c]+علمی)?",
@@ -1377,7 +1377,7 @@
     },
     {
       "pattern": "مشخصات[\\s\\u200c]+(?:12|۱۲)[\\s\\u200c]+قیدی",
-      "replacement": "نسخه حلقه‌بسته \\lr{SEAMS} با ۱۲ قید قابلیت اعتماد",
+      "replacement": "شبیه‌ساز \\lr{DARTSim} با ۱۲ قید قابلیت اعتماد",
       "desc": "Unpack cramped synthetic adjective مشخصات ۱۲ قیدی"
     },
     {
@@ -3174,6 +3174,156 @@
       "pattern": "مشاهده[\\u200c\\s]*پذیری\\s+ناقص",
       "replacement": "مشاهده‌پذیری جزئی",
       "desc": "Standardize POMDP Partial Observability on مشاهده‌پذیری جزئی"
+    },
+    {
+      "pattern": "کاوشگری[\\s\\u200c]+سنتی",
+      "replacement": "روش‌های کاوش رایج / کاوش تصادفی رایج",
+      "desc": "Avoid non-RL کاوشگری and banned سنتی; use standard CS/RL phrasing"
+    },
+    {
+      "pattern": "تثبیت[\\s\\u200c]+و[\\s\\u200c]+انجماد",
+      "replacement": "تثبیت",
+      "desc": "Eliminate synonym-pair pleonasm and literal freezing metaphor"
+    },
+    {
+      "pattern": "بیان[\\s\\u200c]+صوری[\\s\\u200c]+ریاضی",
+      "replacement": "به صورت صوری",
+      "desc": "Eliminate pleonastic صوری ریاضی; use concise به صورت صوری"
+    },
+    {
+      "pattern": "لایه[\\s\\u200c]+بازپخش[\\s\\u200c]+تجربیات",
+      "replacement": "بافر بازپخش تجربیات",
+      "desc": "Use standard بافر بازپخش تجربیات instead of لایه بازپخش تجربیات"
+    },
+    {
+      "pattern": "پویایی[\\s\\u200c]+احتمالی[\\s\\u200c]+انتقال[\\s\\u200c]+حالت",
+      "replacement": "احتمال انتقال حالت / تابع احتمال انتقال حالت",
+      "desc": "Replace 4-word Ezafe stack with simple CS/RL phrasing"
+    },
+    {
+      "pattern": "تفاوت\\s+زمانی",
+      "replacement": "تفاضل زمانی",
+      "desc": "Standardize Temporal Difference (TD) as تفاضل زمانی across all chapters"
+    },
+    {
+      "pattern": "بدنه\\s+سیاست",
+      "replacement": "سیاست جاری",
+      "desc": "Avoid non-standard RL metaphor بدنه سیاست; use سیاست جاری"
+    },
+    {
+      "pattern": "سازوکارهای\\s+پایدارسازی\\s+(?:بسیار\\s+)?سنگین[\\u200c\\s]*تر",
+      "replacement": "سازوکارهای پایدارسازی پیچیده‌تر",
+      "desc": "Avoid literal English calque سنگین‌تر (heavier) for stabilization mechanisms; use پیچیده‌تر"
+    },
+    {
+      "pattern": "(?<![آ-ی\\u200c])استماع(?![آ-ی\\u200c])",
+      "replacement": "گوش‌دادن فعال",
+      "desc": "Replace literary استماع with standard CS/SE گوش‌دادن فعال"
+    },
+    {
+      "pattern": "حالت[\\s\\u200c]+گیرندگی",
+      "replacement": "حالت دریافت",
+      "desc": "Unify rx state naming as حالت دریافت instead of حالت گیرندگی"
+    },
+    {
+      "pattern": "گوش\\s+دادن",
+      "replacement": "گوش‌دادن",
+      "desc": "Enforce ZWNJ in compound verb گوش‌دادن"
+    },
+    {
+      "pattern": "شیاربندی[\\s\\u200c]*شده",
+      "replacement": "تقسیم زمانی (در TDMA) یا مبتنی بر شیارهای زمانی",
+      "desc": "Heavy passive-participle calque شیاربندی‌شده for slotted; use ساختار تقسیم زمانی شبکه (TDMA) or شیارهای زمانی"
+    },
+    {
+      "pattern": "محیط[\\s\\u200c]+شبیه[\\s\\u200c]*سازی[\\s\\u200c]+دلخواه",
+      "replacement": "شبیه‌ساز غیرمرجع",
+      "desc": "Avoid literal calque محیط شبیه‌سازی دلخواه for arbitrary simulation environment; use شبیه‌ساز غیرمرجع"
+    },
+    {
+      "pattern": "(?<![\\w\\u200c])در\\s+دل(?![\\w\\u200c])",
+      "replacement": "در یک محیط / در",
+      "desc": "Avoid literary metaphor در دل in technical CS/SE prose"
+    },
+    {
+      "pattern": "استقلال\\s+(?:از\\s+دامنه\\s+(?:راهکار|الگو|معماری)|راهکارهای\\s+پیشنهادی\\s+از\\s+دامنه)",
+      "replacement": "استقلال از دامنه در ...",
+      "desc": "Avoid splitting استقلال ... از دامنه or attaching Ezafe directly to دامنه"
+    },
+    {
+      "pattern": "محیط[\\s\\u200c]+شبیه[\\s\\u200c]*سازی[\\s\\u200c]+م[اأ]موریت",
+      "replacement": "شبیه‌ساز \\lr{DARTSim}",
+      "desc": "Avoid wordy محیط شبیه‌سازی مأموریت; use شبیه‌ساز \\lr{DARTSim} or شبیه‌سازی پرواز"
+    },
+    {
+      "pattern": "فضای[\\s\\u200c]+عمل[\\s\\u200c]+ترکیبی",
+      "replacement": "فضای عمل گسسته",
+      "desc": "Avoid hybrid continuous-discrete ambiguity for discrete DARTSim actions"
+    },
+    {
+      "pattern": "نمودار[\\s\\u200c]+مفهومی",
+      "replacement": "شکل / نمودار",
+      "desc": "Avoid stiff/redundant نمودار مفهومی in figure references and captions"
+    },
+    {
+      "pattern": "الگوی[\\s\\u200c]+پارامتری[\\s\\u200c]+تعریف[\\s\\u200c]+الزامات",
+      "replacement": "الگوی پارامتری الزامات",
+      "desc": "Break 3-Ezafe noun stack in parametric requirement patterns"
+    },
+    {
+      "pattern": "مشتق[\\s\\u200c]+می[\\s\\u200c]*(?:شوند|شود|شده)",
+      "replacement": "به دست می‌آیند / استخراج می‌شوند",
+      "desc": "Eliminate literal English calque of 'are derived from' outside calculus"
+    },
+    {
+      "pattern": "طیف\\s+دشواری\\s+سناریوها",
+      "replacement": "سطوح دشواری سناریوها",
+      "desc": "Use simpler SE-standard سطوح دشواری سناریوها over Ezafe-heavy طیف دشواری سناریوها"
+    },
+    {
+      "pattern": "بین[\\s\\u200c]*فرایندی",
+      "replacement": "بین‌فرآیندی",
+      "desc": "Enforce ZWNJ and hamza in بین‌فرآیندی"
+    },
+    {
+      "pattern": "\\bمحسوس[ی‌]?\\b",
+      "replacement": "(omit or use سریع‌تر / مشخص)",
+      "desc": "Avoid vague subjective modifier محسوس / به‌طور محسوسی"
+    },
+    {
+      "pattern": "ساختاریافته\\u200c?ی\\b",
+      "replacement": "ساختاریافته",
+      "desc": "Remove archaic extra ی in ساختاریافته‌ی"
+    },
+    {
+      "pattern": "ابزارهای[\\s\\u200c]+ریاضی",
+      "replacement": "مدل‌ها و روش‌های ریاضی",
+      "desc": "Avoid calqued ابزارهای ریاضی for MDP/POMDP and search methods"
+    },
+    {
+      "pattern": "یک[\\s\\u200c]+پله[\\s\\u200c]+گسسته",
+      "replacement": "یک گام",
+      "desc": "Avoid redundant پله گسسته in 1-step neighborhood definitions"
+    },
+    {
+      "pattern": "(?:[۰-۹]+|\\$?[0-9]+\\$?)[\\s\\u200c]+(?:اقدام|پیکربندی|سطح|گزینه)(?:[\\s\\u200c]+(?:تاکتیکی|ترکیبی|وفقی|پروازی|ارتفاع))*[\\s\\u200c]+گسسته",
+      "replacement": "حذف «گسسته» زائد کنار شمارش صریح",
+      "desc": "Omit redundant گسسته immediately after explicit integer counts"
+    },
+    {
+      "pattern": "پیشگامانه",
+      "replacement": "پژوهش اولیه / پژوهش بنیادین",
+      "desc": "Avoid literary/pleonastic پیشگامانه; use پژوهش اولیه or پژوهش بنیادین"
+    },
+    {
+      "pattern": "تداخلات",
+      "replacement": "تداخل رادیویی / نوسانات تداخل",
+      "desc": "Avoid Arabic plural تداخلات; use تداخل or نوسانات تداخل"
+    },
+    {
+      "pattern": "انطباق[\\s\\u200c]+پویای[\\s\\u200c]+نرم[\\s\\u200c]*افزارها",
+      "replacement": "انطباق پویای سیستم‌های نرم‌افزاری",
+      "desc": "Standardize CS/SE phrasing over plural نرم‌افزارها"
     }
   ],
   "raw_line_rules": [
@@ -3581,6 +3731,66 @@
       "pattern": "پدیدار\\s+می[\\s\\u200c]*شود|اطلاق\\s+می[\\s\\u200c]*شود",
       "replacement": "رخ می‌دهد / گفته می‌شود",
       "desc": "Use simple CS/SE verbs رخ می‌دهد and گفته می‌شود over literary پدیدار می‌شود and اطلاق می‌شود"
+    },
+    {
+      "pattern": "(?:محیط\\s+شبیه‌سازی|فرمول‌بندی|مدل(?:\\s+اصلی)?|نسخه|مشخصات\\s+مرجع)[^.\\n]{0,20}\\\\lr\\{SEAMS\\}",
+      "replacement": "\\lr{DARTSim}",
+      "desc": "SEAMS is a conference venue, not a simulator/model name; use \\lr{DARTSim} for closed-loop simulator/model/formulation"
+    },
+    {
+      "pattern": "(?:محیط‌های|فیزیک\\s+پرواز)\\s+حلقه‌بسته",
+      "replacement": "فیزیک پرواز / شبیه‌ساز \\lr{DARTSim}",
+      "desc": "Avoid attaching حلقه‌بسته to environments or physics; use حلقه‌بسته for flight/simulation (پروازهای حلقه‌بسته / شبیه‌سازی حلقه‌بسته)"
+    },
+    {
+      "pattern": "شبیه‌ساز\\s+حلقه‌بسته",
+      "replacement": "شبیه‌ساز \\lr{DARTSim} / پروازهای حلقه‌بسته",
+      "desc": "Use شبیه‌ساز \\lr{DARTSim} for the simulator itself; reserve حلقه‌بسته for closed-loop flights or simulation (پروازهای حلقه‌بسته / شبیه‌سازی حلقه‌بسته)"
+    },
+    {
+      "pattern": "تحت[\\s\\u200c]+عدم[\\s\\u200c]+قطعیت",
+      "replacement": "در شرایط عدم قطعیت",
+      "desc": "Avoid literal English calque تحت عدم قطعیت (under uncertainty); use در شرایط عدم قطعیت"
+    },
+    {
+      "pattern": "فرمول‌بندی[\\s\\u200c]+(?:پایه[\\s\\u200c]+غیربرخط|غیربرخط[\\s\\u200c]+پایه)",
+      "replacement": "مجموعه داده‌های غیربرخط",
+      "desc": "Unify and simplify dense Ezafe stack فرمول‌بندی پایه غیربرخط / غیربرخط پایه to مجموعه داده‌های غیربرخط"
+    },
+    {
+      "pattern": "(?<![\\w\\u200c])چند[\\u200c]?م[\\u064f]?د(?:ی|ها)?(?=[\\s\\)\\.,،؛:]|$)",
+      "replacement": "دارای قله‌های محلی متعدد (حذف چندمُد)",
+      "desc": "Omit redundant/obscure چندمُد when preceded by قله‌های محلی متعدد (or use چندقله‌ای if needed)"
+    },
+    {
+      "pattern": "منجمد[\\s\\u200c]+شده",
+      "replacement": "در یک سیاست ... ثابت باقی می‌ماند",
+      "desc": "Avoid literal English calque منجمد شده on policies; use در یک سیاست انطباق ثابت باقی می‌ماند"
+    },
+    {
+      "pattern": "ترکیب[\\s\\u200c]+بهین(?:ه|ه‌ی)[\\s\\u200c]+کاوش",
+      "replacement": "ایجاد توازن میان کاوش و بهره‌برداری",
+      "desc": "RL balances (توازن میان) exploration and exploitation rather than mixing them, and avoid archaic بهینه‌ی"
+    },
+    {
+      "pattern": "تغییرات[\\s\\u200c]+تداخل[\\s\\u200c]+محیطی",
+      "replacement": "نوسانات تداخل رادیویی",
+      "desc": "In wireless/IoT contexts (e.g., DeltaIoT), use standard نوسانات تداخل رادیویی over تغییرات تداخل محیطی"
+    },
+    {
+      "pattern": "موازنه[\\u200c]*ای?\\s+دشوار\\s+و\\s+ناپایدار",
+      "replacement": "موازنه‌ای دشوار میان ... و حفظ پایداری عملکرد",
+      "desc": "Avoid mixed metaphor دچار موازنه‌ای ... ناپایدار"
+    },
+    {
+      "pattern": "اهداف\\s+پایداری\\s+خود\\s+منحرف",
+      "replacement": "نتواند پایداری خود را حفظ کند",
+      "desc": "Avoid literal English calque deviate from its stability goals"
+    },
+    {
+      "pattern": "پاسخ\\s+انطباق\\s+پس\\s+از",
+      "replacement": "تصمیم انطباق پس از ... آماده شود",
+      "desc": "Avoid stiff passive calque پاسخ انطباق ... به دست آید"
     }
   ]
 }

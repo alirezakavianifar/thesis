@@ -13,3 +13,9 @@
 | **Parameter Physical Bounds** | **`رسیدن پارامترها به مرزهای فیزیکی خود`** | ❌ `اشباع مرزهای فیزیکی` | Boundaries do not saturate; parameters reach their physical bounds |
 | **Physical Bounds Limiting Effect** | **`اثر محدودکننده مرزهای فیزیکی`** | ❌ `اثر\s+انقباضی\s+مرزهای\s+فیزیکی` | Prefer plain CS/SE phrasing اثر محدودکننده over انقباضی |
 | **Costly Physical Simulation** | **`شبیه‌سازی پرهزینه فیزیکی`** | ❌ `شبیه‌سازی\s+سنگین\s+فیزیکی` | Avoid literal English calque سنگین (heavy) in physical simulation; use پرهزینه |
+| **Active Listening State (DeltaIoT)** | **`گوش‌دادن فعال`** | ❌ `(?<![آ-ی\u200c])استماع(?![آ-ی\u200c])` | Replace literary استماع with standard CS/SE گوش‌دادن فعال |
+| **Non-Reference Simulator (شبیه‌ساز غیرمرجع)** | **`شبیه‌ساز غیرمرجع`** | ❌ `محیط[\s\u200c]+شبیه[\s\u200c]*سازی[\s\u200c]+دلخواه` | Avoid literal calque محیط شبیه‌سازی دلخواه for arbitrary simulation environment; use شبیه‌ساز غیرمرجع |
+| **DARTSim Simulator Naming** | **`شبیه‌ساز \lr{DARTSim}`** | ❌ `محیط[\s\u200c]+شبیه[\s\u200c]*سازی[\s\u200c]+م[اأ]موریت` | Avoid wordy محیط شبیه‌سازی مأموریت; use شبیه‌ساز \lr{DARTSim} or شبیه‌سازی پرواز |
+| **SEAMS vs DARTSim Disambiguation** | **`\lr{DARTSim}`** | ❌ `(?:محیط\s+شبیه‌سازی|فرمول‌بندی|مدل(?:\s+اصلی)?|نسخه|مشخصات\s+مرجع)[^.\n]{0,20}\\lr\{SEAMS\}` | SEAMS is a conference venue, not a simulator/model name; use \lr{DARTSim} for closed-loop simulator/model/formulation |
+| **Closed-Loop Collocations (حلقه‌بسته)** | **`فیزیک پرواز / شبیه‌ساز \lr{DARTSim} / پروازهای حلقه‌بسته`** | ❌ `(?:محیط‌های|فیزیک\s+پرواز|شبیه‌ساز)\s+حلقه‌بسته` | Avoid attaching حلقه‌بسته to environments, physics, or the simulator software; use حلقه‌بسته for flight/simulation (`پروازهای حلقه‌بسته` / `شبیه‌سازی حلقه‌بسته`). |
+| **Parametric Requirement Patterns** | **`الگوی پارامتری الزامات`** | ❌ `الگوی[\s\u200c]+پارامتری[\s\u200c]+تعریف[\s\u200c]+الزامات` | Break 3-Ezafe noun stack in parametric requirement patterns |
