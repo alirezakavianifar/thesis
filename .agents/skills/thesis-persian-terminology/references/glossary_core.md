@@ -31,3 +31,4 @@
 | **MAPE-K Control Loop** | **`حلقه کنترلی / چرخه انطباق`** | ❌ `حلقه مرجع` | Use حلقه کنترلی MAPE-K instead of حلقه مرجع |
 | **Methodology** | **`روش / روش پیشنهادی`** | ❌ `متدولوژی` | Use simple CS/SE روش instead of loanword متدولوژی |
 | **Decentralized** | **`غیرمتمرکز`** | ❌ `نامتمرکز` | Standardize Decentralized to غیرمتمرکز |
+| **Uncertainty Conditions** | **`شرایط عدم قطعیت`** | ❌ `محیط‌های عدم قطعیت` | Use standard 'شرایط عدم قطعیت' instead of Ezafe calque 'محیط‌های عدم قطعیت'. |

@@ -3049,6 +3049,131 @@
       "pattern": "تئوری",
       "replacement": "نظریه",
       "desc": "Use نظریه یادگیری تقویتی instead of loanword تئوری"
+    },
+    {
+      "pattern": "آسیب[‌ ]?شناسی",
+      "replacement": "تحلیل علل شکست",
+      "desc": "Use CS/SE 'تحلیل علل شکست' instead of medical metaphor 'آسیب‌شناسی'."
+    },
+    {
+      "pattern": "محیط‌های عدم قطعیت",
+      "replacement": "شرایط عدم قطعیت",
+      "desc": "Use standard 'شرایط عدم قطعیت' instead of Ezafe calque 'محیط‌های عدم قطعیت'."
+    },
+    {
+      "pattern": "محدوده فوق",
+      "replacement": "این محدوده",
+      "desc": "Avoid positional 'فوق'; use 'خارج از این محدوده' or explicit reference."
+    },
+    {
+      "pattern": "ارائه تفصیلی",
+      "replacement": "تشریح",
+      "desc": "Use direct active 'تشریح می‌کند' instead of bureaucratic 'به ارائه تفصیلی ... می‌پردازد'."
+    },
+    {
+      "pattern": "\\\\bتحدید\\\\b",
+      "replacement": "محدود کردن",
+      "desc": "Avoid literary/legalistic تحدید; use simple CS/SE محدود کردن"
+    },
+    {
+      "pattern": "مقاله[\\\\s\\\\u200c]+پژوهشی[\\\\s\\\\u200c]+اصیل",
+      "replacement": "مقاله پژوهشی",
+      "desc": "Avoid calqued اصیل in مقاله پژوهشی اصیل"
+    },
+    {
+      "pattern": "مجله[\\\\s\\\\u200c]+معتبر[\\\\s\\\\u200c]+بین[\\\\s\\\\u200c]*المللی",
+      "replacement": "مجله بین‌المللی",
+      "desc": "Avoid self-promotional معتبر before journal name"
+    },
+    {
+      "pattern": "آزمون[\\\\u200c\\\\s]*های[\\\\s\\\\u200c]+معناداری[\\\\s\\\\u200c]+آماری",
+      "replacement": "آزمون‌های فرضیه آماری / آزمون‌های آماری",
+      "desc": "Avoid calqued آزمون‌های معناداری آماری; preserve معناداری آماری for alpha/significance"
+    },
+    {
+      "pattern": "تهدیدات\\s+اعتباری",
+      "replacement": "تهدیدات اعتبار",
+      "desc": "Threats to Validity is تهدیدات اعتبار (not اعتباری, which means credit)"
+    },
+    {
+      "pattern": "یادگیری\\s+(?:مداوم|پیوسته)\\s+مادام[\\u200c\\s]*العمر",
+      "replacement": "یادگیری مادام‌العمر",
+      "desc": "Avoid pleonastic مداوم/پیوسته before مادام‌العمر for Lifelong Learning"
+    },
+    {
+      "pattern": "فضا(?:ی|های)\\s+اقدام(?:ات)?",
+      "replacement": "فضای عمل / فضاهای عمل",
+      "desc": "Unify Action Space terminology on فضای عمل across all chapters"
+    },
+    {
+      "pattern": "منقضی(?:\\s+می\\u200cشوند|\\s*شده)?\\b",
+      "replacement": "اعتبار خود را از دست می‌دهند / تصمیمات دیرهنگام و نامعتبر",
+      "desc": "Avoid legalistic calque منقضی for outdated assumptions or stale decisions"
+    },
+    {
+      "pattern": "میکرو\\s+سرویس",
+      "replacement": "میکروسرویس",
+      "desc": "Enforce joined میکروسرویس (never spaced میکرو سرویس)"
+    },
+    {
+      "pattern": "غیر\\s+خود\\s*وفق|غیرخود\\s+وفق",
+      "replacement": "غیرخودوفق",
+      "desc": "Enforce joined غیرخودوفق"
+    },
+    {
+      "pattern": "الزامات\\s+قابلیت\\s+اعتماد\\s+چندگانه",
+      "replacement": "الزامات چندگانه قابلیت اعتماد",
+      "desc": "Fix misplaced modifier چندگانه"
+    },
+    {
+      "pattern": "واقعیت\\u200cهای\\s+جاری",
+      "replacement": "شرایط واقعی زمان اجرا",
+      "desc": "Avoid literal calque واقعیت‌های جاری"
+    },
+    {
+      "pattern": "دینامیک\\s+فیزیکی\\s+واقعی",
+      "replacement": "دینامیک فیزیکی",
+      "desc": "Simplify دینامیک فیزیکی واقعی to avoid واقعیت ... واقعی echo"
+    },
+    {
+      "pattern": "تفکیک تمیز",
+      "replacement": "جداسازی شفاف",
+      "desc": "Avoid literal calque of 'clean separation'; use SE-standard 'جداسازی شفاف'."
+    },
+    {
+      "pattern": "نهایتاً",
+      "replacement": "در نهایت",
+      "desc": "Prefer simpler CS/SE-standard 'در نهایت' over literary 'نهایتاً'."
+    },
+    {
+      "pattern": "بسامدبالا",
+      "replacement": "بسامد بالا",
+      "desc": "Use standard spaced orthography 'بسامد بالا' instead of joined 'بسامدبالا'."
+    },
+    {
+      "pattern": "ناگزیر(?:ند)?",
+      "replacement": "باید / باعث می‌شود",
+      "desc": "Replace literary ناگزیر/ناگزیرند with simpler CS/SE باید or باعث می‌شود"
+    },
+    {
+      "pattern": "سرچشمه\\s+می[\\u200c\\s]*گیرد",
+      "replacement": "ناشی می‌شود / ایجاد می‌شود",
+      "desc": "Replace literary سرچشمه می‌گیرد with CS/SE ناشی می‌شود or ایجاد می‌شود"
+    },
+    {
+      "pattern": "شبیه[\\u200c\\s]*سازی(?:[\\u200c\\s]*های)?\\s+آماری\\s+مونت[\\u200c\\s]*کارلو",
+      "replacement": "شبیه‌سازی مونت‌کارلو / شبیه‌سازی‌های مونت‌کارلو",
+      "desc": "Eliminate redundant آماری in شبیه‌سازی مونت‌کارلو"
+    },
+    {
+      "pattern": "تصمیم[\\u200c\\s]*گیری\\s+ترتیبی",
+      "replacement": "تصمیم‌گیری متوالی",
+      "desc": "Harmonize Sequential Decision-Making on تصمیم‌گیری متوالی"
+    },
+    {
+      "pattern": "مشاهده[\\u200c\\s]*پذیری\\s+ناقص",
+      "replacement": "مشاهده‌پذیری جزئی",
+      "desc": "Standardize POMDP Partial Observability on مشاهده‌پذیری جزئی"
     }
   ],
   "raw_line_rules": [
@@ -3426,6 +3551,36 @@
       "pattern": "معادله[\\s~\\u200c]*\\\\ref\\{eq:(?:chernoff_bound|chernoff_eval_bound|recoverability_margin|utility_incentive|norm_conf_buffer|shap_projection|margin_gate|xai_neighborhood|alr_selection|app_invariant3_formal|subsumption_limit|complexity_bound|tensor_eval_bound|compliance_vector|rsdrl_mult_reward|dqn_loss_rsdrlplus|pctl_query|smc_acceptance_rule|r_smc_conjunction|bernoulli_shaping|shaped_bellman_target|delta_def_formula|guided_prob|dynamic_ropt|r_safe_cm|r_cm_reshaped|deltaiot_pdr|deltaiot_E_total|deltaiot_E_node|P_total|P_loss_path|L_total|deltaiot_state_space|deltaiot_action_space|deltaiot_reward_energy|deltaiot_reward_tt|optimal_policy_obj|cartesian_action_space|opt_min_energy|pure_inference_argmax|wilcoxon_stat|vargha_delaney_a12|mcnemar_test|app_state_vector_12d)\\}",
       "replacement": "رابطه / نامساوی \\ref{...}",
       "desc": "Do not use معادله for defining formulas, set definitions, selection rules, equivalences, or inequalities"
+    },
+    {
+      "pattern": "ایمنی\\\\s+بخش|زیر\\\\s+فضای|بین\\\\s+المللی|چند\\\\s+وجهی",
+      "replacement": "ایمنی‌بخش / زیرفضای / بین‌المللی / چندوجهی",
+      "desc": "Enforce ZWNJ in ایمنی‌بخش, زیرفضای, بین‌المللی, چندوجهی"
+    },
+    {
+      "pattern": "صفوف\\b|اوزان\\b",
+      "replacement": "صف‌ها / وزن‌ها",
+      "desc": "Prefer standard Persian plurals صف‌ها and وزن‌ها over Arabic broken plurals صفوف and اوزان"
+    },
+    {
+      "pattern": "ذینفعان\\b",
+      "replacement": "ذی‌نفعان",
+      "desc": "Enforce ZWNJ in ذی‌نفعان"
+    },
+    {
+      "pattern": "روش[\\s\\u200c]+شناسی(?:\\u200c?های)?",
+      "replacement": "روش / روش‌های",
+      "desc": "Use standard CS/SE روش over calqued روش‌شناسی"
+    },
+    {
+      "pattern": "دچار\\s+شکست\\s+می[\\s\\u200c]*شوند",
+      "replacement": "شکست می‌خورند / کارایی خود را از دست می‌دهند",
+      "desc": "Avoid wordy calque دچار شکست می‌شوند"
+    },
+    {
+      "pattern": "پدیدار\\s+می[\\s\\u200c]*شود|اطلاق\\s+می[\\s\\u200c]*شود",
+      "replacement": "رخ می‌دهد / گفته می‌شود",
+      "desc": "Use simple CS/SE verbs رخ می‌دهد and گفته می‌شود over literary پدیدار می‌شود and اطلاق می‌شود"
     }
   ]
 }

@@ -36,3 +36,11 @@
 | **بررسی/تحلیل انتقادی** | **`به‌شکل انتقادی / بررسی انتقادی`** | ❌ `نقادانه` | Use CS/SE standard بررسی/تحلیل انتقادی instead of literary نقادانه |
 | **شکاف پژوهشی اصلی** | **`شکاف پژوهشی اصلی`** | ❌ `شکاف\s+پژوهشی\s+کلیدی` | Use simpler CS/SE شکاف پژوهشی اصلی instead of calqued کلیدی |
 | **ارائه و اعتبارسنجی می‌کند** | **`ارائه و اعتبارسنجی می‌کند`** | ❌ `پیشنهاد\s+و\s+اعتبارسنجی\s+می‌کند` | Use standard CS/SE compound verb ارائه و اعتبارسنجی می‌کند |
+| **Failure Analysis** | **`تحلیل علل شکست`** | ❌ `آسیب[‌ ]?شناسی` | Use CS/SE 'تحلیل علل شکست' instead of medical metaphor 'آسیب‌شناسی'. |
+| **Scope Reference** | **`این محدوده`** | ❌ `محدوده فوق` | Avoid positional 'فوق'; use 'خارج از این محدوده' or explicit reference. |
+| **Detailed Presentation** | **`تشریح`** | ❌ `ارائه تفصیلی` | Use direct active 'تشریح می‌کند' instead of bureaucratic 'به ارائه تفصیلی ... می‌پردازد'. |
+| **Scope Restriction (محدود کردن)** | **`محدود کردن`** | ❌ `\\bتحدید\\b` | Avoid literary/legalistic تحدید; use simple CS/SE محدود کردن |
+| **Research Article (مقاله پژوهشی)** | **`مقاله پژوهشی`** | ❌ `مقاله[\\s\\u200c]+پژوهشی[\\s\\u200c]+اصیل` | Avoid calqued اصیل in مقاله پژوهشی اصیل |
+| **Clean separation of concerns** | **`جداسازی شفاف`** | ❌ `تفکیک تمیز` | Avoid literal calque of 'clean separation'; use SE-standard 'جداسازی شفاف'. |
+| **Finally / Ultimately** | **`در نهایت`** | ❌ `نهایتاً` | Prefer simpler CS/SE-standard 'در نهایت' over literary 'نهایتاً'. |
+| **High-frequency (noise)** | **`بسامد بالا`** | ❌ `بسامدبالا` | Use standard spaced orthography 'بسامد بالا' instead of joined 'بسامدبالا'. |
