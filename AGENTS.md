@@ -114,6 +114,8 @@ Core non-negotiable invariants (full list enforced by `audit_terms.py`):
 - `مدل‌ها و روش‌های ریاضی` (over calqued `ابزارهای ریاضی` for MDP/POMDP + search), and omit redundant `گسسته` next to explicit integer counts/sets (`۸ اقدام`, `۶۰ پیکربندی`, `۴۰۹۶ گزینه`, `۱۵ سطح سرعت`, `۳ سطح توان`, `شاخص سطح توان $\{0, \ldots, 15\}$`, `یک گام`) — reserving `گسسته` for scope definitions and contrasts with `پیوسته`
 - Omit redundant `(چندمُد)` after `دارای قله‌های محلی متعدد` (never `چندمد`/`چندمُد`); use `ایجاد توازن میان کاوش و بهره‌برداری` (never `ترکیب بهینه‌ی کاوش و بهره‌برداری`), `در یک سیاست ... ثابت باقی می‌ماند` (never calqued `منجمد شده`), and `نوسانات تداخل رادیویی` in wireless/IoT contexts (over `تغییرات تداخل محیطی`)
 - `سطح تداخل بی‌سیم` & `تداخل رادیویی متغیر` (over `شدت تداخل بی‌سیم` / `تداخلات متغیر`), `موازنه‌ای دشوار میان ... و ...` / `حفظ پایداری` (never `دچار موازنه‌ای ... ناپایدار` or `از اهداف پایداری منحرف شود`), `پژوهش بنیادین / پژوهش اولیه` (never literary `پیشگامانه`), and `انطباق پویای سیستم‌های نرم‌افزاری` (over `انطباق پویای نرم‌افزارها`)
+- `کارایی نمونه` (without scare quotes; *Sample Efficiency*), and restrict `برخط` to genuine online-vs-offline/background contrasts (never `برخطی`, `فیلتر ایمنی [صوری] برخط`, `کارکرد برخط`, `تأخیر برخط`, `سرعت همگرایی برخط`, or `اعتبارسنجی برخط \lr{UPPAAL-SMC}` for asynchronous post-execution verification)
+- `اعتبارسنجی صوری در زمان اجرا` (never unprepositioned `اعتبارسنجی صوری زمان اجرا`), `کران‌های زمانی` (never `کران‌های زمان اجرا`), `اندازه‌گیری‌های تأخیر` (never `اندازه‌گیری‌های زمان اجرا`), and avoid repeating `زمان اجرا` in the same sentence or after `فرمان‌های بازپیکربندی`
 
 ---
 

@@ -213,6 +213,42 @@
 \def\listfigurename{فهرست تصاویر}
 \def\listtablename{فهرست جداول}
 
+% فهرست فرمول‌ها (List of Formulas / Equations)
+\newcommand{\listequationsname}{فهرست فرمول‌ها}
+\newlistof{myequations}{equ}{\listequationsname}
+\setlength{\cftmyequationsnumwidth}{3.6em}
+\setlength{\cftmyequationsindent}{1.0em}
+% افزایش پهنای کادر شماره در فهرست تصاویر، جداول و بخش‌های فهرست مطالب برای جلوگیری از هم‌پوشانی شماره‌های پیوست (الف-۱، الف-۴-۱)
+\setlength{\cftfignumwidth}{3.0em}
+\setlength{\cfttabnumwidth}{3.0em}
+\setlength{\cftsecnumwidth}{3.3em}
+\setlength{\cftsubsecnumwidth}{4.4em}
+\renewcommand{\cftmyequationsleader}{\cftdotfill{\cftsecdotsep}}
+\renewcommand{\cftmyequationspresnum}{}
+\renewcommand{\cftmyequationsaftersnum}{:}
+\makeatletter
+\renewcommand*{\l@myequations}[2]{%
+  \ifnum \c@tocdepth >\m@ne
+    \vskip 0.2em
+    {\if@RTL\rightskip\else\leftskip\fi \cftmyequationsindent\relax
+     \if@RTL\leftskip\else\rightskip\fi \@tocrmarg
+     \parfillskip -\if@RTL\leftskip\else\rightskip\fi
+     \parindent \cftmyequationsindent\relax\@afterindenttrue
+     \interlinepenalty\@M
+     \leavevmode
+     \@tempdima \cftmyequationsnumwidth\relax
+     \let\@cftbsnum \cftmyequationspresnum
+     \let\@cftasnum \cftmyequationsaftersnum
+     \let\@cftasnumb \cftmyequationsaftersnumb
+     \advance\if@RTL\rightskip\else\leftskip\fi \@tempdima \null\nobreak\hskip -\if@RTL\rightskip\else\leftskip\fi
+     {\cftmyequationsfont \def\numberline##1{\hb@xt@\@tempdima{\@cftbsnum ##1\@cftasnum\hfil}\@cftasnumb}#1}\nobreak
+     \cftmyequationsfillnum{#2}}%
+  \fi}
+\makeatother
+\newcommand{\eqcaptionnum}[2]{%
+  \addcontentsline{equ}{myequations}{\protect\numberline{\ref*{#1}}#2}%
+}
+
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % دستورهایی برای سفارشی کردن سربرگ صفحات
 % \newcommand{\SetHeader}{
@@ -343,10 +379,18 @@
 % فعال‌سازی نقطه‌چین برای فصول در فهرست مطالب هماهنگ با بخش‌ها
 \renewcommand{\cftchapleader}{\cftdotfill{\cftsecdotsep}}
 
-% اصلاح نمایش پیوست‌ها در فهرست مطالب (تبدیل «فصل آ» به «پیوست آ»)
+% اصلاح نمایش پیوست‌ها در فهرست مطالب (هماهنگ‌سازی عنوان، سرصفحه و فهرست مطالب به صورت الف، ب، ج، د)
+\newcommand{\persianappnum}[1]{%
+  \ifcase#1\or الف\or ب\or ج\or د\or ه\or و\or ز\or ح\or ط\or ی\else #1\fi
+}
 \newif\ifinappendix \inappendixfalse
 \g@addto@macro\appendix{%
   \inappendixtrue
+  \renewcommand{\thechapter}{\persianappnum{\value{chapter}}}%
+  \renewcommand{\theequation}{\thechapter-\arabic{equation}}%
+  \renewcommand{\thefigure}{\thechapter-\arabic{figure}}%
+  \renewcommand{\thetable}{\thechapter-\arabic{table}}%
+  \renewcommand{\thealgorithm}{\thechapter-\arabic{algorithm}}%
   \addtocontents{toc}{%
     \protect\renewcommand{\protect\cftchappresnum}{\protect\appendixname~}%
   }%
@@ -384,7 +428,7 @@
     \ifnum \c@secnumdepth >\m@ne
       \if@mainmatter
         \huge\bfseries \@chapapp\space 
-        \ifx\@chapapp\appendixname
+        \ifinappendix
           \thechapter
         \else
           \persianchapnum{\the\c@chapter}

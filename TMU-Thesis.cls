@@ -323,17 +323,19 @@
 % }
 \newcommand\abstractPage{\newpage
 \thispagestyle{empty}
-\vskip 15mm
+\vskip 5mm
+{\setstretch{1.22}
 {\noindent\bfseries چکیده}
-\vspace{5mm}
+\vspace{4mm}
 \par
 \noindent
 \@faabstract
-\vspace{8mm}
+\vspace{6mm}
 \par
 \noindent
 \textbf{واژگان کلیدی:} 
 \@keywords
+}
 \newpage
 }
 
@@ -387,18 +389,21 @@
 \newcommand{\latinfirstPage}{%
 \begin{latin}
 \newpage\clearpage
+\pagestyle{empty}
 \thispagestyle{empty}
-\vskip 15mm
+\vskip 5mm
+{\setstretch{1.18}
 {\noindent\bfseries Abstract:}
-\vspace{5mm}
+\vspace{4mm}
 \par
 \noindent
 \@enabstract
-\vspace{8mm}
+\vspace{6mm}
 \par
 \noindent
 \textbf{Keywords:} 
 \@latinkeywords
+}
 
 \begin{titlepage}
 \vspace{-10mm}
