@@ -35,3 +35,6 @@
 | **Slotted Network Structure (TDMA)** | **`تقسیم زمانی (در TDMA) یا مبتنی بر شیارهای زمانی`** | ❌ `شیاربندی[\s\u200c]*شده` | Heavy passive-participle calque شیاربندی‌شده for slotted; use ساختار تقسیم زمانی شبکه (TDMA) or شیارهای زمانی |
 | **Online / Runtime Discipline** | **`در زمان اجرا / برخط`** | ❌ `برخطی`، `فیلتر ایمنی برخط`، `کارکرد برخط`، `تأخیر برخط`، `سرعت همگرایی برخط` | Avoid awkward `برخطی` or redundant/calqued `برخط`; use `زمان اجرا` / `تصمیم‌گیری` or omit when obvious. |
 | **Sample Efficiency** | **`کارایی نمونه`** | ❌ `«کارایی نمونه»` (scare quotes) | Standard Persian RL/SE equivalent for *Sample Efficiency* without scare quotes. |
+| **Internal Architecture (vs. سلسله‌مراتبی درونی)** | **`داخلی`** | ❌ `سلسله[\s\u200c]*مراتبی[\s\u200c]+درونی` | Avoid pleonasm with دوسطحی and literary درونی; align with معماری داخلی |
+| **Unforeseen Conditions Orthography** | **`پیش‌بینی‌نشده`** | ❌ `پیش[\s\u200c]+بینی\s+نشده` | Enforce ZWNJ in compound adjective پیش‌بینی‌نشده |
+| **Unforeseen Conditions Phrasing** | **`شرایط پیش‌بینی‌نشده`** | ❌ `سناریوهای[\s\u200c]+پویای[\s\u200c]+پیش[\s\u200c]+بینی[\s\u200c]+نشده` | Avoid stacked modifier phrase سناریوهای پویای پیش‌بینی‌نشده; standardize to شرایط پیش‌بینی‌نشده |

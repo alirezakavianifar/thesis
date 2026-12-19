@@ -116,6 +116,10 @@ Core non-negotiable invariants (full list enforced by `audit_terms.py`):
 - `سطح تداخل بی‌سیم` & `تداخل رادیویی متغیر` (over `شدت تداخل بی‌سیم` / `تداخلات متغیر`), `موازنه‌ای دشوار میان ... و ...` / `حفظ پایداری` (never `دچار موازنه‌ای ... ناپایدار` or `از اهداف پایداری منحرف شود`), `پژوهش بنیادین / پژوهش اولیه` (never literary `پیشگامانه`), and `انطباق پویای سیستم‌های نرم‌افزاری` (over `انطباق پویای نرم‌افزارها`)
 - `کارایی نمونه` (without scare quotes; *Sample Efficiency*), and restrict `برخط` to genuine online-vs-offline/background contrasts (never `برخطی`, `فیلتر ایمنی [صوری] برخط`, `کارکرد برخط`, `تأخیر برخط`, `سرعت همگرایی برخط`, or `اعتبارسنجی برخط \lr{UPPAAL-SMC}` for asynchronous post-execution verification)
 - `اعتبارسنجی صوری در زمان اجرا` (never unprepositioned `اعتبارسنجی صوری زمان اجرا`), `کران‌های زمانی` (never `کران‌های زمان اجرا`), `اندازه‌گیری‌های تأخیر` (never `اندازه‌گیری‌های زمان اجرا`), and avoid repeating `زمان اجرا` in the same sentence or after `فرمان‌های بازپیکربندی`
+- `ساده‌سازی بیش از حد` (never calqued `ساده‌سازی‌های مصنوعی`), `توابع مانع کنترلی هرزمانی (\lr{CBF})` (preserve `هرزمانی` for *Anytime*; never `هم‌زمانی`), and singular `گواهی ایمنی در زمان اجرا` / `تضمین ریاضی ایمنی` (avoid stacked plural `گواهی‌های ایمنی` / `تضمین‌های تحلیلی ایمنی`)
+- Keep `اعتبار سازه` (*Construct Validity*) and clarify that it verifies whether evaluation metrics match the intended concepts (noting the `DARTSim`-vs-hardware boundary); restrict `۶ درجه آزادی` (*6-DOF*) to the glossary and first technical `DARTSim` setup footnote (clarifying 3 translational + 3 rotational axes, distinct from action-space dimension), using `دینامیک پرواز` / `شبیه‌ساز \lr{DARTSim}` everywhere else
+- `جمع‌آوری داده پیش از استقرار` / `جمع‌آوری داده‌های پیشین` for pre-deployment dataset collection (never `تجمیع پیشین داده(‌)ها` or Arabic `تجميع`); preserve `تجمیع` strictly for mathematical/vector aggregation (Ch. 4, Ch. 5, Appendices)
+- `نتایج اعمال بین‌دامنه‌ای` (never `یافته‌های انتقال بین‌دامنه‌ای`) and `اقدام پایه تولیدشده در مرحله ۱ ($a_0$)` (over stacked `اقدام پایه مرحله ۱`)
 
 ---
 

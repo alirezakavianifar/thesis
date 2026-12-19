@@ -742,8 +742,8 @@
     },
     {
       "pattern": "فیزیک[\\s\\u200c]+۶[\\s\\u200c]+درجه[\\s\\u200c]+آزادی",
-      "replacement": "دینامیک ۶ درجه آزادی",
-      "desc": "Use دینامیک ۶ درجه آزادی for 6-DOF flight dynamics"
+      "replacement": "دینامیک پرواز",
+      "desc": "Avoid فیزیک ۶ درجه آزادی; use دینامیک پرواز (reserve ۶ درجه آزادی for glossary and first technical definition)"
     },
     {
       "pattern": "اهداف[\\s\\u200c]+غیر[\\s\\u200c]*برخط[\\s\\u200c]+ایستا",
@@ -1117,7 +1117,7 @@
     },
     {
       "pattern": "انطباق\\s+مدل(?:‌های)?\\s+جانشین\\s+در\\s+برابر\\s+موفقیت\\s+فیزیکی",
-      "replacement": "نرخ انطباق پیش‌بینی‌شده در مدل‌های جانشین با نرخ بقای پرواز در شبیه‌ساز ۶ درجه آزادی",
+      "replacement": "نرخ انطباق پیش‌بینی‌شده در مدل‌های جانشین با نرخ بقای پرواز در شبیه‌ساز \\lr{DARTSim}",
       "desc": "Clarify both compared rates and avoid vague موفقیت فیزیکی"
     },
     {
@@ -3349,6 +3349,136 @@
       "pattern": "کران[\\u200cی]*های[\\s\\u200c]+زمان[\\s\\u200c]+اجرا|اندازه‌گیری[\\u200cی]*های[\\s\\u200c]+زمان[\\s\\u200c]+اجرا",
       "replacement": "کران‌های زمانی / اندازه‌گیری‌های تأخیر",
       "desc": "Avoid calqued کران‌های زمان اجرا and اندازه‌گیری‌های زمان اجرا; use کران‌های زمانی and اندازه‌گیری‌های تأخیر"
+    },
+    {
+      "pattern": "رله[\\s\\u200c]+(?:شده|کننده|می[\\u200c\\s]?کنند)",
+      "replacement": "بازارسال‌شده / گره‌های واسط / بازارسال می‌کنند",
+      "desc": "Avoid telecom loanword رله for WSN/IoT packet forwarding; use بازارسال / گره‌های واسط"
+    },
+    {
+      "pattern": "به[\\s\\u200c]+سوی[\\s\\u200c]+دروازه",
+      "replacement": "به سمت دروازه",
+      "desc": "Use simpler CS/networking phrasing به سمت دروازه instead of literary به سوی دروازه"
+    },
+    {
+      "pattern": "با[\\s\\u200c]+ارائه[\\s\\u200c]+بردار",
+      "replacement": "با دادن بردار ... به عنوان ورودی به",
+      "desc": "Avoid stiff ارائه for passing a vector to a neural network or inference unit"
+    },
+    {
+      "pattern": "به[\\s\\u200c]+ارزیابی[\\s\\u200c]+مقایسه[\\u200c\\s]*ای[\\s\\u200c]+.+?می[\\u200c\\s]?پردازد",
+      "replacement": "مقایسه می‌کند",
+      "desc": "Avoid bureaucratic nominalized wrapper به ارزیابی مقایسه‌ای ... می‌پردازد; use direct comparison verb"
+    },
+    {
+      "pattern": "گام[\\s\\u200c]*به[\\s\\u200c]*گام[\\s\\u200c]+و[\\s\\u200c]+ملموس",
+      "replacement": "گام‌به‌گام",
+      "desc": "Drop vague/literary ملموس next to گام‌به‌گام"
+    },
+    {
+      "pattern": "سناریو(?:ی|های)[\\s\\u200c]+عددی[\\s\\u200c]+مرجع",
+      "replacement": "سناریو(های) عددی نمونه",
+      "desc": "Avoid calqued مرجع on running/sample numerical scenarios to prevent confusion with معماری مرجع"
+    },
+    {
+      "pattern": "بستر[\\s\\u200c]+شبکه[\\u200c\\s]*های[\\s\\u200c]+حسگر[\\s\\u200c]+بی[\\u200c\\s]*سیم[\\s\\u200c]+\\\\lr\\{DeltaIoT\\}",
+      "replacement": "بستر شبکه حسگر بی‌سیم \\\\lr{DeltaIoT}",
+      "desc": "DeltaIoT is a singular wireless sensor network testbed; avoid plural شبکه‌های"
+    },
+    {
+      "pattern": "ساختار[\\s\\u200c]+و[\\s\\u200c]+ویژگی[\\u200c\\s]*های[\\s\\u200c]+محاسباتی[\\s\\u200c]+متفاوت",
+      "replacement": "اندازه و پیچیدگی متفاوت",
+      "desc": "Replace heavy vague 4-noun phrase with simple CS/SE phrasing"
+    },
+    {
+      "pattern": "سلسله[\\s\\u200c]*مراتبی[\\s\\u200c]+درونی",
+      "replacement": "داخلی",
+      "desc": "Avoid pleonasm with دوسطحی and literary درونی; align with معماری داخلی"
+    },
+    {
+      "pattern": "قید[\\s\\u200c]+کیفیت[\\s\\u200c]+خدمات[\\s\\u200c]+تک[\\s\\u200c]*هدفه",
+      "replacement": "یک قید کیفیت خدمات",
+      "desc": "Avoid ambiguous modifier attachment and stacked Ezafe in قید کیفیت خدمات تک‌هدفه"
+    },
+    {
+      "pattern": "در[\\s\\u200c]+توپولوژی[\\s\\u200c]+خطی",
+      "replacement": "با آرایش خطی",
+      "desc": "Replace loanword/calque در توپولوژی خطی with simpler WSN phrasing با آرایش خطی"
+    },
+    {
+      "pattern": "بردار[\\s\\u200c]+(?:وضعیت|حالت)[\\s\\u200c]+۱۲[\\s\\u200c]+بعدی[\\s\\u200c]+خام",
+      "replacement": "بردار حالت ۱۲ بعدی اولیه",
+      "desc": "Energy is already normalized in eq:app_state_vector_12d; avoid imprecise خام and align to بردار حالت"
+    },
+    {
+      "pattern": "ساده[\\s\\u200c]*سازی[\\s\\u200c]*های\\s+مصنوعی",
+      "replacement": "ساده‌سازی بیش از حد",
+      "desc": "Avoid literal calque ساده‌سازی‌های مصنوعی; use simple CS/SE ساده‌سازی بیش از حد"
+    },
+    {
+      "pattern": "تضمین[\\s\\u200c]*های\\s+تحلیلی\\s+ایمنی",
+      "replacement": "تضمین ریاضی ایمنی",
+      "desc": "Avoid stacked plural تضمین‌های تحلیلی ایمنی; use simpler تضمین ریاضی ایمنی"
+    },
+    {
+      "pattern": "گواهی[\\s\\u200c]*های\\s+ایمنی",
+      "replacement": "گواهی ایمنی",
+      "desc": "Prefer singular generic گواهی ایمنی در زمان اجرا over stiff plural گواهی‌های ایمنی"
+    },
+    {
+      "pattern": "توابع\\s+مانع\\s+کنترلی\\s+هم[\\s\\u200c]*زمانی",
+      "replacement": "توابع مانع کنترلی هرزمانی",
+      "desc": "Anytime Control Barrier Functions (CBF) is هرزمانی, never هم‌زمانی"
+    },
+    {
+      "pattern": "آموزش\\s+تکراری",
+      "replacement": "اجرای مستقل آموزش",
+      "desc": "Use CS/ML-standard اجرای مستقل آموزش for repeated training runs across random seeds instead of ambiguous آموزش تکراری."
+    },
+    {
+      "pattern": "اعتبار\\s+داخلی\\s*،\\s*خارجی\\s+و\\s+سازه",
+      "replacement": "اعتبار داخلی، اعتبار خارجی و اعتبار سازه",
+      "desc": "Repeat اعتبار explicitly across all three Threats to Validity axes for clarity."
+    },
+    {
+      "pattern": "تقلیل[\\s\\u200c]+(?:داده|می[\\s\\u200c]*دهد|دادن|یافته|می[\\s\\u200c]*یابد|یافتن)",
+      "replacement": "کاهش دادن / کاهش یافتن",
+      "desc": "Avoid heavy/literary تقلیل for algorithmic complexity reduction; use simple CS/SE کاهش"
+    },
+    {
+      "pattern": "می[\\s\\u200c]*گنجد",
+      "replacement": "در بازه ... قرار می‌گیرد / مهلت ... را برآورده می‌کند",
+      "desc": "Avoid literary/spatial می‌گنجد for real-time deadline satisfaction; use CS/SE standard phrasing"
+    },
+    {
+      "pattern": "ترکیب[\\s\\u200c]+ضربی",
+      "replacement": "ضرب ... در ... / حاصل‌ضرب ...",
+      "desc": "Avoid dense calque ترکیب ضربی (multiplicative combination); use simple ضرب ... در ... or حاصل‌ضرب"
+    },
+    {
+      "pattern": "پیش[\\s\\u200c]+بینی\\s+نشده",
+      "replacement": "پیش‌بینی‌نشده",
+      "desc": "Enforce ZWNJ in compound adjective پیش‌بینی‌نشده"
+    },
+    {
+      "pattern": "سناریوهای[\\s\\u200c]+پویای[\\s\\u200c]+پیش[\\s\\u200c]+بینی[\\s\\u200c]+نشده",
+      "replacement": "شرایط پیش‌بینی‌نشده",
+      "desc": "Avoid stacked modifier phrase سناریوهای پویای پیش‌بینی‌نشده; standardize to شرایط پیش‌بینی‌نشده"
+    },
+    {
+      "pattern": "تجم(?:ی|ي)ع[\\s\\u200c]+پیشین[\\s\\u200c]+داده(?:[\\s\\u200c]*ها)?",
+      "replacement": "جمع‌آوری داده پیش از استقرار / جمع‌آوری داده‌های پیشین",
+      "desc": "Use جمع‌آوری (data collection) instead of تجمیع (aggregation) for pre-deployment dataset collection; enforce Persian ی and ZWNJ داده‌ها"
+    },
+    {
+      "pattern": "یافته[\\s\\u200c]*های[\\s\\u200c]+انتقال[\\s\\u200c]+بین[\\s\\u200c]+دامنه[\\s\\u200c]*ای",
+      "replacement": "نتایج اعمال بین‌دامنه‌ای",
+      "desc": "Align with existing اعمال بین‌دامنه‌ای rule (avoid stiff یافته‌های انتقال بین‌دامنه‌ای)"
+    },
+    {
+      "pattern": "اقدام[\\s\\u200c]+پایه[\\s\\u200c]+مرحله[\\s\\u200c]*[۱1]",
+      "replacement": "اقدام پایه تولیدشده در مرحله ۱ ($)",
+      "desc": "Unpack stacked noun phrase اقدام پایه مرحله ۱ for clarity"
     }
   ],
   "raw_line_rules": [

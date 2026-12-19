@@ -39,3 +39,8 @@
 | **Current Policy (On-Policy RL)** | **`سیاست جاری`** | ❌ `بدنه\s+سیاست` | Avoid non-standard RL metaphor بدنه سیاست; use سیاست جاری |
 | **Stabilization Mechanisms** | **`سازوکارهای پایدارسازی پیچیده‌تر`** | ❌ `سازوکارهای\s+پایدارسازی\s+(?:بسیار\s+)?سنگین[\u200c\s]*تر` | Avoid literal English calque سنگین‌تر (heavier) for stabilization mechanisms; use پیچیده‌تر |
 | **Discrete Action Space (DARTSim)** | **`فضای عمل گسسته`** | ❌ `فضای[\s\u200c]+عمل[\s\u200c]+ترکیبی` | Avoid hybrid continuous-discrete ambiguity for discrete DARTSim actions |
+| **Passing Input Vector to Model** | **`با دادن بردار ... به عنوان ورودی به`** | ❌ `با[\s\u200c]+ارائه[\s\u200c]+بردار` | Avoid stiff ارائه for passing a vector to a neural network or inference unit |
+| **Initial 12D State Vector** | **`بردار حالت ۱۲ بعدی اولیه`** | ❌ `بردار[\s\u200c]+(?:وضعیت|حالت)[\s\u200c]+۱۲[\s\u200c]+بعدی[\s\u200c]+خام` | Energy is already normalized in eq:app_state_vector_12d; avoid imprecise خام and align to بردار حالت |
+| **Multiplicative Reward Combination** | **`ضرب ... در ... / حاصل‌ضرب ...`** | ❌ `ترکیب[\s\u200c]+ضربی` | Avoid dense calque ترکیب ضربی (multiplicative combination); use simple ضرب ... در ... or حاصل‌ضرب |
+| **Prior Data Collection (vs. Aggregation)** | **`جمع‌آوری داده پیش از استقرار / جمع‌آوری داده‌های پیشین`** | ❌ `تجم(?:ی|ي)ع[\s\u200c]+پیشین[\s\u200c]+داده(?:[\s\u200c]*ها)?` | Use جمع‌آوری (data collection) instead of تجمیع (aggregation) for pre-deployment dataset collection; enforce Persian ی and ZWNJ داده‌ها |
+| **Stage-1 Nominal Action Phrasing** | **`اقدام پایه تولیدشده در مرحله ۱ ($)`** | ❌ `اقدام[\s\u200c]+پایه[\s\u200c]+مرحله[\s\u200c]*[۱1]` | Unpack stacked noun phrase اقدام پایه مرحله ۱ for clarity |
