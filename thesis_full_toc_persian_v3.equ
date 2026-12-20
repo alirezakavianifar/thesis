@@ -61,8 +61,8 @@
 \contentsline {myequations}{\numberline {\ref *{eq:proof_delta_a0_upper}}کران بالای حاشیه فیزیکی اقدام اولیه در انحراف شدید}{92}{equation.4.31}%
 \contentsline {myequations}{\numberline {\ref *{eq:total_performance_metric}}معیار عملکرد کل تجمعی در ارزیابی یادگیری}{100}{equation.5.1}%
 \contentsline {myequations}{\numberline {\ref *{eq:chernoff_eval_bound}}نامساوی تعداد شبیه‌سازی‌های لازم در ارزیابی \lr {UPPAAL-SMC}}{107}{equation.5.2}%
-\contentsline {myequations}{\numberline {\ref *{eq:cohen_d}}شاخص اندازه اثر کوهن برای مقایسه میانگین‌ها}{128}{equation.5.3}%
-\contentsline {myequations}{\numberline {\ref *{eq:wilcoxon_stat}}آماره آزمون زوجی رتبه‌دار ویلکاکسون}{128}{equation.5.4}%
+\contentsline {myequations}{\numberline {\ref *{eq:cohen_d}}شاخص اندازه اثر کوهن برای مقایسه میانگین‌ها}{127}{equation.5.3}%
+\contentsline {myequations}{\numberline {\ref *{eq:wilcoxon_stat}}آماره آزمون زوجی رتبه‌دار ویلکاکسون}{127}{equation.5.4}%
 \contentsline {myequations}{\numberline {\ref *{eq:vargha_delaney_a12}}شاخص اندازه اثر ناپارامتری وارگا-دلانی}{128}{equation.5.5}%
 \contentsline {myequations}{\numberline {\ref *{eq:mcnemar_test}}آماره کای‌دو و احتمال دقیق آزمون زوجی مک‌نمار}{128}{equation.5.6}%
 \contentsline {myequations}{\numberline {\ref *{eq:app_state_vector_12d}}بردار وضعیت ۱۲ بعدی شبکه حسگر چهارگره‌ای}{149}{equation.آ.1}%

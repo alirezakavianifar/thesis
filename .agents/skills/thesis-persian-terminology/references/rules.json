@@ -356,9 +356,9 @@
       "desc": "جفت‌های عمل-حالت inverted and informal; use زوج‌های حالت-عمل"
     },
     {
-      "pattern": "جفت[\\s\\u200c]*های\\s+ناهمخوان",
-      "replacement": "زوج‌های ناهمخوان",
-      "desc": "جفت‌های ناهمخوان informal in statistics; use زوج‌های ناهمخوان"
+      "pattern": "جفت[\\s\\u200c]*های\\s+ناهم[\\s\\u200c]*خوان",
+      "replacement": "زوج‌های ناهم‌خوان",
+      "desc": "جفت‌های ناهمخوان informal in statistics; use زوج‌های ناهم‌خوان"
     },
     {
       "pattern": "جفت[\\s\\u200c]*(?:های\\s+)?متناظر",
@@ -1552,8 +1552,8 @@
     },
     {
       "pattern": "پنجره[\\s\\u200c]+آیرودینامیکی",
-      "replacement": "بازه ایمن آیرودینامیکی",
-      "desc": "Reserve پنجره for time windows; use بازه ایمن آیرودینامیکی for numeric speed intervals"
+      "replacement": "بازه ایمن عملیاتی",
+      "desc": "Reserve پنجره for time windows and avoid gratuitous aerospace phrasing; use بازه ایمن عملیاتی for numeric speed intervals"
     },
     {
       "pattern": "تصدیق[\\s\\u200c]+(?:تجربی|می[\\u200c]*نمایند|کننده)",
@@ -1892,8 +1892,28 @@
     },
     {
       "pattern": "(?:عدم\\s+)?تضعیف\\s+صوری",
-      "replacement": "عدم تضعیف سازگاری (یکنوایی قیدی)",
+      "replacement": "حفظ سازگاری با قیود",
       "desc": "Proposition 2 checks surrogate constraint satisfaction, not temporal logic"
+    },
+    {
+      "pattern": "عدم\\s+تضعیف\\s+سازگاری",
+      "replacement": "حفظ سازگاری با قیود",
+      "desc": "Avoid double-negative calque of non-degradation of satisfaction; use positive حفظ سازگاری با قیود"
+    },
+    {
+      "pattern": "یکنوایی\\s+قیدی",
+      "replacement": "حفظ سازگاری با قیود",
+      "desc": "Avoid awkward coinage یکنوایی قیدی (قیدی reads as adverbial); keep standalone یکنوایی for mathematical monotonicity"
+    },
+    {
+      "pattern": "گره[\\s\\u200c]*گشایی",
+      "replacement": "رفع تساوی",
+      "desc": "Avoid literary calque گره‌گشایی; use CS/SE-standard رفع تساوی"
+    },
+    {
+      "pattern": "پالایش\\s+شده",
+      "replacement": "پالایش‌شده",
+      "desc": "Enforce ZWNJ in compound past participle پالایش‌شده"
     },
     {
       "pattern": "(?:شاخص\\s+|نشانگر\\s+)?سازگاری\\s+صوری",
@@ -2442,8 +2462,8 @@
     },
     {
       "pattern": "پشته[\\s\\u200c]+کامپایل[\\s\\u200c]*شده[\\s\\u200c]+یکپارچه|پشته[\\s\\u200c]+پایتون[\\s\\u200c]+بدون[\\s\\u200c]+کامپایل",
-      "replacement": "نسخه کامپایل‌شده / نسخه پایتون",
-      "desc": "Avoid calqued پشته کامپایل‌شده یکپارچه and پشته پایتون بدون کامپایل"
+      "replacement": "نسخه کامپایل‌شده / نسخه بدون کامپایل (پایتون) / پایتون بدون کامپایل",
+      "desc": "Avoid calqued پشته کامپایل‌شده یکپارچه, پشته پایتون بدون کامپایل, and ambiguous نسخه پایتون"
     },
     {
       "pattern": "مقایسه[\\s\\u200c]+هم[\\s\\u200c]*تراز",
@@ -3719,8 +3739,8 @@
     },
     {
       "pattern": "(?<!بقای\\s)(?<!موفقیت\\s)پرواز(?:های)?\\s+فیزیکی",
-      "replacement": "پرواز(های) حلقه‌بسته / بقای پرواز فیزیکی",
-      "desc": "Use پرواز(های) حلقه‌بسته for 6-DOF simulated flights; reserve فیزیکی for physical survival"
+      "replacement": "پرواز(های) حلقه‌بسته / بقای پرواز",
+      "desc": "Use پرواز(های) حلقه‌بسته for 6-DOF simulated flights and بقای پرواز for survival rate"
     },
     {
       "pattern": "بازدارندگی\\s+ایمنی[\\s\\u200c]*بخش",
@@ -3754,8 +3774,8 @@
     },
     {
       "pattern": "ابزار\\s+تنظیم\\s+مهندسی",
-      "replacement": "پارامتر تنظیم",
-      "desc": "Avoid calque ابزار تنظیم مهندسی; use پارامتر تنظیم"
+      "replacement": "پارامتر قابل تنظیم",
+      "desc": "Avoid calque ابزار تنظیم مهندسی and bare پارامتر تنظیم; use پارامتر قابل تنظیم"
     },
     {
       "pattern": "\\bترکیباتی\\b",
@@ -3946,6 +3966,101 @@
       "pattern": "پاسخ\\s+انطباق\\s+پس\\s+از",
       "replacement": "تصمیم انطباق پس از ... آماده شود",
       "desc": "Avoid stiff passive calque پاسخ انطباق ... به دست آید"
+    },
+    {
+      "pattern": "آزمون[\\s\\u200c]*های\\s+مقایسه[\\s\\u200c]*(?:ای)?\\s+زوجی\\s+بقای\\s+فیزیکی",
+      "replacement": "مقایسه زوجی نرخ بقا",
+      "desc": "Break 5-noun Ezafe stack and plural آزمون‌های for single McNemar survival comparison"
+    },
+    {
+      "pattern": "بقای\\s+پرواز\\s+فیزیکی",
+      "replacement": "بقای پرواز",
+      "desc": "Simulated DARTSim flights should use بقای پرواز rather than بقای پرواز فیزیکی"
+    },
+    {
+      "pattern": "نسخه\\s+پایتون",
+      "replacement": "نسخه بدون کامپایل (پایتون) / پایتون بدون کامپایل",
+      "desc": "Avoid نسخه پایتون which reads as Python version (e.g. 3.11) rather than uncompiled execution"
+    },
+    {
+      "pattern": "پارامتر\\s+تنظیم(?![‌ی\\u200c])",
+      "replacement": "پارامتر قابل تنظیم",
+      "desc": "Avoid incomplete calque پارامتر تنظیم; use پارامتر قابل تنظیم"
+    },
+    {
+      "pattern": "ارزش\\s+عمل\\s+برآورد\\s*شده",
+      "replacement": "ارزش عمل پیش‌بینی‌شده",
+      "desc": "Use پیش‌بینی‌شده for neural network predicted Q-values (consistent with Ch. 4 and Appendices)"
+    },
+    {
+      "pattern": "تضمین\\s+اثبات[\\s\\u200c]*شده",
+      "replacement": "تضمین گزاره ۲",
+      "desc": "Remove pleonastic تضمین اثبات‌شده; use تضمین گزاره ۲"
+    },
+    {
+      "pattern": "محور\\s+شکسته",
+      "replacement": "برش در محور عمودی",
+      "desc": "Replace opaque محور شکسته with clearer data-visualization wording برش در محور عمودی"
+    },
+    {
+      "pattern": "(?<![آ-ی\\u200c])(?:نا)?همخوان(?:ی)?(?![آ-ی\\u200c])",
+      "replacement": "هم‌خوانی / ناهم‌خوان / ناهم‌خوانی",
+      "desc": "Standardize ZWNJ orthography for هم‌خوانی / ناهم‌خوان / ناهم‌خوانی"
+    },
+    {
+      "pattern": "محرک[\\s\\u200c]*های\\s+سروو",
+      "replacement": "محرک‌ها",
+      "desc": "Simplify overly flight-specific محرک‌های سروو in CS/SE prose"
+    },
+    {
+      "pattern": "جفت[\\s\\u200c]*شدگی[\\s\\u200c]*های\\s+آیرودینامیکی",
+      "replacement": "پویایی‌های غیرخطی شبیه‌ساز / اختلالات محیطی",
+      "desc": "Simplify gratuitous aerospace jargon جفت‌شدگی‌های آیرودینامیکی in CS/SE prose"
+    },
+    {
+      "pattern": "بازه\\s+ایمن\\s+آیرودینامیکی",
+      "replacement": "بازه ایمن عملیاتی",
+      "desc": "Simplify بازه ایمن آیرودینامیکی to بازه ایمن عملیاتی"
+    },
+    {
+      "pattern": "پسار\\s+آیرودینامیکی",
+      "replacement": "(حذف در بافت ECM یا ساده‌سازی به پویایی حرکتی)",
+      "desc": "Avoid overly flight-specific/dubious پسار آیرودینامیکی claim tied to ECM"
+    },
+    {
+      "pattern": "شهپر\\s+و\\s+سکان",
+      "replacement": "سرعت، ارتفاع و زاویه پرواز",
+      "desc": "Simplify overly flight-specific شهپر و سکان in CS/SE prose"
+    },
+    {
+      "pattern": "بررسی\\s+و\\s+اثبات\\s+می[\\u200c\\s]?کند",
+      "replacement": "بررسی و تأیید می‌کند",
+      "desc": "Reserve اثبات strictly for mathematical proofs; use بررسی و تأیید می‌کند for empirical sections"
+    },
+    {
+      "pattern": "اثبات\\s+صحت\\s+ریاضی\\s+و\\s+استواری\\s+آماری",
+      "replacement": "بررسی اعتبار و استواری آماری",
+      "desc": "Statistical tests evaluate empirical robustness rather than proving mathematical correctness"
+    },
+    {
+      "pattern": "اثبات\\s+مقیاس[\\u200c\\s]?پذیری",
+      "replacement": "نشان دادن مقیاس‌پذیری",
+      "desc": "Empirical benchmarks demonstrate rather than mathematically prove scalability"
+    },
+    {
+      "pattern": "اثبات\\s+استقلال\\s+از\\s+دامنه",
+      "replacement": "بررسی و ارزیابی استقلال از دامنه",
+      "desc": "Two case studies evaluate rather than mathematically prove domain independence"
+    },
+    {
+      "pattern": "اثبات\\s+مهار",
+      "replacement": "ارزیابی تجربی / تأیید تجربی مهار",
+      "desc": "Experiments evaluate/confirm mitigation rather than mathematically proving it"
+    },
+    {
+      "pattern": "Aerodynamic\\s+Stall",
+      "replacement": "(حذف در بافت بیش‌سرعتی؛ ناپایداری حرکتی)",
+      "desc": "Aerodynamic stall occurs at low speed/high AoA, not overspeed spikes"
     }
   ]
 }
