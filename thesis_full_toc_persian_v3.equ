@@ -27,7 +27,7 @@
 \contentsline {myequations}{\numberline {\ref *{eq:opt_constraint_lat}}قید کیفی آستانه تأخیر ارسال بسته}{33}{equation.2.27}%
 \contentsline {myequations}{\numberline {\ref *{eq:dartsim_reward}}تابع پاداش چندهدفه در شبیه‌ساز \lr {DARTSim}}{40}{equation.2.28}%
 \contentsline {myequations}{\numberline {\ref *{eq:pbrs_shaped_reward}}تابع پاداش شکل‌دهی‌شده مبتنی بر پتانسیل (\lr {PBRS})}{50}{equation.3.1}%
-\contentsline {myequations}{\numberline {\ref *{eq:pbrs_potential_diff}}اختلاف تابع پتانسیل در شکل‌دهی پاداش (\lr {PBRS})}{51}{equation.3.2}%
+\contentsline {myequations}{\numberline {\ref *{eq:pbrs_potential_diff}}اختلاف تابع پتانسیل در شکل‌دهی پاداش (\lr {PBRS})}{50}{equation.3.2}%
 \contentsline {myequations}{\numberline {\ref *{eq:subsumption_limit}}ارزش حدی کاهش معماری \rsdrlplus به روش \lr {RS-DRL} در شرایط عادی}{60}{equation.4.1}%
 \contentsline {myequations}{\numberline {\ref *{eq:pure_inference_argmax}}انتخاب اقدام پایه بیشینه در مرحله استنتاج شبکه $Q$}{66}{equation.4.2}%
 \contentsline {myequations}{\numberline {\ref *{eq:rsdrl_mult_reward}}پاداش ترکیبی از حاصل‌ضرب بازخورد محیط و اعتبارسنجی صوری}{66}{equation.4.3}%
@@ -54,7 +54,7 @@
 \contentsline {myequations}{\numberline {\ref *{eq:tensor_eval_bound}}کران بالای تعداد ارزیابی‌های مدل‌های جانشین}{87}{equation.4.24}%
 \contentsline {myequations}{\numberline {\ref *{eq:alr_selection}}قاعده تصمیم‌گیری محافظت‌شده و مشروط به تنش محیطی (\pgalr )}{89}{equation.4.25}%
 \contentsline {myequations}{\numberline {\ref *{eq:app_invariant3_formal}}نامساوی حفظ سازگاری با قیود در پالایش محلی}{90}{equation.4.26}%
-\contentsline {myequations}{\numberline {\ref *{eq:proof_fallback_mean_bound}}نامساوی کران میانگین حاشیه فیزیکی در شاخه پشتیبان}{90}{equation.4.27}%
+\contentsline {myequations}{\numberline {\ref *{eq:proof_fallback_mean_bound}}نامساوی کران میانگین حاشیه فیزیکی در شاخه پشتیبان}{91}{equation.4.27}%
 \contentsline {myequations}{\numberline {\ref *{eq:proof_jgate_monotone}}نامساوی یکنوایی تابع هدف محافظت‌شده روی کاندیداهای سازگار}{91}{equation.4.28}%
 \contentsline {myequations}{\numberline {\ref *{eq:calibration_error_bound}}کران بالای خطای واسنجی مدل‌های جانشین}{91}{equation.4.29}%
 \contentsline {myequations}{\numberline {\ref *{eq:proof_delta_star_lower}}نامساوی کران پایین حاشیه فیزیکی اقدام انتخاب‌شده}{92}{equation.4.30}%
@@ -63,6 +63,6 @@
 \contentsline {myequations}{\numberline {\ref *{eq:chernoff_eval_bound}}نامساوی تعداد شبیه‌سازی‌های لازم در ارزیابی \lr {UPPAAL-SMC}}{107}{equation.5.2}%
 \contentsline {myequations}{\numberline {\ref *{eq:cohen_d}}شاخص اندازه اثر کوهن برای مقایسه میانگین‌ها}{129}{equation.5.3}%
 \contentsline {myequations}{\numberline {\ref *{eq:wilcoxon_stat}}آماره آزمون زوجی رتبه‌دار ویلکاکسون}{129}{equation.5.4}%
-\contentsline {myequations}{\numberline {\ref *{eq:vargha_delaney_a12}}شاخص اندازه اثر ناپارامتری وارگا-دلانی}{129}{equation.5.5}%
-\contentsline {myequations}{\numberline {\ref *{eq:mcnemar_test}}آماره کای‌دو و احتمال دقیق آزمون زوجی مک‌نمار}{129}{equation.5.6}%
-\contentsline {myequations}{\numberline {\ref *{eq:app_state_vector_12d}}بردار وضعیت ۱۲ بعدی شبکه حسگر چهارگره‌ای}{150}{equation.آ.1}%
+\contentsline {myequations}{\numberline {\ref *{eq:vargha_delaney_a12}}شاخص اندازه اثر ناپارامتری وارگا-دلانی}{130}{equation.5.5}%
+\contentsline {myequations}{\numberline {\ref *{eq:mcnemar_test}}آماره کای‌دو و احتمال دقیق آزمون زوجی مک‌نمار}{130}{equation.5.6}%
+\contentsline {myequations}{\numberline {\ref *{eq:app_state_vector_12d}}بردار وضعیت ۱۲ بعدی شبکه حسگر چهارگره‌ای}{151}{equation.آ.1}%

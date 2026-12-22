@@ -38,3 +38,5 @@
 | **Internal Architecture (vs. سلسله‌مراتبی درونی)** | **`داخلی`** | ❌ `سلسله[\s\u200c]*مراتبی[\s\u200c]+درونی` | Avoid pleonasm with دوسطحی and literary درونی; align with معماری داخلی |
 | **Unforeseen Conditions Orthography** | **`پیش‌بینی‌نشده`** | ❌ `پیش[\s\u200c]+بینی\s+نشده` | Enforce ZWNJ in compound adjective پیش‌بینی‌نشده |
 | **Unforeseen Conditions Phrasing** | **`شرایط پیش‌بینی‌نشده`** | ❌ `سناریوهای[\s\u200c]+پویای[\s\u200c]+پیش[\s\u200c]+بینی[\s\u200c]+نشده` | Avoid stacked modifier phrase سناریوهای پویای پیش‌بینی‌نشده; standardize to شرایط پیش‌بینی‌نشده |
+| **Soft QoS Goals (اهداف نرم کیفیت خدمات)** | **`اهداف نرم کیفیت خدمات`** | ❌ `نیازمندی[\s\u200c]*های\s+نرم\s+کیفیت\s+خدمات` | Simpler CS/SE phrasing avoiding software-requirement ambiguity of نیازمندی‌های نرم |
+| **Real-Time Runtime Tautology** | **`بلادرنگ`** | ❌ `بلادرنگ\s+در\s+زمان[\s\u200c]*اجرا` | Avoid tautological pairing of بلادرنگ (real-time) with در زمان اجرا (at runtime) |

@@ -3514,6 +3514,26 @@
       "pattern": "فراپارامترهای\\s+پایه",
       "replacement": "فراپارامترها",
       "desc": "Omit redundant 'پایه' on proposed hyperparameters."
+    },
+    {
+      "pattern": "کران[\\s\\u200c]*های\\s+بهینگی\\s+پارتو",
+      "replacement": "جبهه بهینگی پارتو / موازنه بهینه پارتو",
+      "desc": "Use Pareto front or Pareto trade-off instead of Pareto optimality bounds"
+    },
+    {
+      "pattern": "نیازمندی[\\s\\u200c]*های\\s+نرم\\s+کیفیت\\s+خدمات",
+      "replacement": "اهداف نرم کیفیت خدمات",
+      "desc": "Simpler CS/SE phrasing avoiding software-requirement ambiguity of نیازمندی‌های نرم"
+    },
+    {
+      "pattern": "بلادرنگ\\s+در\\s+زمان[\\s\\u200c]*اجرا",
+      "replacement": "بلادرنگ",
+      "desc": "Avoid tautological pairing of بلادرنگ (real-time) with در زمان اجرا (at runtime)"
+    },
+    {
+      "pattern": "شواهد\\s+تجربی[^.\\n]{0,120}شواهد\\s+تجربی",
+      "replacement": "شواهد تجربی ... مستند (از تکرار در یک جمله پرهیز شود)",
+      "desc": "Avoid duplicating شواهد تجربی within the same sentence"
     }
   ],
   "raw_line_rules": [
@@ -4106,6 +4126,11 @@
       "pattern": "مبناهای\\s+مقایسه",
       "replacement": "مرجع‌های کنترلی",
       "desc": "Avoid clunky plural مبناهای مقایسه and مقایسه...مقایسه echo in captions (keep singular مبنای مقایسه)"
+    },
+    {
+      "pattern": "\\$[^$]+\\$\\s+تا\\s+\\$[^$]*\\\\text\\{(?:ms|Hz|dB|m/s)\\}[^$]*\\$",
+      "replacement": "$20$ تا $50$ میلی‌ثانیه / \\lr{$5.0$--$5.5$\\,m/s}",
+      "desc": "Prevent XePersian BiDi unit swapping (e.g. 20 تا ms 50) between RTL تا and math-mode units"
     }
   ]
 }

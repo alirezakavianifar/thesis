@@ -62,3 +62,5 @@
 | **فضای وفقی (به جای فضای تصمیم‌گیری)** | **`فضای وفقی / فضای عمل`** | ❌ `فضاهای?\s+تصمیم[\u200c\s]?گیری` | Avoid redundant 'فضای تصمیم‌گیری'; use standard CS/SE 'فضای وفقی' or 'فضای عمل'. |
 | **ابعاد فضای عمل (به جای ابعاد تصمیم)** | **`بعد / ابعاد فضای عمل یا متغیر کنترلی`** | ❌ `(?:بعد|ابعاد)\s+تصمیم(?!\s*گیر)` | Standardize action-space dimension phrasing. |
 | **فراپارامترها (به جای فراپارامترهای پایه)** | **`فراپارامترها`** | ❌ `فراپارامترهای\s+پایه` | Omit redundant 'پایه' on proposed hyperparameters. |
+| **BiDi Numeric Unit Ranges** | **`$20$ تا $50$ میلی‌ثانیه / \lr{$5.0$--$5.5$\,m/s}`** | ❌ `\$[^$]+\$\s+تا\s+\$[^$]*\\text\{(?:ms|Hz|dB|m/s)\}[^$]*\$` | Prevent XePersian BiDi unit swapping (e.g. 20 تا ms 50) between RTL تا and math-mode units |
+| **Empirical Evidence Echo** | **`شواهد تجربی ... مستند (از تکرار در یک جمله پرهیز شود)`** | ❌ `شواهد\s+تجربی[^.\n]{0,120}شواهد\s+تجربی` | Avoid duplicating شواهد تجربی within the same sentence |

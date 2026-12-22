@@ -44,3 +44,4 @@
 | **Multiplicative Reward Combination** | **`ضرب ... در ... / حاصل‌ضرب ...`** | ❌ `ترکیب[\s\u200c]+ضربی` | Avoid dense calque ترکیب ضربی (multiplicative combination); use simple ضرب ... در ... or حاصل‌ضرب |
 | **Prior Data Collection (vs. Aggregation)** | **`جمع‌آوری داده پیش از استقرار / جمع‌آوری داده‌های پیشین`** | ❌ `تجم(?:ی|ي)ع[\s\u200c]+پیشین[\s\u200c]+داده(?:[\s\u200c]*ها)?` | Use جمع‌آوری (data collection) instead of تجمیع (aggregation) for pre-deployment dataset collection; enforce Persian ی and ZWNJ داده‌ها |
 | **Stage-1 Nominal Action Phrasing** | **`اقدام پایه تولیدشده در مرحله ۱ ($)`** | ❌ `اقدام[\s\u200c]+پایه[\s\u200c]+مرحله[\s\u200c]*[۱1]` | Unpack stacked noun phrase اقدام پایه مرحله ۱ for clarity |
+| **Pareto Front (جبهه بهینگی پارتو)** | **`جبهه بهینگی پارتو / موازنه بهینه پارتو`** | ❌ `کران[\s\u200c]*های\s+بهینگی\s+پارتو` | Use Pareto front or Pareto trade-off instead of Pareto optimality bounds |

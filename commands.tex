@@ -459,6 +459,11 @@
    \sfcode`\.=1000\relax}}
 \makeatother
 
+% Prevent inline math equations from breaking across lines
+\relpenalty=10000
+\binoppenalty=10000
+\emergencystretch=1.5em
+
 % Robust macros for RS-DRL+ and architectural patterns
 \xspaceaddexceptions{، ؛ » \footnote \LTRfootnote ^^^^200c}
 \DeclareRobustCommand{\rsdrlplus}{\lr{\mbox{RS-DRL\textsuperscript{+}}}\xspace}
