@@ -32,6 +32,11 @@ This skill manages bibliographic references and citations across `thesis_full_to
 - **Tool URLs**: Use `\footnote{<Short Persian label>: \lr{\url{...}}}` on first global mention.
 - **Strict Prohibition**: Never place `\LTRfootnote` inside `\section`, `\subsection`, `\subsubsection`, `\paragraph`, `\caption`, or `tabular`.
 
+### 4. Table Citation Provenance (Strict Data-Source Rule)
+- Place inline `\cite{...}` inside **results tables** strictly on cells/columns whose **numerical values are actually taken from published articles** (e.g., literature `v1*` reference baselines or reported `NSGA-III >100 s` timings).
+- Do **not** attach `\cite{...}` next to competing algorithm names for rows measured by **this dissertation's own experimental re-runs**; instead, keep algorithmic introduction citations in the setup section and point to them via one concise table footnote.
+- **Preserve source footnotes during table splits**: Whenever splitting a table, verify that every cell-level literature-source footnote is carried over to its new companion table (never silently dropped).
+
 ---
 
 ## Automated Citation & Footnote Audit Runbooks

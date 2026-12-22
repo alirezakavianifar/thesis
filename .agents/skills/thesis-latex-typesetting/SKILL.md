@@ -31,13 +31,12 @@ Wrap math expressions, custom algorithm macros (`\rsdrlplus`, `\sgos`, etc.), or
 - Wrapping `\ref` in `\lr{...}` deactivates `\AutoPersianDigits` and forces Latin digits (`4-5`).
 - Cross-references must remain bare: `شکل \ref{fig:...}`, `جدول \ref{tab:...}`, `بخش \ref{sec:...}`.
 
-### 4. Table Width & Margin Overflow Prevention
-- Tables must never overflow text margins.
-- Always use bounded column widths:
-  ```latex
-  \begin{tabular}{|p{2.5cm}|p{6.0cm}|p{5.1cm}|}
-  ```
-- Use `\small` or `\footnotesize` inside tables.
+### 4. Table Width, Readability & BiDi Header Standards
+- Tables must never overflow text margins; use bounded column widths (`p{...}`), `\small` or `\footnotesize`, and tuned `\tabcolsep` (e.g., `3.5pt`–`4pt`).
+- **Split overloaded comparison tables**: Do not pack 14+ mixed rows into one table. Split symmetrically into (A) proposed novelty variants and internal baselines vs. (B) proposed anchor against external competing representative articles, mirroring the split across related metric tables (e.g., survival and utility).
+- **No mixed regimes or sample sizes in one column**: Never mix compiled, uncompiled Python, and literature timings, or `N=20` and `N=200` runs, inside one column. Split into separate columns/tables and move repeated units (`ms`, `MB`, `×`) once into headers.
+- **No repeated status strings**: Replace repeated text like `عدم همگرایی` with `---` plus one table footnote to prevent `\resizebox` shrinking.
+- **RTL-safe column headers**: Avoid mixed Persian/English math parentheticals like `($v_3 -$ جانشین)` or `(\% $\uparrow$؛ $N=200$)` because XePersian BiDi flips brackets. Use clean two-line Persian + `\lr{(...)}` headers and place formula/direction notes in the table footnote.
 
 ### 5. Footnote Conventions
 - Move non-acronym English equivalents, acronym expansions, author names, and tool URLs to `\LTRfootnote{...}` or `\footnote{...}` on **first mention globally across the entire dissertation** (not per chapter).
