@@ -95,10 +95,10 @@ def build_part2(prs) -> None:
     s = prs.slides.add_slide(prs.slide_layouts[6])
     apply_content_chrome(s, "نتایج `DeltaIoT` (سطح اول): خروج از بهینه محلی (`RQ1`)", "فصل پنجم  |  همگرایی روش RS-DRL", 28, CORE_TOTAL, TOTAL_SLIDES)
 
-    add_image_contain(s, FIGS / "figure1_main_convergence.png", MARGIN_X, Inches(1.28), Inches(7.45), Inches(4.84),
+    add_image_contain(s, FIGS / "multiobjective_deltaiotv1.png", MARGIN_X, Inches(1.28), Inches(7.45), Inches(4.80),
                       frame=True, frame_bg=WHITE, border_color=BORDER, pad=0.08)
-    add_textbox(s, MARGIN_X, Inches(6.14), Inches(7.45), Inches(0.24),
-                "منحنی‌های همگرایی یادگیری در `DeltaIoTv1` (میانگین پاداش در برابر گام‌های آموزش)",
+    add_textbox(s, MARGIN_X, Inches(6.12), Inches(7.45), Inches(0.24),
+                "شکل ۵-۲: منحنی‌های یادگیری چندهدفه در `DeltaIoTv1` (میانگین پاداش در برابر گام‌های آموزش)",
                 size_pt=9.4, color=MUTED, align=PP_ALIGN.CENTER)
 
     # Right KPI + insights
@@ -106,11 +106,11 @@ def build_part2(prs) -> None:
     add_card(s, kx, Inches(1.28), kw, Inches(1.36), fill_color=SAGE_DEEP, border_color=EMERALD,
              accent_color=EMERALD, accent_side="top", accent_thickness=0.07)
     add_textbox(s, kx + Inches(0.14), Inches(1.42), kw - Inches(0.28), Inches(0.68),
-                "+286.7%", size_pt=34, color=FOREST, bold=True, align=PP_ALIGN.CENTER,
+                "0.9905", size_pt=34, color=FOREST, bold=True, align=PP_ALIGN.CENTER,
                 anchor=MSO_ANCHOR.MIDDLE, rtl=False)
     add_textbox(s, kx + Inches(0.14), Inches(2.12), kw - Inches(0.28), Inches(0.42),
-                "بهبود مقدار `Q` نسبت به `DQN` پایه (بدون بازآموزی)",
-                size_pt=11.0, color=FOREST, bold=True, align=PP_ALIGN.CENTER)
+                "پاداش مجانبی چندهدفه در `DeltaIoTv1` (`2,266` گام تا آستانه)",
+                size_pt=10.6, color=FOREST, bold=True, align=PP_ALIGN.CENTER)
 
     add_card(s, kx, Inches(2.82), kw, Inches(3.30), fill_color=WHITE, border_color=BORDER,
              accent_color=BLUE, accent_side="top")
@@ -137,7 +137,8 @@ def build_part2(prs) -> None:
     add_takeaway_strip(s, "**پاسخ به `RQ1`:** تزریق کنترل‌شده پاداش خوش‌بینانه در بافر بازپخش، عامل را به‌طور پایدار از بهینه‌های محلی که `DQN` و `HER` در آن متوقف می‌شوند خارج می‌کند.",
                        top=Inches(6.42), height=Inches(0.46), size_pt=11.4)
     set_notes(s, "۱.۵ دقیقه | مجموع: ۳۴:۴۲", [
-        "در نمودار سمت چپ، تفاوت واضح پایداری همگرایی RS-DRL با DQN پایه، HER و Soft HER کاملاً آشکار است.",
+        "شکل ۵-۲ منحنی یادگیری چندهدفه در DeltaIoTv1 است: تفاوت واضح پایداری همگرایی RS-DRL (پاداش مجانبی 0.9905 در 2,266 گام) با DQN پایه، HER و Soft HER کاملاً آشکار است.",
+        "همچنین در داده‌های غیربرخط، بهبود مقدار Q نسبت به DQN پایه تا +286.7% گزارش شده است.",
         "جداول کامل اهداف کمینه‌سازی برای هر دو نسخه v1 و v1.1 در اسلاید پشتیبان B2 آمده است.",
     ])
 
@@ -186,9 +187,9 @@ def build_part2(prs) -> None:
              "`−28.18%` اتلاف در `v2 TT` vs. `DLASER+`", fill_color=GOLD_SOFT, text_color=GOLD,
              border_color=GOLD_BORDER, size_pt=9.2, bold=True)
 
-    # Bottom: rho sensitivity figure + compact callout
-    add_image_contain(s, FIGS / "figure_rho_sensitivity.png", MARGIN_X, Inches(4.02), Inches(7.90), Inches(2.24),
-                      frame=True, frame_bg=WHITE, border_color=BORDER, pad=0.06)
+    # Bottom: canonical Ch. 5 Fig. 5-5 (ablation_rho.png) + compact callout
+    add_image_contain(s, FIGS / "ablation_rho.png", MARGIN_X, Inches(4.00), Inches(7.90), Inches(2.28),
+                      frame=True, frame_bg=WHITE, border_color=BORDER, pad=0.05)
 
     add_card(s, Inches(8.68), Inches(4.02), Inches(4.10), Inches(2.24),
              fill_color=GOLD_SOFT, border_color=GOLD_BORDER, accent_color=GOLD, accent_side="right")
@@ -307,7 +308,7 @@ def build_part2(prs) -> None:
         ("MU-RS-DRL", "0.6407", "آرایش متراکم `93.5%` | `σ = 0.0905`", EMERALD),
         ("CM-RS-DRL", "0.6422", "پایین‌ترین پراکندگی | `σ = 0.0870`", FOREST),
         ("RS-DRL+", "0.6073", "بالاترین بقا (`70.5%`) | پالایش ۱-گام", GOLD),
-        ("CPQ / COptiDICE", "0.496 / 0.372", "سیاست انفعالی (`51–86%` پراکنده)", CRIMSON),
+        ("CPQ / COptiDICE", "0.496 / 0.372", "`51–86%` آرایش پراکنده", CRIMSON),
     ]
     mw, mgap = Inches(2.89), Inches(0.224)
     mx0 = SLIDE_W - MARGIN_X - mw
@@ -320,7 +321,7 @@ def build_part2(prs) -> None:
         add_textbox(s, x + Inches(0.10), Inches(5.74), mw - Inches(0.26), Inches(0.26),
                     f"**`{mv}`**  —  {md}", size_pt=9.0, color=INK, align=PP_ALIGN.RIGHT, bold_color=mc)
 
-    add_takeaway_strip(s, "**مقایسه با `Safe RL`:** الگوریتم‌های `CPQ` و `COptiDICE` با محافظه‌کاری افراطی به پرواز پراکنده تن می‌دهند؛ `SG-OS` با مشوق مطلوبیت و کاهش **`31%` انحراف معیار** (`MU` vs `RS-DRL`) از افت مقادیر `Q` جلوگیری می‌کند.",
+    add_takeaway_strip(s, "**مقایسه با `Safe RL`:** روش‌های `CPQ` و `COptiDICE` به پرواز پراکنده تن می‌دهند؛ `SG-OS` با **`31%` کاهش `σ`** از افت مقادیر `Q` جلوگیری می‌کند.",
                        top=Inches(6.38), height=Inches(0.50), size_pt=10.8)
     set_notes(s, "۱.۶ دقیقه | مجموع: ۴۱:۱۲", [
         "نمودار راست (جعبه‌ای) مقایسه مطلوبیت مأموریت d_norm است: MU-RS-DRL و CM-RS-DRL بسیار متراکم‌تر و بالاتر از CPQ و COptiDICE قرار دارند.",
@@ -368,10 +369,10 @@ def build_part2(prs) -> None:
     s = prs.slides.add_slide(prs.slide_layouts[6])
     apply_content_chrome(s, "تحلیل حذف اجزا و حساسیت بُعد زیرفضای `TreeSHAP` (`m`)", "فصل پنجم  |  مطالعه حذفی و موازنه پارتو", 34, CORE_TOTAL, TOTAL_SLIDES)
 
-    add_image_contain(s, FIGS / "figure_rq3_pareto_frontier.png", MARGIN_X, Inches(1.28), Inches(5.78), Inches(4.84),
+    add_image_contain(s, FIGS / "fig_novelties_pareto_frontier.png", MARGIN_X, Inches(1.28), Inches(5.78), Inches(4.84),
                       frame=True, frame_bg=WHITE, border_color=BORDER, pad=0.06)
     add_textbox(s, MARGIN_X, Inches(6.14), Inches(5.78), Inches(0.24),
-                "موازنه پارتو میان تأخیر تصمیم‌گیری و نرخ بقای پرواز در `DARTSim`",
+                "شکل ۵-۱۴: موازنه پارتو میان تأخیر تصمیم‌گیری و بقای پرواز در `DARTSim`",
                 size_pt=9.3, color=MUTED, align=PP_ALIGN.CENTER)
 
     # Top-right: TreeSHAP ranking mini table
@@ -428,10 +429,16 @@ def build_part2(prs) -> None:
     s = prs.slides.add_slide(prs.slide_layouts[6])
     apply_content_chrome(s, "انتقال معماری `RS-DRL+` به `DeltaIoTv2` (`4,096` گزینه؛ `RQ2, RQ3`)", "فصل پنجم  |  تأیید اصل شمول و مقیاس‌پذیری", 35, CORE_TOTAL, TOTAL_SLIDES)
 
-    add_image_contain(s, FIGS / "fig_deltaiot_scalability_latency.png", Inches(6.76), Inches(1.28), Inches(6.02), Inches(3.38),
+    add_image_contain(s, FIGS / "fig_deltaiot_scalability_latency.png", Inches(6.76), Inches(1.24), Inches(6.02), Inches(3.16),
                       frame=True, frame_bg=WHITE, border_color=BORDER, pad=0.06)
-    add_image_contain(s, FIGS / "fig_deltaiot_pareto_frontier.png", MARGIN_X, Inches(1.28), Inches(6.02), Inches(3.38),
+    add_textbox(s, Inches(6.76), Inches(4.42), Inches(6.02), Inches(0.26),
+                "شکل ۵-۱۸: تأخیر تصمیم‌گیری در `v1` (`216`) و `v2` (`4,096`) در برابر `DLASER+` و `PRISM`",
+                size_pt=8.9, color=MUTED, align=PP_ALIGN.CENTER)
+    add_image_contain(s, FIGS / "fig_deltaiot_pareto_frontier.png", MARGIN_X, Inches(1.24), Inches(6.02), Inches(3.16),
                       frame=True, frame_bg=WHITE, border_color=BORDER, pad=0.06)
+    add_textbox(s, MARGIN_X, Inches(4.42), Inches(6.02), Inches(0.26),
+                "شکل ۵-۱۷: موازنه پارتو در `DeltaIoTv1` تحت تداخل شدید (`44%` چرخه؛ میانگین اتلاف `16.95%`)",
+                size_pt=8.9, color=MUTED, align=PP_ALIGN.CENTER)
 
     # Bottom crisp scalability table (tab:scalability)
     add_rtl_table(
@@ -440,7 +447,7 @@ def build_part2(prs) -> None:
         rows=[
             ["`v1` — روش `RS-DRL` (سطح ۱)", "`15`", "`216`", "`2,266`", "`0.9905`", "همگرایی پایدار بدون بازآموزی"],
             ["**`v1` — معماری `RS-DRL+`**", "`15`", "`216`", "**`1,710`** (`−24.5%`)", "**`0.9950`**", "همگرایی سریع‌تر و مرز پارتوی بهتر"],
-            ["`v2` — روش `RS-DRL` (بدون هدایت)", "`37`", "`4,096`", "—", "واگرایی (`< 0.40`)", "نیاز به هدایت `SG-OS` در `4,096`"],
+            ["`v2` — روش `RS-DRL` (بدون هدایت)", "`37`", "`4,096`", "—", "واگرایی (زیر `0.40`)", "نیاز به هدایت `SG-OS` در `4,096`"],
             ["**`v2` — معماری `RS-DRL+`**", "`37`", "**`4,096`**", "**`18,450`**", "**`0.9912`**", "**اتلاف `8.07%` (`−37.88%` vs. `DLASER+`)، تأخیر `0.22 ms`**"],
         ],
         col_widths_frac=[0.27, 0.08, 0.12, 0.15, 0.14, 0.24],
@@ -531,11 +538,11 @@ def build_part2(prs) -> None:
         s, MARGIN_X, Inches(1.30), CONTENT_W, Inches(4.78),
         headers=["پرسش", "نوآوری متناظر", "راهکار تحلیلی / معماری", "شاهد تجربی شاخص"],
         rows=[
-            ["**`RQ1`**", "نوآوری ۱: `RS-DRL`", "تزریق خوش‌بینی برنولی (`ρ = 0.30`) در بافر بازپخش", "`+286.7%` مقدار `Q` vs. `DQN`؛ عبور پایدار بدون بازآموزی"],
+            ["**`RQ1`**", "نوآوری ۱: `RS-DRL`", "تزریق خوش‌بینی برنولی (`ρ = 0.30`) در بافر بازپخش", "`0.9905` در `DeltaIoTv1`؛ `+286.7%` مقدار `Q` غیربرخط"],
             ["**`RQ2`**", "نوآوری ۲ و ۴: تفکیک زمانی", "هم‌افزایی `r_env × r_smc` + عدم نیاز به بازآموزی در رانش", "ثبات در تداخل `44%` چرخه‌ها؛ انتقال بدون بازنویسی به `v2`"],
             ["**`RQ3`**", "نوآوری ۳: مقیاس `4,096`", "استنتاج `O(1)` جدا از یادگیری و `SG-OS` در مقیاس بالا", "`18,450` گام، پاداش `0.9912`، تأخیر **`0.22 ms`** (`−37.88%` اتلاف)"],
             ["**`RQ4`**", "یکپارچه‌سازی `UPPAAL-SMC`", "وارسی مدل آماری ناهمگام با کران چرنوف (`N_sim = 4,612`)", "`DeltaIoTv1` `TTS`: **`−17.94%`** اتلاف و **`−88.45%`** تأخیر (`p < 0.001`)"],
-            ["**`RQ5`**", "نوآوری ۶: `CA-EPV` (`PG-ALR`)", "گزاره ۱ (`|N(a₀)| ≤ 2m+1`) + `TreeSHAP` + کامپایل `Numba`", "میانه **`0.489 ms`**، بیشینه **`0.977 ms`** (`< 8.5 KB RAM`)؛ `4.7×` سریع‌تر از `Shield`"],
+            ["**`RQ5`**", "نوآوری ۶: `CA-EPV` (`PG-ALR`)", "گزاره ۱ (`|N(a₀)| ≤ 2m+1`) + `TreeSHAP` + کامپایل `Numba`", "میانه **`0.489 ms`**، سقف **`0.977 ms`** (زیر `8.5 KB`)؛ `4.7×` سریع‌تر از `Shield`"],
             ["**`RQ6`**", "نوآوری ۵: `SG-OS` + گزاره ۲", "حاشیه بازیابی `M(s,a)` + `U_inc` + دروازه تنش محیطی", "`70.5%` بقا در `2,000` پرواز (vs. `65.0%` `Shield`)؛ کاهش **`31%`** پراکندگی"],
         ],
         col_widths_frac=[0.09, 0.22, 0.34, 0.35],

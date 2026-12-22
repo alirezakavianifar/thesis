@@ -969,7 +969,7 @@ def build_part1(prs) -> None:
                 "در `DeltaIoT`: `N_sim = 4,612`  ←  تأخیر **`3.82 s`**",
                 size_pt=10.4, color=CRIMSON, bold=True, align=PP_ALIGN.CENTER)
 
-    add_takeaway_strip(s, "**گلوگاه زمانی اثبات‌شده:** اجرای `3.82 s` ابزار `UPPAAL-SMC` در برابر سقف `50 ms` پروازی (**۷۶ برابر کندتر**) ← **ضرورت مطلق جداسازی ناهمگام در پس‌زمینه.**",
+    add_takeaway_strip(s, "**گلوگاه زمانی اثبات‌شده:** اجرای `3.82 s` ابزار `UPPAAL-SMC` در برابر سقف **۵۰ میلی‌ثانیه** پروازی (**۷۶ برابر کندتر**) ← **ضرورت جداسازی ناهمگام در پس‌زمینه.**",
                        top=Inches(6.34), height=Inches(0.54), fill=CRIMSON_SOFT, accent=CRIMSON, size_pt=11.5)
     set_notes(s, "۱.۷ دقیقه | مجموع: ۲۳:۰۸", [
         "نمودار (الف) رشد غیرخطی تعداد شبیه‌سازی مونت‌کارلو را بر حسب نصف پهنای بازه اطمینان δ و سطح خطای معناداری α نشان می‌دهد.",
@@ -1046,12 +1046,12 @@ def build_part1(prs) -> None:
                     desc_e, size_pt=8.9, color=MUTED, align=PP_ALIGN.RIGHT)
         cy += h + Inches(0.14)
 
-    # Left column: fig_mu_vs_rs_metrics.png + TD loss badge
-    add_image_contain(s, FIGS / "fig_mu_vs_rs_metrics.png", MARGIN_X, Inches(1.28), Inches(5.72), Inches(3.62),
+    # Left column: canonical Ch. 4 Fig. 4-8 (fig_failure_selection_mechanism.png) + TD loss badge
+    add_image_contain(s, FIGS / "fig_failure_selection_mechanism.png", MARGIN_X, Inches(1.36), Inches(5.72), Inches(3.26),
                       frame=True, frame_bg=WHITE, border_color=BORDER, pad=0.06)
-    add_textbox(s, MARGIN_X, Inches(4.94), Inches(5.72), Inches(0.26),
-                "مقایسه توزیع شکل‌دهی و معیارهای کلیدی `MU-RS-DRL` در برابر `RS-DRL` یکنواخت",
-                size_pt=9.4, color=MUTED, align=PP_ALIGN.CENTER)
+    add_textbox(s, MARGIN_X, Inches(4.68), Inches(5.72), Inches(0.50),
+                "شکل ۴-۸: (الف) احتمال شکل‌دهی بر حسب قیود ارضاشده و انحراف مرزی؛\n(ب) پاداش خوش‌بینانه پویا متناسب با مشوق مطلوبیت (`[0.30, 0.70]`)",
+                size_pt=9.1, color=MUTED, align=PP_ALIGN.CENTER, line_spacing=1.18)
 
     add_card(s, MARGIN_X, Inches(5.26), Inches(5.72), Inches(0.92),
              fill_color=WHITE, border_color=BORDER, accent_color=EMERALD, accent_side="top")
