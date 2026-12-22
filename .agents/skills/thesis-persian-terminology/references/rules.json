@@ -922,8 +922,8 @@
     },
     {
       "pattern": "دالان[\\s\\u200c]+(?:پروازی[\\s\\u200c]+)?ملایم",
-      "replacement": "سطح ملایم دالان پروازی",
-      "desc": "Mildness modifies the constraint level, not flight corridor; use سطح ملایم دالان پروازی"
+      "replacement": "سطح آسان دالان پروازی",
+      "desc": "Mildness modifies the constraint level, not flight corridor; use سطح آسان دالان پروازی"
     },
     {
       "pattern": "ماتریس[\\s\\u200c]+(?:ارزیابی[\\s\\u200c]+\\$?2\\{?,\\}?000|بنچ[\\s\\u200c]*مارک)",
@@ -3499,6 +3499,21 @@
       "pattern": "اقدام[\\s\\u200c]+پایه[\\s\\u200c]+مرحله[\\s\\u200c]*[۱1]",
       "replacement": "اقدام پایه تولیدشده در مرحله ۱ ($)",
       "desc": "Unpack stacked noun phrase اقدام پایه مرحله ۱ for clarity"
+    },
+    {
+      "pattern": "فضاهای?\\s+تصمیم[\\u200c\\s]?گیری",
+      "replacement": "فضای وفقی / فضای عمل",
+      "desc": "Avoid redundant 'فضای تصمیم‌گیری'; use standard CS/SE 'فضای وفقی' or 'فضای عمل'."
+    },
+    {
+      "pattern": "(?:بعد|ابعاد)\\s+تصمیم(?!\\s*گیر)",
+      "replacement": "بعد / ابعاد فضای عمل یا متغیر کنترلی",
+      "desc": "Standardize action-space dimension phrasing."
+    },
+    {
+      "pattern": "فراپارامترهای\\s+پایه",
+      "replacement": "فراپارامترها",
+      "desc": "Omit redundant 'پایه' on proposed hyperparameters."
     }
   ],
   "raw_line_rules": [
@@ -3999,8 +4014,8 @@
     },
     {
       "pattern": "محور\\s+شکسته",
-      "replacement": "برش در محور عمودی",
-      "desc": "Replace opaque محور شکسته with clearer data-visualization wording برش در محور عمودی"
+      "replacement": "حذف بازه میانی محور عمودی",
+      "desc": "Replace opaque محور شکسته with clearer data-visualization wording حذف بازه میانی محور عمودی"
     },
     {
       "pattern": "(?<![آ-ی\\u200c])(?:نا)?همخوان(?:ی)?(?![آ-ی\\u200c])",
@@ -4061,6 +4076,36 @@
       "pattern": "Aerodynamic\\s+Stall",
       "replacement": "(حذف در بافت بیش‌سرعتی؛ ناپایداری حرکتی)",
       "desc": "Aerodynamic stall occurs at low speed/high AoA, not overspeed spikes"
+    },
+    {
+      "pattern": "برش\\s+در\\s+محور\\s+عمودی",
+      "replacement": "حذف بازه میانی محور عمودی",
+      "desc": "Clarify broken y-axis wording; برش sounds like slicing data rather than omitting the middle range"
+    },
+    {
+      "pattern": "سطح\\s+ملایم",
+      "replacement": "سطح آسان",
+      "desc": "Use the simpler symmetric triad آسان / متوسط / سخت instead of سطح ملایم for flight corridor constraint levels"
+    },
+    {
+      "pattern": "(?:سطح|شرایط)\\s+سخت[\\s\\u200c]*گیرانه(?:\\s+دالان|\\s+\\$v_3\\$)",
+      "replacement": "سطح سخت / شرایط سخت",
+      "desc": "Use the simpler symmetric triad آسان / متوسط / سخت for flight corridor constraint levels"
+    },
+    {
+      "pattern": "ثبت\\s+[۳سه3]\\s+جهش\\s+شدید",
+      "replacement": "ثبت ۳ جهش سرعت",
+      "desc": "Avoid vague dramatic modifier شدید and name the spiked quantity (سرعت)"
+    },
+    {
+      "pattern": "روش[\\s\\u200c]*های\\s+رقیب\\s+بیرونی",
+      "replacement": "روش‌های رقیب",
+      "desc": "Remove awkward بیرونی calque (*external baselines*); use روش‌های رقیب"
+    },
+    {
+      "pattern": "مبناهای\\s+مقایسه",
+      "replacement": "مرجع‌های کنترلی",
+      "desc": "Avoid clunky plural مبناهای مقایسه and مقایسه...مقایسه echo in captions (keep singular مبنای مقایسه)"
     }
   ]
 }

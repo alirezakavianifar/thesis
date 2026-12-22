@@ -8,7 +8,7 @@
 \contentsline {myequations}{\numberline {\ref *{eq:q_learning_update}}رابطه به‌روزرسانی تابع ارزش در یادگیری $Q$}{25}{equation.2.8}%
 \contentsline {myequations}{\numberline {\ref *{eq:dqn_loss_base}}تابع زیان شبکه $Q$ عمیق (\lr {DQN})}{26}{equation.2.9}%
 \contentsline {myequations}{\numberline {\ref *{eq:deltaiot_snr}}رابطه نسبت سیگنال به نویز در کانال بی‌سیم \lr {DeltaIoT}}{27}{equation.2.10}%
-\contentsline {myequations}{\numberline {\ref *{eq:deltaiot_pdr}}رابطه نرخ تحویل بسته بر پایه نسبت سیگنال به نویز}{28}{equation.2.11}%
+\contentsline {myequations}{\numberline {\ref *{eq:deltaiot_pdr}}رابطه نرخ تحویل بسته بر حسب نسبت سیگنال به نویز}{28}{equation.2.11}%
 \contentsline {myequations}{\numberline {\ref *{eq:deltaiot_E_total}}مجموع مصرف انرژی کل شبکه \lr {DeltaIoT}}{29}{equation.2.12}%
 \contentsline {myequations}{\numberline {\ref *{eq:deltaiot_E_node}}مصرف انرژی گره حسگر در حالات ارسال، دریافت و گوش‌دادن}{29}{equation.2.13}%
 \contentsline {myequations}{\numberline {\ref *{eq:P_total}}نرخ کل اتلاف بسته در شبکه \lr {DeltaIoT}}{29}{equation.2.14}%

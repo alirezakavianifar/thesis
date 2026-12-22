@@ -59,3 +59,6 @@
 | **Explicit Validity Axes** | **`اعتبار داخلی، اعتبار خارجی و اعتبار سازه`** | ❌ `اعتبار\s+داخلی\s*،\s*خارجی\s+و\s+سازه` | Repeat اعتبار explicitly across all three Threats to Validity axes for clarity. |
 | **Complexity Reduction Verb** | **`کاهش دادن / کاهش یافتن`** | ❌ `تقلیل[\s\u200c]+(?:داده|می[\s\u200c]*دهد|دادن|یافته|می[\s\u200c]*یابد|یافتن)` | Avoid heavy/literary تقلیل for algorithmic complexity reduction; use simple CS/SE کاهش |
 | **Cross-Domain Application Results** | **`نتایج اعمال بین‌دامنه‌ای`** | ❌ `یافته[\s\u200c]*های[\s\u200c]+انتقال[\s\u200c]+بین[\s\u200c]+دامنه[\s\u200c]*ای` | Align with existing اعمال بین‌دامنه‌ای rule (avoid stiff یافته‌های انتقال بین‌دامنه‌ای) |
+| **فضای وفقی (به جای فضای تصمیم‌گیری)** | **`فضای وفقی / فضای عمل`** | ❌ `فضاهای?\s+تصمیم[\u200c\s]?گیری` | Avoid redundant 'فضای تصمیم‌گیری'; use standard CS/SE 'فضای وفقی' or 'فضای عمل'. |
+| **ابعاد فضای عمل (به جای ابعاد تصمیم)** | **`بعد / ابعاد فضای عمل یا متغیر کنترلی`** | ❌ `(?:بعد|ابعاد)\s+تصمیم(?!\s*گیر)` | Standardize action-space dimension phrasing. |
+| **فراپارامترها (به جای فراپارامترهای پایه)** | **`فراپارامترها`** | ❌ `فراپارامترهای\s+پایه` | Omit redundant 'پایه' on proposed hyperparameters. |
