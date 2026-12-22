@@ -76,3 +76,7 @@ compiled_docx/
 
 # Test compile directory
 test_compile/
+
+# Temporary presentation QA renders and bytecode
+presentation/qa_renders/
+presentation/__pycache__/
