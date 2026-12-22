@@ -50,11 +50,11 @@
 \contentsline {myequations}{\numberline {\ref *{eq:shap_projection}}شاخص حساسیت توضیح‌پذیر \lr {TreeSHAP} برای ابعاد کنترلی}{85}{equation.4.20}%
 \contentsline {myequations}{\numberline {\ref *{eq:xai_neighborhood}}تعریف همسایگی ۱-گام در زیرفضای حساسیت توضیح‌پذیر}{85}{equation.4.21}%
 \contentsline {myequations}{\numberline {\ref *{eq:complexity_bound}}نامساوی کران کاردینالیتی مجموعه کاندیداهای همسایگی (گزاره ۱)}{86}{equation.4.22}%
-\contentsline {myequations}{\numberline {\ref *{eq:compliance_vector}}بردار انطباق مدل‌های جانشین برای ارزیابی قیود}{87}{equation.4.23}%
-\contentsline {myequations}{\numberline {\ref *{eq:tensor_eval_bound}}کران بالای تعداد ارزیابی‌های مدل‌های جانشین}{87}{equation.4.24}%
+\contentsline {myequations}{\numberline {\ref *{eq:compliance_vector}}بردار انطباق مدل‌های جانشین برای ارزیابی قیود}{88}{equation.4.23}%
+\contentsline {myequations}{\numberline {\ref *{eq:tensor_eval_bound}}کران بالای تعداد ارزیابی‌های مدل‌های جانشین}{88}{equation.4.24}%
 \contentsline {myequations}{\numberline {\ref *{eq:alr_selection}}قاعده تصمیم‌گیری محافظت‌شده و مشروط به تنش محیطی (\pgalr )}{89}{equation.4.25}%
 \contentsline {myequations}{\numberline {\ref *{eq:app_invariant3_formal}}نامساوی حفظ سازگاری با قیود در پالایش محلی}{90}{equation.4.26}%
-\contentsline {myequations}{\numberline {\ref *{eq:proof_fallback_mean_bound}}نامساوی کران میانگین حاشیه فیزیکی در شاخه پشتیبان}{91}{equation.4.27}%
+\contentsline {myequations}{\numberline {\ref *{eq:proof_fallback_mean_bound}}نامساوی کران میانگین حاشیه فیزیکی در شاخه پشتیبان}{90}{equation.4.27}%
 \contentsline {myequations}{\numberline {\ref *{eq:proof_jgate_monotone}}نامساوی یکنوایی تابع هدف محافظت‌شده روی کاندیداهای سازگار}{91}{equation.4.28}%
 \contentsline {myequations}{\numberline {\ref *{eq:calibration_error_bound}}کران بالای خطای واسنجی مدل‌های جانشین}{91}{equation.4.29}%
 \contentsline {myequations}{\numberline {\ref *{eq:proof_delta_star_lower}}نامساوی کران پایین حاشیه فیزیکی اقدام انتخاب‌شده}{92}{equation.4.30}%

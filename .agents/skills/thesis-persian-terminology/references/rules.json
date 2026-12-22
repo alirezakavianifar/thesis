@@ -3534,6 +3534,56 @@
       "pattern": "شواهد\\s+تجربی[^.\\n]{0,120}شواهد\\s+تجربی",
       "replacement": "شواهد تجربی ... مستند (از تکرار در یک جمله پرهیز شود)",
       "desc": "Avoid duplicating شواهد تجربی within the same sentence"
+    },
+    {
+      "pattern": "برمی[\\s\\u200c]+انگیزد",
+      "replacement": "فعال نگه می‌دارد / باعث ... می‌شود",
+      "desc": "Avoid literary/emotional verb برمی‌انگیزد for RL policy gradients; use active CS/ML wording"
+    },
+    {
+      "pattern": "اولویت[\\s\\u200c]+بخشی",
+      "replacement": "در اولویت قرار دادن / اولویت دادن به",
+      "desc": "Unpack heavy nominalization اولویت‌بخشی into clear verb phrase"
+    },
+    {
+      "pattern": "بارگزاری",
+      "replacement": "بارگذاری",
+      "desc": "Misspelled بارگزاری; use بارگذاری with ذ"
+    },
+    {
+      "pattern": "دینامیک\\s+واقعی\\s+سیستم\\s+فیزیکی",
+      "replacement": "دینامیک فیزیکی سیستم",
+      "desc": "Avoid redundant واقعی inside دینامیک واقعی سیستم فیزیکی"
+    },
+    {
+      "pattern": "(?:حاشیه|متناظر)(?:\\s+ایمنی)?\\s+فیزیکی\\s+واقعی",
+      "replacement": "حاشیه/متناظر (ایمنی) فیزیکی",
+      "desc": "Avoid redundant واقعی after فیزیکی"
+    },
+    {
+      "pattern": "بازآرایی\\s+بلادرنگ",
+      "replacement": "تصمیم‌گیری / بازپیکربندی",
+      "desc": "Avoid imprecise بازآرایی بلادرنگ for soft-QoS DeltaIoT cycles"
+    },
+    {
+      "pattern": "ترکیبی[\\s\\u200c]+ضربی",
+      "replacement": "ترکیبی",
+      "desc": "Extends ترکیب ضربی ban; avoid redundant ضربی after ترکیبی"
+    },
+    {
+      "pattern": "قیود\\s+پنهان",
+      "replacement": "قیود کیفی",
+      "desc": "UPPAAL-SMC constraints are explicit quality constraints, not hidden"
+    },
+    {
+      "pattern": "متضاد",
+      "replacement": "متعارض",
+      "desc": "Use متعارض (conflicting objectives allowing trade-off) instead of متضاد (contradictory)"
+    },
+    {
+      "pattern": "استقلال\\s+کامل\\s+از\\s+دانش\\s+دامنه",
+      "replacement": "استقلال از دانش دامنه",
+      "desc": "Drop overstated کامل; formal specs/surrogate models are still instantiated per domain"
     }
   ],
   "raw_line_rules": [
@@ -4131,6 +4181,41 @@
       "pattern": "\\$[^$]+\\$\\s+تا\\s+\\$[^$]*\\\\text\\{(?:ms|Hz|dB|m/s)\\}[^$]*\\$",
       "replacement": "$20$ تا $50$ میلی‌ثانیه / \\lr{$5.0$--$5.5$\\,m/s}",
       "desc": "Prevent XePersian BiDi unit swapping (e.g. 20 تا ms 50) between RTL تا and math-mode units"
+    },
+    {
+      "pattern": "(?:بستر|محیط)\\s+\\\\lr\\{(?:DeltaIoT|DeltaIoTv1|DeltaIoTv1\\.1|DeltaIoTv2|DARTSim)\\}",
+      "replacement": "\\lr{DeltaIoT/DARTSim}",
+      "desc": "Remove redundant wrapper word بستر/محیط immediately before named testbeds"
+    },
+    {
+      "pattern": "سقف\\s+بودجه\\s+زمانی\\s+محدود|بازه\\s+بودجه\\s+زمانی\\s+باقیمانده|افق\\s+کل\\s+بودجه\\s+آموزش|درصد\\s+بودجه\\s+زمانی\\s+چرخه",
+      "replacement": "مهلت/محدودیت زمانی / زمان باقی‌مانده / افق کل آموزش / درصد زمان چرخه",
+      "desc": "Avoid stacked or calqued بودجه outside the canonical CA-EPV pattern name (بودجه زمانی مقید)"
+    },
+    {
+      "pattern": "دیگر\\s+الگوریتم[\\u200c\\s]+های\\s+رقیب|روش[\\u200c\\s]+های\\s+رقیب\\s+و\\s+پایه|روش[\\u200c\\s]+های\\s+پایه\\s+و\\s+رقیب|\\bرقبای\\s+مبتنی\\s+بر\\s+هدف\\b",
+      "replacement": "دیگر الگوریتم‌ها / روش‌های پایه و مورد مقایسه / روش‌های مبتنی بر هدف",
+      "desc": "Avoid redundant رقیب/رقبا when stacked with دیگر/پایه or naming compared baselines"
+    },
+    {
+      "pattern": "(?:(?<!سه\\s)(?<!دو\\s)نسخه|شبکه(?:\\s+حسگر)?)\\s+\\\\lr\\{DeltaIoTv(?:1\\.1|1|2)\\}",
+      "replacement": "\\lr{DeltaIoTv1} / \\lr{DeltaIoTv1.1} / \\lr{DeltaIoTv2}",
+      "desc": "Avoid redundant نسخه or شبکه directly before versioned DeltaIoTv* testbed names (keep Ch. 2 release descriptors like نسخه بزرگ‌مقیاس)"
+    },
+    {
+      "pattern": "(?<![\\w\\u200c])یافت\\s+شده\\b",
+      "replacement": "یافت‌شده (یا حذف در موارد حشوآمیز مانند اولین بهینه محلی)",
+      "desc": "Enforce ZWNJ in یافت‌شده and omit when redundant"
+    },
+    {
+      "pattern": "بازه\\s+نرمال\\u200c?شده\\s+\\$[^$]*\\[0,\\s*1\\]",
+      "replacement": "بازه $... [0, 1]$",
+      "desc": "Avoid redundant نرمال‌شده directly before explicit [0, 1] interval"
+    },
+    {
+      "pattern": "پرسش‌های\\s+احتمالاتی\\s+زمان[\\s\\u200c]*مقید",
+      "replacement": "فرمول‌های \\lr{MITL}",
+      "desc": "Replace heavy calque پرسش‌های احتمالاتی زمان‌مقید with exact فرمول‌های MITL"
     }
   ]
 }
