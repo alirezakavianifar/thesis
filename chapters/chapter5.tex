@@ -304,7 +304,7 @@
 \small
 \begin{tabular}{|l|cccc|}
 \hline
-\textbf{روش} & \textbf{چندهدفه} & \textbf{مصرف انرژی} & \textbf{تلفات بسته‌ها} & \textbf{تأخیر ارسال} \\ \hline
+\textbf{روش} & \textbf{\shortstack{چندهدفه\strut\\(وزنی، $\uparrow$)\strut}} & \textbf{\shortstack{مصرف انرژی\strut\\(از \lr{C}، $\uparrow$)\strut}} & \textbf{\shortstack{اتلاف بسته‌ها\strut\\(از $\%$، $\uparrow$)\strut}} & \textbf{\shortstack{تأخیر ارسال\strut\\(از \lr{s}، $\uparrow$)\strut}} \\ \hline
 \multicolumn{5}{|l|}{\textbf{\lr{DeltaIoTv1}}} \\ \hline
 \lr{RS-DRL} & $\mathbf{0.9905}$ & $\mathbf{0.9756}$ & $\mathbf{0.9850}$ & $\mathbf{0.9964}$ \\
 \lr{RS-DRL-HER} & $0.6120$ & $0.5810$ & $0.5230$ & $0.5940$ \\
@@ -317,7 +317,7 @@
 \lr{DQN} & $0.4200$ & $0.3800$ & $0.3510$ & $0.3720$ \\ \hline
 \end{tabular}
 \smallskip
-\parbox{0.92\linewidth}{\scriptsize \textbf{توضیح واحدها:} مقادیر جدول، پاداش مجانبی نرمال‌شده و بدون بُعد در بازه $[0, 1]$ (مقادیر بالاتر مطلوب‌تر) هستند. واحد فیزیکی معیارهای پایه (مطابق جداول \ref{tab:tts_goals} و \ref{tab:tt_goals}) عبارت‌اند از: مصرف انرژی بر حسب کولن (\lr{C})، تلفات بسته‌ها بر حسب درصد ($\%$)، تأخیر ارسال بر حسب ثانیه (\lr{s}) و معیار چندهدفه به‌صورت ترکیب وزنی نرمال‌شده این سه معیار (رابطه \ref{eq:deltaiot_reward_pareto}).}
+\parbox{0.92\linewidth}{\scriptsize \textbf{توضیح واحدها:} مقادیر جدول، پاداش مجانبی نرمال‌شده و بدون بُعد در بازه $[0, 1]$ (مقادیر بالاتر مطلوب‌تر) هستند. واحد فیزیکی معیارهای پایه (مطابق جداول \ref{tab:tts_goals} و \ref{tab:tt_goals}) عبارت‌اند از: مصرف انرژی بر حسب کولن (\lr{C})، اتلاف بسته‌ها بر حسب درصد ($\%$)، تأخیر ارسال بر حسب ثانیه (\lr{s}) و معیار چندهدفه به‌صورت ترکیب وزنی نرمال‌شده این سه معیار (رابطه \ref{eq:deltaiot_reward_pareto}).}
 \end{table}
 
 در ارزیابی سرعت همگرایی (تعداد گام‌ها تا نخستین عبور از آستانه هدف $0.9$)، روش \lr{RS-DRL} تنها روشی بود که به این آستانه دست یافت؛ این روش در \lr{DeltaIoTv1} پس از $2{,}266$ گام (چندهدفه)، $2{,}310$ گام (مصرف انرژی)، $2{,}290$ گام (تلفات بسته‌ها) و $2{,}280$ گام (تأخیر ارسال) از آستانه عبور کرد و در \lr{DeltaIoTv1.1} نیز به ترتیب پس از $19{,}296$، $19{,}450$، $19{,}380$ و $19{,}410$ گام به آن رسید. در مقابل، هیچ‌یک از سه روش مورد مقایسه (\lr{RS-DRL-HER}، \lr{RS-DRL-SoftHER} و \lr{DQN}) در هیچ‌کدام از چهار هدف و دو نسخه \lr{DeltaIoT} در طول افق آموزش به آستانه $0.9$ نرسیدند.
@@ -344,14 +344,14 @@
 
 \begin{table}[htbp]
 \centering
-\caption{کیفیت خدمات سیستم برای اهداف ترکیبی \lr{TTS}}
+\caption{مقایسه کیفیت خدمات برای اهداف ترکیبی \lr{TTS} در \lr{DeltaIoTv1}}
 \label{tab:tts_goals}
 \small
 \begin{tabular}{|l|ccc|}
 \hline
-\textbf{روش (\lr{DeltaIoTv1})} & \textbf{اتلاف بسته‌ها (\% $\downarrow$)} & \textbf{تأخیر (\lr{s} $\downarrow$)} & \textbf{مصرف انرژی (\lr{C} $\downarrow$)} \\ \hline
+\textbf{روش} & \textbf{اتلاف بسته‌ها (\% $\downarrow$)} & \textbf{تأخیر (\lr{s} $\downarrow$)} & \textbf{مصرف انرژی (\lr{C} $\downarrow$)} \\ \hline
 \lr{RS-DRL} & $\mathbf{10.578}$ & $\mathbf{0.097}$ & $\mathbf{12.882}$ \\ 
-\lr{DLASER+} & $12.890$ & $0.840$ & $13.020$ \\ 
+\lr{DLASER+} \cite{weyns2022deep} & $12.890$ & $0.840$ & $13.020$ \\ 
 \lr{Reference}$^\dagger$ & $14.230$ & $0.100$ & $13.100$ \\ \hline
 \end{tabular}
 \smallskip
@@ -360,7 +360,7 @@
 
 \begin{table}[htbp]
 \centering
-\caption{کیفیت خدمات سیستم برای اهداف آستانه‌ای مطلق \lr{TT}}
+\caption{مقایسه کیفیت خدمات برای اهداف آستانه‌ای مطلق \lr{TT} در \lr{DeltaIoTv1} و \lr{DeltaIoTv2}}
 \label{tab:tt_goals}
 \small
 \begin{tabular}{|l|c|c|c|c|}
@@ -368,8 +368,8 @@
 \multirow{2}{*}{\textbf{روش}} & \multicolumn{2}{c|}{\textbf{\lr{DeltaIoTv1}}} & \multicolumn{2}{c|}{\textbf{\lr{DeltaIoTv2}}} \\ \cline{2-5}
  & \textbf{اتلاف بسته‌ها (\% $\downarrow$)} & \textbf{تأخیر (\lr{s} $\downarrow$)} & \textbf{اتلاف بسته‌ها (\% $\downarrow$)} & \textbf{تأخیر (\lr{s} $\downarrow$)} \\ \hline
 \lr{RS-DRL} & $\mathbf{7.153}$ & $\mathbf{0.098}$ & $\mathbf{9.330}^*$ & $0.251$ \\
-\lr{DLASER+} & $7.980$ & $0.840$ & $12.990$ & $0.470$ \\
-\lr{ML4EAS} & $8.450$ & $0.320$ & $10.560$ & $0.350$ \\
+\lr{DLASER+} \cite{weyns2022deep} & $7.980$ & $0.840$ & $12.990$ & $0.470$ \\
+\lr{ML4EAS} \cite{quin2019efficient} & $8.450$ & $0.320$ & $10.560$ & $0.350$ \\
 \lr{Reference}$^\dagger$ & $7.100$ & $0.100$ & $8.950$ & $\mathbf{0.100}$ \\ \hline
 \end{tabular}
 \smallskip
