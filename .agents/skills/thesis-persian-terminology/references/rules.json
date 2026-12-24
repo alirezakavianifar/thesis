@@ -1482,7 +1482,7 @@
     },
     {
       "pattern": "انطباق\\s+مقید(?:\\s+شبکه)?",
-      "replacement": "بهینه‌سازی مقید انطباق / مسئله انطباق شبکه تحت قیود کیفی",
+      "replacement": "بهینه‌سازی مقید انطباق / مسأله انطباق شبکه تحت قیود کیفی",
       "desc": "Opaque phrase انطباق مقید; use بهینه‌سازی مقید انطباق"
     },
     {
@@ -2631,9 +2631,9 @@
       "desc": "Replace English loanword لیست with standard Persian فهرست"
     },
     {
-      "pattern": "\\bمساله\\b",
-      "replacement": "مسئله",
-      "desc": "Enforce hamza orthography مسئله over مساله"
+      "pattern": "مس[ئا]له",
+      "replacement": "مسأله",
+      "desc": "Enforce hamza orthography مسأله over مسئله and مساله"
     },
     {
       "pattern": "(?:ضریب[\\s\\u200c]+مقیاس[\\s\\u200c]+(?:خطای[\\s\\u200c]+)?کسری|خطای[\\s\\u200c]+کسری|انحراف[\\s\\u200c]+کسری)",
@@ -2957,7 +2957,7 @@
     },
     {
       "pattern": "چالش\\s+دانشگاهی\\s+محض",
-      "replacement": "مسئله‌ای صرفاً نظری / چالش پژوهشی",
+      "replacement": "مسأله‌ای صرفاً نظری / چالش پژوهشی",
       "desc": "Avoid calqued چالش دانشگاهی محض in favor of simpler CS/SE phrasing"
     },
     {
@@ -3584,6 +3584,31 @@
       "pattern": "استقلال\\s+کامل\\s+از\\s+دانش\\s+دامنه",
       "replacement": "استقلال از دانش دامنه",
       "desc": "Drop overstated کامل; formal specs/surrogate models are still instantiated per domain"
+    },
+    {
+      "pattern": "اندازه‌گیری[\\s\\u200c]+تجربی",
+      "replacement": "اندازه‌گیری",
+      "desc": "Pleonasm: measurement is inherently empirical; drop redundant تجربی"
+    },
+    {
+      "pattern": "نمونه‌سازی[\\s\\u200c]*های[\\s\\u200c]+تجربی",
+      "replacement": "نمونه‌سازی‌ها",
+      "desc": "Architectural instantiations are not empirical; drop redundant تجربی"
+    },
+    {
+      "pattern": "شواهد[\\s\\u200c]+تجربی[\\s\\u200c]+و[\\s\\u200c]+نتایج",
+      "replacement": "شواهد و نتایج",
+      "desc": "Avoid heavy redundant تجربی alongside نتایج"
+    },
+    {
+      "pattern": "می[\\s\\u200c]*سنجد(?![آ-ی\\u200c])",
+      "replacement": "ارزیابی / محاسبه / اندازه‌گیری / بررسی می‌کند",
+      "desc": "Replace catch-all active verb می‌سنجد with exact, echo-free CS/SE verbs"
+    },
+    {
+      "pattern": "پیکربندی[\\s\\u200c]+آزمایشگاهی",
+      "replacement": "تنظیمات آزمایش",
+      "desc": "Avoid literal calque پیکربندی آزمایشگاهی for software/simulation-based evaluation setup; use تنظیمات آزمایش to distinguish from system/control پیکربندی"
     }
   ],
   "raw_line_rules": [

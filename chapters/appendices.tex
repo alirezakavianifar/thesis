@@ -317,19 +317,19 @@ s_t = \big\langle &E = [0.3,\, 0.3,\, 0.25,\, 0.25], \\
 \caption{فهرست کامل فراپارامترهای آموزش یادگیری تقویتی عمیق و شبیه‌سازی سیستم‌های هدف (هماهنگ با جدول \ref{tab:hyperparameter_catalog_thesis})}
 \label{tab:app_full_hyperparams}
 \resizebox{\textwidth}{!}{%
-\begin{tabular}{|p{4.2cm}|p{4.0cm}|p{5.8cm}|}
+\begin{tabular}{|p{4.5cm}|p{3.9cm}|p{5.6cm}|}
 \hline
 \textbf{فراپارامتر} & \textbf{مقدار تنظیم‌شده} & \textbf{توضیح فنی و کارکرد} \\ \hline
-معماری شبکه در \lr{DARTSim} & \lr{MLP $7 \times 64 \times 64 \times 60$ (ReLU)} & مدل اصلی \lr{DARTSim} روی بردار ۷ بعدی و ۶۰ پیکربندی (و $17 \times 128 \times 128 \times 8$ در پیش‌آزمایش غیربرخط ۸گانه) \\ \hline
-معماری شبکه در \lr{DeltaIoT} & \lr{MLP $2 \times 128$ (ReLU)} & تقریب‌گر ارزش در فضاهای ۲۱۶ تا ۴۰۹۶ گزینه شبکه حسگر بی‌سیم \\ \hline
-نرخ یادگیری \lr{Adam} ($\eta$) & $10^{-3}$ & گام به‌روزرسانی بهینه‌ساز \lr{Adam} ($\beta_1=0.9, \beta_2=0.999$) در آزمایش‌های اصلی (جدول \ref{tab:hyperparameter_catalog_thesis}) \\ \hline
-ضریب تنزیل پاداش‌های آتی ($\gamma$) & $0.99$ & وزن‌دهی به پاداش‌های تجمعی آتی در افق مارکوف ($d=1$ در \lr{DARTSim}) \\ \hline
-اندازه دسته آموزش ($B$) & $64$ ($256$ در آزمون هم‌روندی) & تعداد نمونه‌های واکشی‌شده در هر به‌روزرسانی گرادیان \\ \hline
-ظرفیت بافر بازپخش ($N$) & ظرفیت کل $10^5$ / $30{,}000$ (\lr{DARTSim}) / $20{,}000$ (\lr{DeltaIoT}) & زیرمجموعه برگزیده $30{,}000$ گذار با حفظ نسبت کلاس‌ها از $50{,}000$ گذار ثبت‌شده (با نرخ شکست $90.98\%$) \\ \hline
-دوره همگام‌سازی شبکه هدف ($C$) & $500$ (\lr{DARTSim}) / $200$ (\lr{DeltaIoT}) & همگام‌سازی سخت دوره‌ای ($\tau_{\text{soft}}=1.0$ در پولییاک) \\ \hline
-پارامترهای شکل‌دهی (\sgos) & $\rho = 0.30$، $\rho_{\text{base}} = 0.65$، $\alpha = 2.0$، $\sigma_\Delta = 0.05$، $\beta = 1.0$، $\gamma_u = 0.40$ & نرخ شکل‌دهی پایه و فراپارامترهای حاشیه بازیابی و مشوق مطلوبیت ($r_{\text{base}}^{\text{MU}}=0.30, \mu=0.40$) \\ \hline
-پارامترهای بافر اطمینان (\cmrsdrl) & $\tau = 0.80$، $\lambda_{\text{margin}} = 0.30$، $\lambda_{\text{util}} = 0.30$، $r_{\text{base}}^{\text{CM}} = 0.70$ & نرمال‌سازی حاشیه اضافه و تقویت پاداش ایمن در مرزهای آستانه‌ای \\ \hline
-بُعد حساسیت و تنش (\pgalr) & $m = 3$ ($\delta_{\text{hop}} \le 1$)، $\lambda_{\text{tie}} = 0.05$، $\epsilon_{\text{threshold}} = 0.60$ / $0.80$ & $m=3$ بعد برتر \lr{TreeSHAP}، آستانه تنش $0.60$ (\lr{DARTSim}) و $0.80$ (\lr{DeltaIoT})، سقف زمانی \lr{$<3.5\,\text{ms}$} \\ \hline
+\lr{Network Architecture (DARTSim)} & \lr{MLP $7 \times 64 \times 64 \times 60$ (ReLU)} & مدل اصلی \lr{DARTSim} روی بردار ۷ بعدی و ۶۰ پیکربندی (و $17 \times 128 \times 128 \times 8$ در پیش‌آزمایش غیربرخط ۸گانه) \\ \hline
+\lr{Network Architecture (DeltaIoT)} & \lr{MLP $2 \times 128$ (ReLU)} & تقریب‌گر ارزش در فضاهای ۲۱۶ تا ۴۰۹۶ گزینه شبکه حسگر بی‌سیم \\ \hline
+\lr{Adam Learning Rate} ($\eta$) & $10^{-3}$ & گام به‌روزرسانی بهینه‌ساز \lr{Adam} ($\beta_1=0.9, \beta_2=0.999$) در آزمایش‌های اصلی (جدول \ref{tab:hyperparameter_catalog_thesis}) \\ \hline
+\lr{Discount Factor} ($\gamma$) & $0.99$ & وزن‌دهی به پاداش‌های تجمعی آتی در افق مارکوف ($d=1$ در \lr{DARTSim}) \\ \hline
+\lr{Batch Size} ($B$) & $64$ ($256$ در آزمون هم‌روندی) & تعداد نمونه‌های واکشی‌شده در هر به‌روزرسانی گرادیان \\ \hline
+\lr{Replay Buffer Capacity} ($N$) & ظرفیت کل $10^5$ / $30{,}000$ (\lr{DARTSim}) / $20{,}000$ (\lr{DeltaIoT}) & زیرمجموعه برگزیده $30{,}000$ گذار با حفظ نسبت کلاس‌ها از $50{,}000$ گذار ثبت‌شده (با نرخ شکست $90.98\%$) \\ \hline
+\lr{Target Network Sync Interval} ($C$) & $500$ (\lr{DARTSim}) / $200$ (\lr{DeltaIoT}) & همگام‌سازی سخت دوره‌ای ($\tau_{\text{soft}}=1.0$ در پولییاک) \\ \hline
+\lr{Shaping Hyperparameters} (\sgos) & $\rho = 0.30$، $\rho_{\text{base}} = 0.65$، $\alpha = 2.0$، $\sigma_\Delta = 0.05$، $\beta = 1.0$، $\gamma_u = 0.40$ & نرخ شکل‌دهی پایه و فراپارامترهای حاشیه بازیابی و مشوق مطلوبیت ($r_{\text{base}}^{\text{MU}}=0.30, \mu=0.40$) \\ \hline
+\lr{Margin Buffer Hyperparameters} (\cmrsdrl) & $\tau = 0.80$، $\lambda_{\text{margin}} = 0.30$، $\lambda_{\text{util}} = 0.30$، $r_{\text{base}}^{\text{CM}} = 0.70$ & نرمال‌سازی حاشیه اضافه و تقویت پاداش ایمن در مرزهای آستانه‌ای \\ \hline
+\lr{Sensitivity \& Stress Gate} (\pgalr) & $m = 3$ ($\delta_{\text{hop}} \le 1$)، $\lambda_{\text{tie}} = 0.05$، $\epsilon_{\text{threshold}} = 0.60$ / $0.80$ & $m=3$ بعد برتر \lr{TreeSHAP}، آستانه تنش $0.60$ (\lr{DARTSim}) و $0.80$ (\lr{DeltaIoT})، سقف زمانی \lr{$<3.5\,\text{ms}$} \\ \hline
 \end{tabular}%
 }
 \end{table}
@@ -366,7 +366,7 @@ s_t = \big\langle &E = [0.3,\, 0.3,\, 0.25,\, 0.25], \\
 \chapter{مصنوعات پیاده‌سازی و پکیج بازتولید}
 \label{chap:appendix_reproducibility}
 
-برای پایبندی به اصول علم باز\LTRfootnote{Open Science} و تکرارپذیری مستقل کلیه شواهد تجربی رساله حاضر، تمامی کدهای منبع، اسکریپت‌های واسط، داده‌های ثبت‌شده محیطی و سوابق عملیاتی و فایل‌های کانتینر داکر در دسترس محققان قرار گرفته است.
+برای پایبندی به اصول علم باز\LTRfootnote{Open Science} و تکرارپذیری مستقل کلیه نتایج رساله حاضر، تمامی کدهای منبع، اسکریپت‌های واسط، داده‌های ثبت‌شده محیطی و سوابق عملیاتی و فایل‌های کانتینر داکر در دسترس محققان قرار گرفته است.
 
 \section{ساختار مخزن نرم‌افزاری و ماژول‌ها}
 \label{sec:app_repo_structure}

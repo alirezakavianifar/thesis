@@ -28,7 +28,7 @@
 | **Typical / Representative Value** | **`حدود (مقدار معمول)`** | ❌ `نمونه[\s\u200c]+نماینده` | Eliminate literal calque of representative sample |
 | **Performance Degradation** | **`افت عملکرد`** | ❌ `زوال\s+عملکرد` | Use CS/SE-standard افت عملکرد instead of literary زوال عملکرد |
 | **Static/Fixed Rules** | **`قواعد ثابت / قواعد ایستا`** | ❌ `قواعد\s+صلب` | Use CS/SE-standard قواعد ثابت/ایستا instead of mechanical calque قواعد صلب |
-| **Theoretical vs Practical Motivation** | **`مسئله‌ای صرفاً نظری / چالش پژوهشی`** | ❌ `چالش\s+دانشگاهی\s+محض` | Avoid calqued چالش دانشگاهی محض in favor of simpler CS/SE phrasing |
+| **Theoretical vs Practical Motivation** | **`مسأله‌ای صرفاً نظری / چالش پژوهشی`** | ❌ `چالش\s+دانشگاهی\s+محض` | Avoid calqued چالش دانشگاهی محض in favor of simpler CS/SE phrasing |
 | **Purpose Preposition (برای)** | **`برای`** | ❌ `به[\s\u200c]+منظور` | Replace bureaucratic به منظور / به‌منظور with simpler CS/SE برای |
 | **Primary Goal (هدف اصلی)** | **`هدف اصلی`** | ❌ `هدف\s+اصلی\s+جامع` | Eliminate pleonastic جامع on هدف اصلی |
 | **Multi-Second Latency (چند ثانیه زمان می‌برند)** | **`چند ثانیه زمان می‌برد / می‌برند`** | ❌ `ثانیه[\u200c ]*ها\s+طول\s+می[\u200c ]*کش` | Avoid literal English calque ثانیه‌ها طول می‌کشند (take seconds); use چند ثانیه زمان می‌برند |
@@ -69,3 +69,7 @@
 | **Literary verb برمی‌انگیزد** | **`فعال نگه می‌دارد / باعث ... می‌شود`** | ❌ `برمی[\s\u200c]+انگیزد` | Avoid literary/emotional verb برمی‌انگیزد for RL policy gradients; use active CS/ML wording |
 | **Nominalization اولویت‌بخشی** | **`در اولویت قرار دادن / اولویت دادن به`** | ❌ `اولویت[\s\u200c]+بخشی` | Unpack heavy nominalization اولویت‌بخشی into clear verb phrase |
 | **Found (یافت‌شده / حذف حشو)** | **`یافت‌شده (یا حذف در موارد حشوآمیز مانند اولین بهینه محلی)`** | ❌ `یافت\s+شده\b` | Enforce ZWNJ in یافت‌شده and omit when redundant |
+| **Redundant Empirical Measurement** | **`اندازه‌گیری`** | ❌ `اندازه‌گیری[\s\u200c]+تجربی` | Pleonasm: measurement is inherently empirical; drop redundant تجربی |
+| **Redundant Empirical Instantiation** | **`نمونه‌سازی‌ها`** | ❌ `نمونه‌سازی[\s\u200c]*های[\s\u200c]+تجربی` | Architectural instantiations are not empirical; drop redundant تجربی |
+| **Redundant Empirical Evidence & Results** | **`شواهد و نتایج`** | ❌ `شواهد[\s\u200c]+تجربی[\s\u200c]+و[\s\u200c]+نتایج` | Avoid heavy redundant تجربی alongside نتایج |
+| **Active Assessment Verb (می‌سنجد)** | **`ارزیابی / محاسبه / اندازه‌گیری / بررسی می‌کند`** | ❌ `می[\s\u200c]*سنجد(?![آ-ی\u200c])` | Replace catch-all active verb می‌سنجد with exact, echo-free CS/SE verbs |

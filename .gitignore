@@ -80,4 +80,5 @@ test_compile/
 # Temporary presentation QA renders, bytecode, and Office lock files
 presentation/qa_renders/
 presentation/__pycache__/
+presentation/audio/**/*.mp3
 ~$*

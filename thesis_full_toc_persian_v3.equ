@@ -1,68 +1,68 @@
-\contentsline {myequations}{\numberline {\ref *{eq:nonstationary_transition}}تغییر احتمالات گذار محیطی در شرایط غیرایستا}{22}{equation.2.2}%
-\contentsline {myequations}{\numberline {\ref *{eq:nonstationary_reward}}تغییر تابع پاداش محیطی در شرایط غیرایستا}{22}{equation.2.2}%
-\contentsline {myequations}{\numberline {\ref *{eq:mdp_transition_prob}}تعریف احتمال گذار در فرآیند تصمیم‌گیری مارکوف}{23}{equation.2.3}%
-\contentsline {myequations}{\numberline {\ref *{eq:bellman_expectation}}معادله انتظار بلمن برای تابع ارزش حالت}{23}{equation.2.4}%
-\contentsline {myequations}{\numberline {\ref *{eq:bellman_optimality}}معادله بهینگی بلمن برای تابع ارزش عمل}{23}{equation.2.5}%
-\contentsline {myequations}{\numberline {\ref *{eq:toy_bellman_s0}}معادله بلمن در حالت عادی مثال دوحالته}{24}{equation.2.7}%
-\contentsline {myequations}{\numberline {\ref *{eq:toy_bellman_s1}}معادله بلمن در حالت پرترافیک مثال دوحالته}{24}{equation.2.7}%
-\contentsline {myequations}{\numberline {\ref *{eq:q_learning_update}}رابطه به‌روزرسانی تابع ارزش در یادگیری $Q$}{25}{equation.2.8}%
-\contentsline {myequations}{\numberline {\ref *{eq:dqn_loss_base}}تابع زیان شبکه $Q$ عمیق (\lr {DQN})}{26}{equation.2.9}%
-\contentsline {myequations}{\numberline {\ref *{eq:deltaiot_snr}}رابطه نسبت سیگنال به نویز در کانال بی‌سیم \lr {DeltaIoT}}{27}{equation.2.10}%
-\contentsline {myequations}{\numberline {\ref *{eq:deltaiot_pdr}}رابطه نرخ تحویل بسته بر حسب نسبت سیگنال به نویز}{28}{equation.2.11}%
-\contentsline {myequations}{\numberline {\ref *{eq:deltaiot_E_total}}مجموع مصرف انرژی کل شبکه \lr {DeltaIoT}}{29}{equation.2.12}%
-\contentsline {myequations}{\numberline {\ref *{eq:deltaiot_E_node}}مصرف انرژی گره حسگر در حالات ارسال، دریافت و گوش‌دادن}{29}{equation.2.13}%
-\contentsline {myequations}{\numberline {\ref *{eq:P_total}}نرخ کل اتلاف بسته در شبکه \lr {DeltaIoT}}{29}{equation.2.14}%
-\contentsline {myequations}{\numberline {\ref *{eq:P_loss_path}}احتمال اتلاف بسته در طول یک مسیر چندگامی}{29}{equation.2.15}%
-\contentsline {myequations}{\numberline {\ref *{eq:L_total}}میانگین تأخیر ارسال بسته‌های تحویل‌شده}{30}{equation.2.16}%
-\contentsline {myequations}{\numberline {\ref *{eq:deltaiot_state_space}}تعریف فضای حالت سیستم در \lr {DeltaIoT}}{30}{equation.2.17}%
-\contentsline {myequations}{\numberline {\ref *{eq:deltaiot_action_space}}تعریف فضای عمل گسسته در \lr {DeltaIoT}}{31}{equation.2.18}%
-\contentsline {myequations}{\numberline {\ref *{eq:deltaiot_reward_pareto}}تابع پاداش چندهدفه مبتنی بر پارتو}{31}{equation.2.19}%
-\contentsline {myequations}{\numberline {\ref *{eq:deltaiot_reward_energy}}تابع پاداش کمینه‌سازی انرژی مصرفی}{31}{equation.2.20}%
-\contentsline {myequations}{\numberline {\ref *{eq:deltaiot_reward_tt}}تابع پاداش اهداف آستانه‌ای مطلق (\lr {TT})}{32}{equation.2.21}%
-\contentsline {myequations}{\numberline {\ref *{eq:deltaiot_reward_tts}}تابع پاداش ترکیبی دوآستانه‌ای و نقطه تنظیم (\lr {TTS})}{32}{equation.2.22}%
-\contentsline {myequations}{\numberline {\ref *{eq:optimal_policy_obj}}تابع هدف یافتن سیاست بهینه انطباق}{32}{equation.2.23}%
-\contentsline {myequations}{\numberline {\ref *{eq:cartesian_action_space}}ساختار حاصلضرب دکارتی فضای عمل شبکه}{32}{equation.2.24}%
-\contentsline {myequations}{\numberline {\ref *{eq:opt_min_energy}}تابع هدف کمینه‌سازی مصرف انرژی شبکه}{33}{equation.2.25}%
-\contentsline {myequations}{\numberline {\ref *{eq:opt_constraint_pl}}قید کیفی آستانه نرخ اتلاف بسته}{33}{equation.2.27}%
-\contentsline {myequations}{\numberline {\ref *{eq:opt_constraint_lat}}قید کیفی آستانه تأخیر ارسال بسته}{33}{equation.2.27}%
-\contentsline {myequations}{\numberline {\ref *{eq:dartsim_reward}}تابع پاداش چندهدفه در شبیه‌ساز \lr {DARTSim}}{40}{equation.2.28}%
-\contentsline {myequations}{\numberline {\ref *{eq:pbrs_shaped_reward}}تابع پاداش شکل‌دهی‌شده مبتنی بر پتانسیل (\lr {PBRS})}{50}{equation.3.1}%
-\contentsline {myequations}{\numberline {\ref *{eq:pbrs_potential_diff}}اختلاف تابع پتانسیل در شکل‌دهی پاداش (\lr {PBRS})}{50}{equation.3.2}%
-\contentsline {myequations}{\numberline {\ref *{eq:subsumption_limit}}ارزش حدی کاهش معماری \rsdrlplus به روش \lr {RS-DRL} در شرایط عادی}{60}{equation.4.1}%
-\contentsline {myequations}{\numberline {\ref *{eq:pure_inference_argmax}}انتخاب اقدام پایه بیشینه در مرحله استنتاج شبکه $Q$}{66}{equation.4.2}%
-\contentsline {myequations}{\numberline {\ref *{eq:rsdrl_mult_reward}}پاداش ترکیبی از حاصل‌ضرب بازخورد محیط و اعتبارسنجی صوری}{66}{equation.4.3}%
-\contentsline {myequations}{\numberline {\ref *{eq:bernoulli_shaping}}قانون تزریق تصادفی پاداش خوش‌بینانه در روش \lr {RS-DRL}}{71}{equation.4.4}%
-\contentsline {myequations}{\numberline {\ref *{eq:shaped_bellman_target}}مقدار هدف بلمن با پاداش شکل‌دهی‌شده}{71}{equation.4.5}%
-\contentsline {myequations}{\numberline {\ref *{eq:pctl_query}}پرس‌وجوی مشخصه ایمنی احتمالی در منطق \lr {MITL}}{74}{equation.4.6}%
-\contentsline {myequations}{\numberline {\ref *{eq:smc_acceptance_rule}}قاعده پذیرش دودویی مشخصه ایمنی در وارسی مدل آماری}{75}{equation.4.7}%
-\contentsline {myequations}{\numberline {\ref *{eq:r_smc_conjunction}}ترکیب عطفی سیگنال‌های پذیرش قیود ایمنی در \lr {UPPAAL-SMC}}{75}{equation.4.8}%
-\contentsline {myequations}{\numberline {\ref *{eq:chernoff_bound}}نامساوی کران چرنوف-هوفدینگ برای تعداد شبیه‌سازی‌های مونت‌کارلو}{76}{equation.4.9}%
-\contentsline {myequations}{\numberline {\ref *{eq:dqn_loss_rsdrlplus}}تابع زیان یادگیری \lr {TD} در معماری دوسطحی \rsdrlplus }{80}{equation.4.10}%
-\contentsline {myequations}{\numberline {\ref *{eq:recoverability_margin}}تعریف حاشیه بازیابی شکست در روش \mursdrl }{81}{equation.4.11}%
-\contentsline {myequations}{\numberline {\ref *{eq:delta_def_formula}}میانگین انحراف نسبی از آستانه روی الزامات نقض‌شده}{82}{equation.4.12}%
-\contentsline {myequations}{\numberline {\ref *{eq:utility_incentive}}تعریف مشوق مطلوبیت اقدام در روش \mursdrl }{82}{equation.4.13}%
-\contentsline {myequations}{\numberline {\ref *{eq:guided_prob}}احتمال شکل‌دهی هدایت‌شده پاداش در روش \mursdrl }{82}{equation.4.14}%
-\contentsline {myequations}{\numberline {\ref *{eq:dynamic_ropt}}پاداش خوش‌بینانه پویا مقیاس‌بندی‌شده با مطلوبیت اقدام}{83}{equation.4.15}%
-\contentsline {myequations}{\numberline {\ref *{eq:norm_conf_buffer}}بافر حاشیه اطمینان نرمال‌شده در روش \cmrsdrl }{83}{equation.4.16}%
-\contentsline {myequations}{\numberline {\ref *{eq:r_safe_cm}}پاداش گذار ایمن تقویت‌شده با بافر اطمینان در \cmrsdrl }{84}{equation.4.18}%
-\contentsline {myequations}{\numberline {\ref *{eq:r_cm_reshaped}}پاداش شکل‌دهی‌شده گذار ناموفق در \cmrsdrl }{84}{equation.4.18}%
-\contentsline {myequations}{\numberline {\ref *{eq:margin_gate}}کمینه حاشیه ارضای قیود و شاخص شدت تنش محیطی}{85}{equation.4.19}%
-\contentsline {myequations}{\numberline {\ref *{eq:shap_projection}}شاخص حساسیت توضیح‌پذیر \lr {TreeSHAP} برای ابعاد کنترلی}{85}{equation.4.20}%
-\contentsline {myequations}{\numberline {\ref *{eq:xai_neighborhood}}تعریف همسایگی ۱-گام در زیرفضای حساسیت توضیح‌پذیر}{85}{equation.4.21}%
-\contentsline {myequations}{\numberline {\ref *{eq:complexity_bound}}نامساوی کران کاردینالیتی مجموعه کاندیداهای همسایگی (گزاره ۱)}{86}{equation.4.22}%
-\contentsline {myequations}{\numberline {\ref *{eq:compliance_vector}}بردار انطباق مدل‌های جانشین برای ارزیابی قیود}{88}{equation.4.23}%
-\contentsline {myequations}{\numberline {\ref *{eq:tensor_eval_bound}}کران بالای تعداد ارزیابی‌های مدل‌های جانشین}{88}{equation.4.24}%
-\contentsline {myequations}{\numberline {\ref *{eq:alr_selection}}قاعده تصمیم‌گیری محافظت‌شده و مشروط به تنش محیطی (\pgalr )}{89}{equation.4.25}%
-\contentsline {myequations}{\numberline {\ref *{eq:app_invariant3_formal}}نامساوی حفظ سازگاری با قیود در پالایش محلی}{90}{equation.4.26}%
-\contentsline {myequations}{\numberline {\ref *{eq:proof_fallback_mean_bound}}نامساوی کران میانگین حاشیه فیزیکی در شاخه پشتیبان}{90}{equation.4.27}%
-\contentsline {myequations}{\numberline {\ref *{eq:proof_jgate_monotone}}نامساوی یکنوایی تابع هدف محافظت‌شده روی کاندیداهای سازگار}{91}{equation.4.28}%
-\contentsline {myequations}{\numberline {\ref *{eq:calibration_error_bound}}کران بالای خطای واسنجی مدل‌های جانشین}{91}{equation.4.29}%
-\contentsline {myequations}{\numberline {\ref *{eq:proof_delta_star_lower}}نامساوی کران پایین حاشیه فیزیکی اقدام انتخاب‌شده}{92}{equation.4.30}%
-\contentsline {myequations}{\numberline {\ref *{eq:proof_delta_a0_upper}}کران بالای حاشیه فیزیکی اقدام اولیه در انحراف شدید}{92}{equation.4.31}%
-\contentsline {myequations}{\numberline {\ref *{eq:total_performance_metric}}معیار عملکرد کل تجمعی در ارزیابی یادگیری}{103}{equation.5.1}%
-\contentsline {myequations}{\numberline {\ref *{eq:chernoff_eval_bound}}نامساوی تعداد شبیه‌سازی‌های لازم در ارزیابی \lr {UPPAAL-SMC}}{109}{equation.5.2}%
-\contentsline {myequations}{\numberline {\ref *{eq:cohen_d}}شاخص اندازه اثر کوهن برای مقایسه میانگین‌ها}{131}{equation.5.3}%
-\contentsline {myequations}{\numberline {\ref *{eq:wilcoxon_stat}}آماره آزمون زوجی رتبه‌دار ویلکاکسون}{131}{equation.5.4}%
-\contentsline {myequations}{\numberline {\ref *{eq:vargha_delaney_a12}}شاخص اندازه اثر ناپارامتری وارگا-دلانی}{131}{equation.5.5}%
-\contentsline {myequations}{\numberline {\ref *{eq:mcnemar_test}}آماره کای‌دو و احتمال دقیق آزمون زوجی مک‌نمار}{131}{equation.5.6}%
-\contentsline {myequations}{\numberline {\ref *{eq:app_state_vector_12d}}بردار وضعیت ۱۲ بعدی شبکه حسگر چهارگره‌ای}{152}{equation.آ.1}%
+\contentsline {myequations}{\numberline {\ref *{eq:nonstationary_transition}}تغییر احتمالات گذار محیطی در شرایط غیرایستا}{21}{equation.2.2}%
+\contentsline {myequations}{\numberline {\ref *{eq:nonstationary_reward}}تغییر تابع پاداش محیطی در شرایط غیرایستا}{21}{equation.2.2}%
+\contentsline {myequations}{\numberline {\ref *{eq:mdp_transition_prob}}تعریف احتمال گذار در فرآیند تصمیم‌گیری مارکوف}{22}{equation.2.3}%
+\contentsline {myequations}{\numberline {\ref *{eq:bellman_expectation}}معادله انتظار بلمن برای تابع ارزش حالت}{22}{equation.2.4}%
+\contentsline {myequations}{\numberline {\ref *{eq:bellman_optimality}}معادله بهینگی بلمن برای تابع ارزش عمل}{22}{equation.2.5}%
+\contentsline {myequations}{\numberline {\ref *{eq:toy_bellman_s0}}معادله بلمن در حالت عادی مثال دوحالته}{23}{equation.2.7}%
+\contentsline {myequations}{\numberline {\ref *{eq:toy_bellman_s1}}معادله بلمن در حالت پرترافیک مثال دوحالته}{23}{equation.2.7}%
+\contentsline {myequations}{\numberline {\ref *{eq:q_learning_update}}رابطه به‌روزرسانی تابع ارزش در یادگیری $Q$}{24}{equation.2.8}%
+\contentsline {myequations}{\numberline {\ref *{eq:dqn_loss_base}}تابع زیان شبکه $Q$ عمیق (\lr {DQN})}{25}{equation.2.9}%
+\contentsline {myequations}{\numberline {\ref *{eq:deltaiot_snr}}رابطه نسبت سیگنال به نویز در کانال بی‌سیم \lr {DeltaIoT}}{26}{equation.2.10}%
+\contentsline {myequations}{\numberline {\ref *{eq:deltaiot_pdr}}رابطه نرخ تحویل بسته بر حسب نسبت سیگنال به نویز}{27}{equation.2.11}%
+\contentsline {myequations}{\numberline {\ref *{eq:deltaiot_E_total}}مجموع مصرف انرژی کل شبکه \lr {DeltaIoT}}{28}{equation.2.12}%
+\contentsline {myequations}{\numberline {\ref *{eq:deltaiot_E_node}}مصرف انرژی گره حسگر در حالات ارسال، دریافت و گوش‌دادن}{28}{equation.2.13}%
+\contentsline {myequations}{\numberline {\ref *{eq:P_total}}نرخ کل اتلاف بسته در شبکه \lr {DeltaIoT}}{28}{equation.2.14}%
+\contentsline {myequations}{\numberline {\ref *{eq:P_loss_path}}احتمال اتلاف بسته در طول یک مسیر چندگامی}{28}{equation.2.15}%
+\contentsline {myequations}{\numberline {\ref *{eq:L_total}}میانگین تأخیر ارسال بسته‌های تحویل‌شده}{29}{equation.2.16}%
+\contentsline {myequations}{\numberline {\ref *{eq:deltaiot_state_space}}تعریف فضای حالت سیستم در \lr {DeltaIoT}}{29}{equation.2.17}%
+\contentsline {myequations}{\numberline {\ref *{eq:deltaiot_action_space}}تعریف فضای عمل گسسته در \lr {DeltaIoT}}{30}{equation.2.18}%
+\contentsline {myequations}{\numberline {\ref *{eq:deltaiot_reward_pareto}}تابع پاداش چندهدفه مبتنی بر پارتو}{30}{equation.2.19}%
+\contentsline {myequations}{\numberline {\ref *{eq:deltaiot_reward_energy}}تابع پاداش کمینه‌سازی انرژی مصرفی}{30}{equation.2.20}%
+\contentsline {myequations}{\numberline {\ref *{eq:deltaiot_reward_tt}}تابع پاداش اهداف آستانه‌ای مطلق (\lr {TT})}{31}{equation.2.21}%
+\contentsline {myequations}{\numberline {\ref *{eq:deltaiot_reward_tts}}تابع پاداش ترکیبی دوآستانه‌ای و نقطه تنظیم (\lr {TTS})}{31}{equation.2.22}%
+\contentsline {myequations}{\numberline {\ref *{eq:optimal_policy_obj}}تابع هدف یافتن سیاست بهینه انطباق}{31}{equation.2.23}%
+\contentsline {myequations}{\numberline {\ref *{eq:cartesian_action_space}}ساختار حاصلضرب دکارتی فضای عمل شبکه}{31}{equation.2.24}%
+\contentsline {myequations}{\numberline {\ref *{eq:opt_min_energy}}تابع هدف کمینه‌سازی مصرف انرژی شبکه}{32}{equation.2.25}%
+\contentsline {myequations}{\numberline {\ref *{eq:opt_constraint_pl}}قید کیفی آستانه نرخ اتلاف بسته}{32}{equation.2.27}%
+\contentsline {myequations}{\numberline {\ref *{eq:opt_constraint_lat}}قید کیفی آستانه تأخیر ارسال بسته}{32}{equation.2.27}%
+\contentsline {myequations}{\numberline {\ref *{eq:dartsim_reward}}تابع پاداش چندهدفه در شبیه‌ساز \lr {DARTSim}}{39}{equation.2.28}%
+\contentsline {myequations}{\numberline {\ref *{eq:pbrs_shaped_reward}}تابع پاداش شکل‌دهی‌شده مبتنی بر پتانسیل (\lr {PBRS})}{49}{equation.3.1}%
+\contentsline {myequations}{\numberline {\ref *{eq:pbrs_potential_diff}}اختلاف تابع پتانسیل در شکل‌دهی پاداش (\lr {PBRS})}{49}{equation.3.2}%
+\contentsline {myequations}{\numberline {\ref *{eq:subsumption_limit}}ارزش حدی کاهش معماری \rsdrlplus به روش \lr {RS-DRL} در شرایط عادی}{59}{equation.4.1}%
+\contentsline {myequations}{\numberline {\ref *{eq:pure_inference_argmax}}انتخاب اقدام پایه بیشینه در مرحله استنتاج شبکه $Q$}{65}{equation.4.2}%
+\contentsline {myequations}{\numberline {\ref *{eq:rsdrl_mult_reward}}پاداش ترکیبی از حاصل‌ضرب بازخورد محیط و اعتبارسنجی صوری}{65}{equation.4.3}%
+\contentsline {myequations}{\numberline {\ref *{eq:bernoulli_shaping}}قانون تزریق تصادفی پاداش خوش‌بینانه در روش \lr {RS-DRL}}{70}{equation.4.4}%
+\contentsline {myequations}{\numberline {\ref *{eq:shaped_bellman_target}}مقدار هدف بلمن با پاداش شکل‌دهی‌شده}{70}{equation.4.5}%
+\contentsline {myequations}{\numberline {\ref *{eq:pctl_query}}پرس‌وجوی مشخصه ایمنی احتمالی در منطق \lr {MITL}}{73}{equation.4.6}%
+\contentsline {myequations}{\numberline {\ref *{eq:smc_acceptance_rule}}قاعده پذیرش دودویی مشخصه ایمنی در وارسی مدل آماری}{74}{equation.4.7}%
+\contentsline {myequations}{\numberline {\ref *{eq:r_smc_conjunction}}ترکیب عطفی سیگنال‌های پذیرش قیود ایمنی در \lr {UPPAAL-SMC}}{74}{equation.4.8}%
+\contentsline {myequations}{\numberline {\ref *{eq:chernoff_bound}}نامساوی کران چرنوف-هوفدینگ برای تعداد شبیه‌سازی‌های مونت‌کارلو}{75}{equation.4.9}%
+\contentsline {myequations}{\numberline {\ref *{eq:dqn_loss_rsdrlplus}}تابع زیان یادگیری \lr {TD} در معماری دوسطحی \rsdrlplus }{79}{equation.4.10}%
+\contentsline {myequations}{\numberline {\ref *{eq:recoverability_margin}}تعریف حاشیه بازیابی شکست در روش \mursdrl }{80}{equation.4.11}%
+\contentsline {myequations}{\numberline {\ref *{eq:delta_def_formula}}میانگین انحراف نسبی از آستانه روی الزامات نقض‌شده}{80}{equation.4.12}%
+\contentsline {myequations}{\numberline {\ref *{eq:utility_incentive}}تعریف مشوق مطلوبیت اقدام در روش \mursdrl }{81}{equation.4.13}%
+\contentsline {myequations}{\numberline {\ref *{eq:guided_prob}}احتمال شکل‌دهی هدایت‌شده پاداش در روش \mursdrl }{81}{equation.4.14}%
+\contentsline {myequations}{\numberline {\ref *{eq:dynamic_ropt}}پاداش خوش‌بینانه پویا مقیاس‌بندی‌شده با مطلوبیت اقدام}{82}{equation.4.15}%
+\contentsline {myequations}{\numberline {\ref *{eq:norm_conf_buffer}}بافر حاشیه اطمینان نرمال‌شده در روش \cmrsdrl }{82}{equation.4.16}%
+\contentsline {myequations}{\numberline {\ref *{eq:r_safe_cm}}پاداش گذار ایمن تقویت‌شده با بافر اطمینان در \cmrsdrl }{83}{equation.4.18}%
+\contentsline {myequations}{\numberline {\ref *{eq:r_cm_reshaped}}پاداش شکل‌دهی‌شده گذار ناموفق در \cmrsdrl }{83}{equation.4.18}%
+\contentsline {myequations}{\numberline {\ref *{eq:margin_gate}}کمینه حاشیه ارضای قیود و شاخص شدت تنش محیطی}{83}{equation.4.19}%
+\contentsline {myequations}{\numberline {\ref *{eq:shap_projection}}شاخص حساسیت توضیح‌پذیر \lr {TreeSHAP} برای ابعاد کنترلی}{84}{equation.4.20}%
+\contentsline {myequations}{\numberline {\ref *{eq:xai_neighborhood}}تعریف همسایگی ۱-گام در زیرفضای حساسیت توضیح‌پذیر}{84}{equation.4.21}%
+\contentsline {myequations}{\numberline {\ref *{eq:complexity_bound}}نامساوی کران کاردینالیتی مجموعه کاندیداهای همسایگی (گزاره ۱)}{85}{equation.4.22}%
+\contentsline {myequations}{\numberline {\ref *{eq:compliance_vector}}بردار انطباق مدل‌های جانشین برای ارزیابی قیود}{87}{equation.4.23}%
+\contentsline {myequations}{\numberline {\ref *{eq:tensor_eval_bound}}کران بالای تعداد ارزیابی‌های مدل‌های جانشین}{87}{equation.4.24}%
+\contentsline {myequations}{\numberline {\ref *{eq:alr_selection}}قاعده تصمیم‌گیری محافظت‌شده و مشروط به تنش محیطی (\pgalr )}{88}{equation.4.25}%
+\contentsline {myequations}{\numberline {\ref *{eq:app_invariant3_formal}}نامساوی حفظ سازگاری با قیود در پالایش محلی}{88}{equation.4.26}%
+\contentsline {myequations}{\numberline {\ref *{eq:proof_fallback_mean_bound}}نامساوی کران میانگین حاشیه فیزیکی در شاخه پشتیبان}{89}{equation.4.27}%
+\contentsline {myequations}{\numberline {\ref *{eq:proof_jgate_monotone}}نامساوی یکنوایی تابع هدف محافظت‌شده روی کاندیداهای سازگار}{90}{equation.4.28}%
+\contentsline {myequations}{\numberline {\ref *{eq:calibration_error_bound}}کران بالای خطای واسنجی مدل‌های جانشین}{90}{equation.4.29}%
+\contentsline {myequations}{\numberline {\ref *{eq:proof_delta_star_lower}}نامساوی کران پایین حاشیه فیزیکی اقدام انتخاب‌شده}{90}{equation.4.30}%
+\contentsline {myequations}{\numberline {\ref *{eq:proof_delta_a0_upper}}کران بالای حاشیه فیزیکی اقدام اولیه در انحراف شدید}{91}{equation.4.31}%
+\contentsline {myequations}{\numberline {\ref *{eq:total_performance_metric}}معیار عملکرد کل تجمعی در ارزیابی یادگیری}{101}{equation.5.1}%
+\contentsline {myequations}{\numberline {\ref *{eq:chernoff_eval_bound}}نامساوی تعداد شبیه‌سازی‌های لازم در ارزیابی \lr {UPPAAL-SMC}}{108}{equation.5.2}%
+\contentsline {myequations}{\numberline {\ref *{eq:cohen_d}}شاخص اندازه اثر کوهن برای مقایسه میانگین‌ها}{129}{equation.5.3}%
+\contentsline {myequations}{\numberline {\ref *{eq:wilcoxon_stat}}آماره آزمون زوجی رتبه‌دار ویلکاکسون}{130}{equation.5.4}%
+\contentsline {myequations}{\numberline {\ref *{eq:vargha_delaney_a12}}شاخص اندازه اثر ناپارامتری وارگا-دلانی}{130}{equation.5.5}%
+\contentsline {myequations}{\numberline {\ref *{eq:mcnemar_test}}آماره کای‌دو و احتمال دقیق آزمون زوجی مک‌نمار}{130}{equation.5.6}%
+\contentsline {myequations}{\numberline {\ref *{eq:app_state_vector_12d}}بردار وضعیت ۱۲ بعدی شبکه حسگر چهارگره‌ای}{151}{equation.آ.1}%

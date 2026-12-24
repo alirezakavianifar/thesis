@@ -112,7 +112,7 @@
 \providecommand{\AutoPersianDigits}{}
 \makeatother
 
-\usepackage[extrafootnotefeatures]{xepersian}
+\usepackage{xepersian}
 \settextfont[Path=font/,Extension=.ttf,Scale=1,
     BoldFont=XB NiloofarBd,
     ItalicFont=XB NiloofarIt,
@@ -125,37 +125,155 @@
 \zmakeperpage{footnote}
 
 % ===================================================================
-% تنظیمات پانویس‌های پاراگرافی/فشرده (Inline Paragraph Footnotes)
+% پانویس‌های یکپارچه و فشرده در \footins واحد (ترتیب قطعی ۱ تا N)
+% جلوگیری از جابه‌جایی پانویس‌های فارسی به بالای پانویس‌های انگلیسی
+% اصلاح تراز خط پانویس، حذف دوگانگی «.،»، فاصله‌گذاری متقارن و حفظ یکپارچگی جعبه‌های LTR
 % ===================================================================
+\ExplSyntaxOn
+\bool_new:N \g_thesis_fndot_bool
+\cs_new_protected:Npn \thesisCheckFnDot #1
+  {
+    \regex_match:nnTF { \. \s* \Z } {#1}
+      { \bool_gset_true:N \g_thesis_fndot_bool }
+      { \bool_gset_false:N \g_thesis_fndot_bool }
+  }
+\cs_new:Npn \thesisIfFnDotTF #1 #2
+  { \bool_if:NTF \g_thesis_fndot_bool {#1} {#2} }
+\ExplSyntaxOff
+
 \makeatletter
-% حذف فاصله و درج کاما به عنوان جعبه در انتهای هر پانویس به همراه فاصله الاستیک
-\renewcommand{\m@munvxh}[1]{%
-  \setbox0=\vbox{\unvbox#1%
-    \global\setbox1=\lastbox}%
-  \unhbox1
-  \unskip
-  \unskip
-  \unpenalty
-  \nobreak\hbox{,}\hskip\m@mipn@skip}
+\newbox\@thesis@fntmp
+\newbox\@thesis@fnline
+\newbox\@thesis@fnout
+\newcount\@thesis@fnmeta
+\newcount\@thesis@fndot
+\newcount\@thesis@fnltr
 
-% بازتعریف bidi@make@para@LTRfootgroup جهت باز کردن کامل جعبه‌ها، جلوگیری از سرریز و حذف کامای انتهایی
-\bidi@ensure@newcommand{\bidi@make@para@LTRfootgroup}[1]{%
-\@namedef{@para@LTRfootgroup#1}{%
-  \unvbox\@nameuse{footins#1}%
-  \@RTLfalse
-  \m@mmakehboxofhboxes
-  \setbox0=\hbox{\unhbox0 \m@mremovehboxes}%
-  \ifdim\bidi@columnwidth=\z@ \bidi@columnwidth\columnwidth \fi
-  \hsize\columnwidth
-  \@parboxrestore
-  \def\baselinestretch{\m@m@footnote@spacing}%
-  \@nameuse{foottextfont#1}%
-  \noindent\unhbox0\unskip\setbox\z@=\lastbox\par
-}}
+% درج هر پانویس فارسی یا انگلیسی به‌صورت یک جعبه افقی در \footins واحد
+% #1 = 0 برای فارسی (RTL)، 1 برای انگلیسی (LTR)
+% کدگذاری متادیتا در penalty>=10000:
+%   10000 = RTL بدون نقطه پایانی | 10001 = RTL با نقطه پایانی
+%   10002 = LTR بدون نقطه پایانی | 10003 = LTR با نقطه پایانی
+\long\def\@thesis@insertfn#1#2{%
+  \thesisCheckFnDot{#2}%
+  \insert\footins{%
+    \reset@font
+    \footnotesize
+    \interlinepenalty\interfootnotelinepenalty
+    \splittopskip\footnotesep
+    \splitmaxdepth\dp\strutbox
+    \floatingpenalty\@MM
+    \protected@edef\@currentlabel{\csname p@footnote\endcsname\@thefnmark}%
+    \ifnum#1=\z@
+      \hbox{\color@begingroup\beginR\bidi@@RTLfootnotetext@font\setpersianfont
+        \@RTLtrue
+        \textsuperscript{\@thefnmark}\kern0.15em\ignorespaces#2\unskip\endR\color@endgroup}%
+      \thesisIfFnDotTF{\penalty10001}{\penalty10000}%
+    \else
+      \hbox{\color@begingroup\beginL\bidi@@LTRfootnotetext@font\resetlatinfont
+        \@RTLfalse
+        \textsuperscript{\@thefnmark}\kern0.12em\ignorespaces#2\unskip\endL\color@endgroup}%
+      \thesisIfFnDotTF{\penalty10003}{\penalty10002}%
+    \fi
+  }%
+}
+
+% استخراج LIFO از \footins و بازچینی FIFO (ترتیب دقیق ۱، ۲، ۳، ...)
+% جعبه‌های LTR (اگر کوتاه‌تر از 0.90\columnwidth) اتمی (\box0) حفظ می‌شوند تا پرانتزها و عبارات انگلیسی
+% برعکس نشوند؛ تمامی پانویس‌های فارسی برای شکست طبیعی خط باز می‌شوند (\unhbox0).
+\def\@thesis@collectfn{%
+  \unskip
+  \@thesis@fnmeta=\lastpenalty
+  \ifnum\@thesis@fnmeta>9999
+    \unpenalty
+    \advance\@thesis@fnmeta by -10000
+    \ifnum\@thesis@fnmeta>1
+      \@thesis@fnltr=1
+      \advance\@thesis@fnmeta by -2
+    \else
+      \@thesis@fnltr=0
+    \fi
+    \@thesis@fndot=\@thesis@fnmeta
+  \else
+    \@thesis@fnltr=0
+    \@thesis@fndot=0
+  \fi
+  \setbox0=\lastbox
+  \ifvoid0\else
+    \ifvoid\@thesis@fnline
+      \ifnum\@thesis@fnltr=\@ne
+        \ifdim\wd0<0.90\columnwidth
+          \global\setbox\@thesis@fnline\hbox{\box0}%
+        \else
+          \global\setbox\@thesis@fnline\hbox{\unhbox0}%
+        \fi
+      \else
+        \global\setbox\@thesis@fnline\hbox{\unhbox0}%
+      \fi
+    \else
+      \ifnum\@thesis@fnltr=\@ne
+        \ifdim\wd0<0.90\columnwidth
+          \ifnum\@thesis@fndot=\@ne
+            \global\setbox\@thesis@fnline\hbox{\box0\hskip 1.15em plus 0.4em minus 0.2em\relax\unhbox\@thesis@fnline}%
+          \else
+            \global\setbox\@thesis@fnline\hbox{\box0\kern 0.35em\nobreak،\hskip 0.7em plus 0.3em minus 0.15em\relax\unhbox\@thesis@fnline}%
+          \fi
+        \else
+          \ifnum\@thesis@fndot=\@ne
+            \global\setbox\@thesis@fnline\hbox{\unhbox0\hskip 1.15em plus 0.4em minus 0.2em\relax\unhbox\@thesis@fnline}%
+          \else
+            \global\setbox\@thesis@fnline\hbox{\unhbox0\kern 0.35em\nobreak،\hskip 0.7em plus 0.3em minus 0.15em\relax\unhbox\@thesis@fnline}%
+          \fi
+        \fi
+      \else
+        \ifnum\@thesis@fndot=\@ne
+          \global\setbox\@thesis@fnline\hbox{\unhbox0\hskip 1.2em plus 0.4em minus 0.2em\relax\unhbox\@thesis@fnline}%
+        \else
+          \global\setbox\@thesis@fnline\hbox{\unhbox0\kern 0.08em\nobreak،\hskip 0.8em plus 0.35em minus 0.15em\relax\unhbox\@thesis@fnline}%
+        \fi
+      \fi
+    \fi
+    \expandafter\@thesis@collectfn
+  \fi
+}
+
+\AtBeginDocument{%
+  % تراز راست خط جداکننده پانویس برای هم‌خوانی با بلوک راست‌به‌چپ فارسی
+  \rightfootnoterule
+  % اعمال پس از تنظیمات bidi/xepersian/hyperref
+  \long\def\@footnotetext#1{\@thesis@insertfn{\if@RTL@footnote 0\else 1\fi}{#1}}%
+  \long\def\@RTLfootnotetext#1{\@thesis@insertfn{0}{#1}}%
+  \long\def\@LTRfootnotetext#1{\@thesis@insertfn{1}{#1}}%
+  \let\@thesis@orig@makecol\@makecol
+  \def\@makecol{%
+    \ifvoid\footins\else
+      \global\setbox\@thesis@fnline\box\voidb@x
+      \setbox\@thesis@fntmp\vbox{%
+        \reset@font
+        \footnotesize
+        \setpersianfont
+        \unvbox\footins
+        \@thesis@collectfn
+      }%
+      \global\setbox\@thesis@fnout\vbox{%
+        \hsize\columnwidth
+        \@parboxrestore
+        \reset@font
+        \footnotesize
+        \@RTLtrue
+        \lineskiplimit=1pt
+        \lineskip=2pt
+        \noindent
+        \strut
+        \unhbox\@thesis@fnline
+        \strut\par
+      }%
+      \global\setbox\footins\box\@thesis@fnout
+    \fi
+    \@thesis@orig@makecol
+  }%
+}
 \makeatother
-
-% فعال‌سازی پانویس‌های پاراگرافی برای عبارات انگلیسی (LTR) و حفظ پانویس‌های توضیحی فارسی به صورت عمودی
-\normalRTLparaLTRfootnotes
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%
 % چنانچه می‌خواهید اعداد در فرمول‌ها، انگلیسی باشد، خط زیر را غیرفعال کنید

@@ -1,0 +1,1362 @@
+{
+  "total_slides": 46,
+  "core_slides": 40,
+  "backup_slides": 6,
+  "voices": {
+    "en": "en-US-BrianNeural",
+    "fa": "fa-IR-FaridNeural"
+  },
+  "rate": "+0%",
+  "full_tracks": {
+    "en": {
+      "file": "full/TMU_PhD_Defense_Full_EN.mp3",
+      "duration_sec": 2668.37,
+      "duration_mmss": "44:28",
+      "bytes": 16010589
+    },
+    "fa": {
+      "file": "full/TMU_PhD_Defense_Full_FA.mp3",
+      "duration_sec": 2371.03,
+      "duration_mmss": "39:31",
+      "bytes": 14226573
+    }
+  },
+  "total_en_core_sec": 2626.18,
+  "total_fa_core_sec": 2328.84,
+  "slides": [
+    {
+      "slide_id": 1,
+      "label": "1",
+      "is_backup": false,
+      "title_en": "Title Slide",
+      "title_fa": "اسلاید عنوان",
+      "en": {
+        "slide_id": 1,
+        "lang": "en",
+        "file": "en/slide_01_en.mp3",
+        "voice": "en-US-BrianNeural",
+        "duration_sec": 41.97,
+        "bytes": 252237,
+        "words": 94,
+        "cached": true
+      },
+      "fa": {
+        "slide_id": 1,
+        "lang": "fa",
+        "file": "fa/slide_01_fa.mp3",
+        "voice": "fa-IR-FaridNeural",
+        "duration_sec": 50.21,
+        "bytes": 301629,
+        "words": 107,
+        "cached": true
+      },
+      "start_en_sec": 0.0,
+      "start_fa_sec": 0.0
+    },
+    {
+      "slide_id": 2,
+      "label": "2",
+      "is_backup": false,
+      "title_en": "Defense Roadmap & Time Budget",
+      "title_fa": "نقشه راه دفاع و زمان‌بندی ارائه",
+      "en": {
+        "slide_id": 2,
+        "lang": "en",
+        "file": "en/slide_02_en.mp3",
+        "voice": "en-US-BrianNeural",
+        "duration_sec": 63.89,
+        "bytes": 383709,
+        "words": 143,
+        "cached": true
+      },
+      "fa": {
+        "slide_id": 2,
+        "lang": "fa",
+        "file": "fa/slide_02_fa.mp3",
+        "voice": "fa-IR-FaridNeural",
+        "duration_sec": 65.97,
+        "bytes": 396237,
+        "words": 141,
+        "cached": true
+      },
+      "start_en_sec": 42.97,
+      "start_fa_sec": 51.21
+    },
+    {
+      "slide_id": 3,
+      "label": "3",
+      "is_backup": false,
+      "title_en": "Dissertation at a Glance",
+      "title_fa": "چکیده دستاوردهای رساله در یک نگاه",
+      "en": {
+        "slide_id": 3,
+        "lang": "en",
+        "file": "en/slide_03_en.mp3",
+        "voice": "en-US-BrianNeural",
+        "duration_sec": 86.28,
+        "bytes": 518061,
+        "words": 171,
+        "cached": true
+      },
+      "fa": {
+        "slide_id": 3,
+        "lang": "fa",
+        "file": "fa/slide_03_fa.mp3",
+        "voice": "fa-IR-FaridNeural",
+        "duration_sec": 79.05,
+        "bytes": 474717,
+        "words": 141,
+        "cached": true
+      },
+      "start_en_sec": 107.86,
+      "start_fa_sec": 118.18
+    },
+    {
+      "slide_id": 4,
+      "label": "4",
+      "is_backup": false,
+      "title_en": "Motivation & Autonomic MAPE-K Loop",
+      "title_fa": "انگیزه و حلقه خودمختار MAPE-K",
+      "en": {
+        "slide_id": 4,
+        "lang": "en",
+        "file": "en/slide_04_en.mp3",
+        "voice": "en-US-BrianNeural",
+        "duration_sec": 71.73,
+        "bytes": 430797,
+        "words": 153,
+        "cached": true
+      },
+      "fa": {
+        "slide_id": 4,
+        "lang": "fa",
+        "file": "fa/slide_04_fa.mp3",
+        "voice": "fa-IR-FaridNeural",
+        "duration_sec": 67.2,
+        "bytes": 403581,
+        "words": 147,
+        "cached": true
+      },
+      "start_en_sec": 195.14,
+      "start_fa_sec": 198.23
+    },
+    {
+      "slide_id": 5,
+      "label": "5",
+      "is_backup": false,
+      "title_en": "The Real-Time Planning Trilemma",
+      "title_fa": "سه‌گانه تصمیم‌گیری و برنامه‌ریزی بلادرنگ",
+      "en": {
+        "slide_id": 5,
+        "lang": "en",
+        "file": "en/slide_05_en.mp3",
+        "voice": "en-US-BrianNeural",
+        "duration_sec": 83.47,
+        "bytes": 501213,
+        "words": 179,
+        "cached": true
+      },
+      "fa": {
+        "slide_id": 5,
+        "lang": "fa",
+        "file": "fa/slide_05_fa.mp3",
+        "voice": "fa-IR-FaridNeural",
+        "duration_sec": 74.21,
+        "bytes": 445629,
+        "words": 162,
+        "cached": true
+      },
+      "start_en_sec": 267.87,
+      "start_fa_sec": 266.43
+    },
+    {
+      "slide_id": 6,
+      "label": "6",
+      "is_backup": false,
+      "title_en": "Research Questions & Scope",
+      "title_fa": "پرسش‌های پژوهش (RQ1 تا RQ6) و محدوده رساله",
+      "en": {
+        "slide_id": 6,
+        "lang": "en",
+        "file": "en/slide_06_en.mp3",
+        "voice": "en-US-BrianNeural",
+        "duration_sec": 85.87,
+        "bytes": 515613,
+        "words": 165,
+        "cached": true
+      },
+      "fa": {
+        "slide_id": 6,
+        "lang": "fa",
+        "file": "fa/slide_06_fa.mp3",
+        "voice": "fa-IR-FaridNeural",
+        "duration_sec": 73.37,
+        "bytes": 440589,
+        "words": 146,
+        "cached": true
+      },
+      "start_en_sec": 352.34,
+      "start_fa_sec": 341.64
+    },
+    {
+      "slide_id": 7,
+      "label": "7",
+      "is_backup": false,
+      "title_en": "Act I Divider — Theoretical Foundations & Case Studies",
+      "title_fa": "بخش اول — مبانی نظری و بسترهای مورد مطالعه",
+      "en": {
+        "slide_id": 7,
+        "lang": "en",
+        "file": "en/slide_07_en.mp3",
+        "voice": "en-US-BrianNeural",
+        "duration_sec": 11.35,
+        "bytes": 68493,
+        "words": 27,
+        "cached": true
+      },
+      "fa": {
+        "slide_id": 7,
+        "lang": "fa",
+        "file": "fa/slide_07_fa.mp3",
+        "voice": "fa-IR-FaridNeural",
+        "duration_sec": 10.94,
+        "bytes": 66045,
+        "words": 23,
+        "cached": true
+      },
+      "start_en_sec": 439.21,
+      "start_fa_sec": 416.01
+    },
+    {
+      "slide_id": 8,
+      "label": "8",
+      "is_backup": false,
+      "title_en": "Formal MDP Formulation & NP-Hardness",
+      "title_fa": "فرمول‌بندی MDP و تحلیل پیچیدگی",
+      "en": {
+        "slide_id": 8,
+        "lang": "en",
+        "file": "en/slide_08_en.mp3",
+        "voice": "en-US-BrianNeural",
+        "duration_sec": 80.93,
+        "bytes": 485949,
+        "words": 166,
+        "cached": true
+      },
+      "fa": {
+        "slide_id": 8,
+        "lang": "fa",
+        "file": "fa/slide_08_fa.mp3",
+        "voice": "fa-IR-FaridNeural",
+        "duration_sec": 67.2,
+        "bytes": 403581,
+        "words": 137,
+        "cached": true
+      },
+      "start_en_sec": 451.56,
+      "start_fa_sec": 427.95
+    },
+    {
+      "slide_id": 9,
+      "label": "9",
+      "is_backup": false,
+      "title_en": "Testbed 1: DeltaIoT WSN",
+      "title_fa": "بستر اول: شبکه حسگر بی‌سیم DeltaIoT",
+      "en": {
+        "slide_id": 9,
+        "lang": "en",
+        "file": "en/slide_09_en.mp3",
+        "voice": "en-US-BrianNeural",
+        "duration_sec": 75.0,
+        "bytes": 450381,
+        "words": 141,
+        "cached": true
+      },
+      "fa": {
+        "slide_id": 9,
+        "lang": "fa",
+        "file": "fa/slide_09_fa.mp3",
+        "voice": "fa-IR-FaridNeural",
+        "duration_sec": 65.33,
+        "bytes": 392349,
+        "words": 131,
+        "cached": true
+      },
+      "start_en_sec": 533.49,
+      "start_fa_sec": 496.15
+    },
+    {
+      "slide_id": 10,
+      "label": "10",
+      "is_backup": false,
+      "title_en": "Testbed 2: DARTSim UAV Fleet",
+      "title_fa": "بستر دوم: ناوگان پهپادی DARTSim",
+      "en": {
+        "slide_id": 10,
+        "lang": "en",
+        "file": "en/slide_10_en.mp3",
+        "voice": "en-US-BrianNeural",
+        "duration_sec": 66.0,
+        "bytes": 396381,
+        "words": 133,
+        "cached": true
+      },
+      "fa": {
+        "slide_id": 10,
+        "lang": "fa",
+        "file": "fa/slide_10_fa.mp3",
+        "voice": "fa-IR-FaridNeural",
+        "duration_sec": 66.62,
+        "bytes": 400125,
+        "words": 141,
+        "cached": true
+      },
+      "start_en_sec": 609.49,
+      "start_fa_sec": 562.48
+    },
+    {
+      "slide_id": 11,
+      "label": "11",
+      "is_backup": false,
+      "title_en": "Testbed Profile & Uncertainty Overview",
+      "title_fa": "مقایسه دو بستر و داشبورد عدم قطعیت",
+      "en": {
+        "slide_id": 11,
+        "lang": "en",
+        "file": "en/slide_11_en.mp3",
+        "voice": "en-US-BrianNeural",
+        "duration_sec": 52.87,
+        "bytes": 317613,
+        "words": 104,
+        "cached": true
+      },
+      "fa": {
+        "slide_id": 11,
+        "lang": "fa",
+        "file": "fa/slide_11_fa.mp3",
+        "voice": "fa-IR-FaridNeural",
+        "duration_sec": 49.22,
+        "bytes": 295725,
+        "words": 102,
+        "cached": true
+      },
+      "start_en_sec": 676.49,
+      "start_fa_sec": 630.1
+    },
+    {
+      "slide_id": 12,
+      "label": "12",
+      "is_backup": false,
+      "title_en": "Act II Divider — Literature Review & Research Gap",
+      "title_fa": "بخش دوم — مرور پیشینه پژوهش و شکاف پژوهشی",
+      "en": {
+        "slide_id": 12,
+        "lang": "en",
+        "file": "en/slide_12_en.mp3",
+        "voice": "en-US-BrianNeural",
+        "duration_sec": 9.81,
+        "bytes": 59277,
+        "words": 21,
+        "cached": true
+      },
+      "fa": {
+        "slide_id": 12,
+        "lang": "fa",
+        "file": "fa/slide_12_fa.mp3",
+        "voice": "fa-IR-FaridNeural",
+        "duration_sec": 9.21,
+        "bytes": 55677,
+        "words": 20,
+        "cached": true
+      },
+      "start_en_sec": 730.36,
+      "start_fa_sec": 680.32
+    },
+    {
+      "slide_id": 13,
+      "label": "13",
+      "is_backup": false,
+      "title_en": "Taxonomy of Decision-Making Paradigms",
+      "title_fa": "درخت رده‌بندی روش‌های تصمیم‌گیری",
+      "en": {
+        "slide_id": 13,
+        "lang": "en",
+        "file": "en/slide_13_en.mp3",
+        "voice": "en-US-BrianNeural",
+        "duration_sec": 67.41,
+        "bytes": 404877,
+        "words": 137,
+        "cached": true
+      },
+      "fa": {
+        "slide_id": 13,
+        "lang": "fa",
+        "file": "fa/slide_13_fa.mp3",
+        "voice": "fa-IR-FaridNeural",
+        "duration_sec": 65.69,
+        "bytes": 394509,
+        "words": 139,
+        "cached": true
+      },
+      "start_en_sec": 741.17,
+      "start_fa_sec": 690.53
+    },
+    {
+      "slide_id": 14,
+      "label": "14",
+      "is_backup": false,
+      "title_en": "5-Dimension Comparative Matrix & Triple Research Gap",
+      "title_fa": "ماتریس تطبیقی پنج‌بعدی و شکاف پژوهشی سه‌گانه",
+      "en": {
+        "slide_id": 14,
+        "lang": "en",
+        "file": "en/slide_14_en.mp3",
+        "voice": "en-US-BrianNeural",
+        "duration_sec": 67.75,
+        "bytes": 406893,
+        "words": 138,
+        "cached": true
+      },
+      "fa": {
+        "slide_id": 14,
+        "lang": "fa",
+        "file": "fa/slide_14_fa.mp3",
+        "voice": "fa-IR-FaridNeural",
+        "duration_sec": 66.02,
+        "bytes": 396525,
+        "words": 143,
+        "cached": true
+      },
+      "start_en_sec": 809.58,
+      "start_fa_sec": 757.22
+    },
+    {
+      "slide_id": 15,
+      "label": "15",
+      "is_backup": false,
+      "title_en": "Act III Divider — Proposed Two-Tier Framework",
+      "title_fa": "بخش سوم — روش پیشنهادی و معماری دوسطحی",
+      "en": {
+        "slide_id": 15,
+        "lang": "en",
+        "file": "en/slide_15_en.mp3",
+        "voice": "en-US-BrianNeural",
+        "duration_sec": 19.01,
+        "bytes": 114429,
+        "words": 38,
+        "cached": true
+      },
+      "fa": {
+        "slide_id": 15,
+        "lang": "fa",
+        "file": "fa/slide_15_fa.mp3",
+        "voice": "fa-IR-FaridNeural",
+        "duration_sec": 17.76,
+        "bytes": 106941,
+        "words": 34,
+        "cached": true
+      },
+      "start_en_sec": 878.33,
+      "start_fa_sec": 824.24
+    },
+    {
+      "slide_id": 16,
+      "label": "16",
+      "is_backup": false,
+      "title_en": "Macro Architecture: Two-Tier RS-DRL+",
+      "title_fa": "معماری کلان دوسطحی RS-DRL+",
+      "en": {
+        "slide_id": 16,
+        "lang": "en",
+        "file": "en/slide_16_en.mp3",
+        "voice": "en-US-BrianNeural",
+        "duration_sec": 67.03,
+        "bytes": 402573,
+        "words": 149,
+        "cached": true
+      },
+      "fa": {
+        "slide_id": 16,
+        "lang": "fa",
+        "file": "fa/slide_16_fa.mp3",
+        "voice": "fa-IR-FaridNeural",
+        "duration_sec": 64.8,
+        "bytes": 389181,
+        "words": 144,
+        "cached": true
+      },
+      "start_en_sec": 898.34,
+      "start_fa_sec": 843.0
+    },
+    {
+      "slide_id": 17,
+      "label": "17",
+      "is_backup": false,
+      "title_en": "Tier 1: Temporal Separation & Lock-Free Planner",
+      "title_fa": "سطح اول: تفکیک زمانی و واحد برنامه‌ریزی بدون قفل",
+      "en": {
+        "slide_id": 17,
+        "lang": "en",
+        "file": "en/slide_17_en.mp3",
+        "voice": "en-US-BrianNeural",
+        "duration_sec": 55.8,
+        "bytes": 335181,
+        "words": 129,
+        "cached": true
+      },
+      "fa": {
+        "slide_id": 17,
+        "lang": "fa",
+        "file": "fa/slide_17_fa.mp3",
+        "voice": "fa-IR-FaridNeural",
+        "duration_sec": 53.73,
+        "bytes": 322797,
+        "words": 109,
+        "cached": true
+      },
+      "start_en_sec": 966.37,
+      "start_fa_sec": 908.8
+    },
+    {
+      "slide_id": 18,
+      "label": "18",
+      "is_backup": false,
+      "title_en": "Tier 1 Core: Randomized Reward Shaping (RS-DRL)",
+      "title_fa": "هسته سطح اول: شکل‌دهی تصادفی پاداش (RS-DRL)",
+      "en": {
+        "slide_id": 18,
+        "lang": "en",
+        "file": "en/slide_18_en.mp3",
+        "voice": "en-US-BrianNeural",
+        "duration_sec": 65.35,
+        "bytes": 392493,
+        "words": 149,
+        "cached": true
+      },
+      "fa": {
+        "slide_id": 18,
+        "lang": "fa",
+        "file": "fa/slide_18_fa.mp3",
+        "voice": "fa-IR-FaridNeural",
+        "duration_sec": 65.23,
+        "bytes": 391773,
+        "words": 138,
+        "cached": true
+      },
+      "start_en_sec": 1023.17,
+      "start_fa_sec": 963.53
+    },
+    {
+      "slide_id": 19,
+      "label": "19",
+      "is_backup": false,
+      "title_en": "Async UPPAAL-SMC & Chernoff-Hoeffding Bound",
+      "title_fa": "وارسی مدل آماری ناهمگام UPPAAL-SMC و کران چرنوف",
+      "en": {
+        "slide_id": 19,
+        "lang": "en",
+        "file": "en/slide_19_en.mp3",
+        "voice": "en-US-BrianNeural",
+        "duration_sec": 66.55,
+        "bytes": 399693,
+        "words": 141,
+        "cached": true
+      },
+      "fa": {
+        "slide_id": 19,
+        "lang": "fa",
+        "file": "fa/slide_19_fa.mp3",
+        "voice": "fa-IR-FaridNeural",
+        "duration_sec": 64.29,
+        "bytes": 386157,
+        "words": 131,
+        "cached": true
+      },
+      "start_en_sec": 1089.52,
+      "start_fa_sec": 1029.76
+    },
+    {
+      "slide_id": 20,
+      "label": "20",
+      "is_backup": false,
+      "title_en": "Transition from Tier 1 to Tier 2 (RS-DRL+)",
+      "title_fa": "گذار از سطح اول به معماری دوسطحی RS-DRL+",
+      "en": {
+        "slide_id": 20,
+        "lang": "en",
+        "file": "en/slide_20_en.mp3",
+        "voice": "en-US-BrianNeural",
+        "duration_sec": 62.13,
+        "bytes": 373197,
+        "words": 128,
+        "cached": true
+      },
+      "fa": {
+        "slide_id": 20,
+        "lang": "fa",
+        "file": "fa/slide_20_fa.mp3",
+        "voice": "fa-IR-FaridNeural",
+        "duration_sec": 57.19,
+        "bytes": 343533,
+        "words": 117,
+        "cached": true
+      },
+      "start_en_sec": 1157.07,
+      "start_fa_sec": 1095.05
+    },
+    {
+      "slide_id": 21,
+      "label": "21",
+      "is_backup": false,
+      "title_en": "Pattern 1 (SG-OS): MU-RS-DRL",
+      "title_fa": "الگوی اول (SG-OS): روش MU-RS-DRL",
+      "en": {
+        "slide_id": 21,
+        "lang": "en",
+        "file": "en/slide_21_en.mp3",
+        "voice": "en-US-BrianNeural",
+        "duration_sec": 72.55,
+        "bytes": 435693,
+        "words": 148,
+        "cached": true
+      },
+      "fa": {
+        "slide_id": 21,
+        "lang": "fa",
+        "file": "fa/slide_21_fa.mp3",
+        "voice": "fa-IR-FaridNeural",
+        "duration_sec": 65.81,
+        "bytes": 395229,
+        "words": 135,
+        "cached": true
+      },
+      "start_en_sec": 1220.2,
+      "start_fa_sec": 1153.24
+    },
+    {
+      "slide_id": 22,
+      "label": "22",
+      "is_backup": false,
+      "title_en": "Pattern 1: CM-RS-DRL & Domain-Agnostic Contracts",
+      "title_fa": "روش مکمل CM-RS-DRL و قراردادهای مستقل از دامنه",
+      "en": {
+        "slide_id": 22,
+        "lang": "en",
+        "file": "en/slide_22_en.mp3",
+        "voice": "en-US-BrianNeural",
+        "duration_sec": 69.65,
+        "bytes": 418269,
+        "words": 124,
+        "cached": true
+      },
+      "fa": {
+        "slide_id": 22,
+        "lang": "fa",
+        "file": "fa/slide_22_fa.mp3",
+        "voice": "fa-IR-FaridNeural",
+        "duration_sec": 61.32,
+        "bytes": 368301,
+        "words": 107,
+        "cached": true
+      },
+      "start_en_sec": 1293.75,
+      "start_fa_sec": 1220.05
+    },
+    {
+      "slide_id": 23,
+      "label": "23",
+      "is_backup": false,
+      "title_en": "Pattern 2 (CA-EPV): PG-ALR 3-Stage Hierarchy",
+      "title_fa": "الگوی دوم (CA-EPV): سلسله‌مراتب سه‌مرحله‌ای PG-ALR",
+      "en": {
+        "slide_id": 23,
+        "lang": "en",
+        "file": "en/slide_23_en.mp3",
+        "voice": "en-US-BrianNeural",
+        "duration_sec": 72.17,
+        "bytes": 433389,
+        "words": 138,
+        "cached": true
+      },
+      "fa": {
+        "slide_id": 23,
+        "lang": "fa",
+        "file": "fa/slide_23_fa.mp3",
+        "voice": "fa-IR-FaridNeural",
+        "duration_sec": 63.89,
+        "bytes": 383709,
+        "words": 131,
+        "cached": true
+      },
+      "start_en_sec": 1364.4,
+      "start_fa_sec": 1282.37
+    },
+    {
+      "slide_id": 24,
+      "label": "24",
+      "is_backup": false,
+      "title_en": "Proposition 1: Cardinality & O(m·K) Bound",
+      "title_fa": "گزاره ۱: کران اندازه همسایگی و پیچیدگی خطی",
+      "en": {
+        "slide_id": 24,
+        "lang": "en",
+        "file": "en/slide_24_en.mp3",
+        "voice": "en-US-BrianNeural",
+        "duration_sec": 67.61,
+        "bytes": 406029,
+        "words": 150,
+        "cached": true
+      },
+      "fa": {
+        "slide_id": 24,
+        "lang": "fa",
+        "file": "fa/slide_24_fa.mp3",
+        "voice": "fa-IR-FaridNeural",
+        "duration_sec": 58.15,
+        "bytes": 349293,
+        "words": 127,
+        "cached": true
+      },
+      "start_en_sec": 1437.57,
+      "start_fa_sec": 1347.26
+    },
+    {
+      "slide_id": 25,
+      "label": "25",
+      "is_backup": false,
+      "title_en": "Proposition 2: Safety Preservation & Reality-Gap Bound",
+      "title_fa": "گزاره ۲: حفظ ایمنی و کران خطای شکاف واقعیت",
+      "en": {
+        "slide_id": 25,
+        "lang": "en",
+        "file": "en/slide_25_en.mp3",
+        "voice": "en-US-BrianNeural",
+        "duration_sec": 62.85,
+        "bytes": 377517,
+        "words": 148,
+        "cached": true
+      },
+      "fa": {
+        "slide_id": 25,
+        "lang": "fa",
+        "file": "fa/slide_25_fa.mp3",
+        "voice": "fa-IR-FaridNeural",
+        "duration_sec": 58.15,
+        "bytes": 349293,
+        "words": 134,
+        "cached": true
+      },
+      "start_en_sec": 1506.18,
+      "start_fa_sec": 1406.41
+    },
+    {
+      "slide_id": 26,
+      "label": "26",
+      "is_backup": false,
+      "title_en": "Act IV Divider — Empirical Evaluation",
+      "title_fa": "بخش چهارم — ارزیابی تجربی و آزمون‌های آماری",
+      "en": {
+        "slide_id": 26,
+        "lang": "en",
+        "file": "en/slide_26_en.mp3",
+        "voice": "en-US-BrianNeural",
+        "duration_sec": 15.62,
+        "bytes": 94125,
+        "words": 29,
+        "cached": true
+      },
+      "fa": {
+        "slide_id": 26,
+        "lang": "fa",
+        "file": "fa/slide_26_fa.mp3",
+        "voice": "fa-IR-FaridNeural",
+        "duration_sec": 15.91,
+        "bytes": 95853,
+        "words": 30,
+        "cached": true
+      },
+      "start_en_sec": 1570.03,
+      "start_fa_sec": 1465.56
+    },
+    {
+      "slide_id": 27,
+      "label": "27",
+      "is_backup": false,
+      "title_en": "4-Stage Evaluation Protocol & Stack",
+      "title_fa": "پروتکل ارزیابی چهارمرحله‌ای و زیرساخت",
+      "en": {
+        "slide_id": 27,
+        "lang": "en",
+        "file": "en/slide_27_en.mp3",
+        "voice": "en-US-BrianNeural",
+        "duration_sec": 80.66,
+        "bytes": 484365,
+        "words": 136,
+        "cached": true
+      },
+      "fa": {
+        "slide_id": 27,
+        "lang": "fa",
+        "file": "fa/slide_27_fa.mp3",
+        "voice": "fa-IR-FaridNeural",
+        "duration_sec": 61.46,
+        "bytes": 369165,
+        "words": 117,
+        "cached": true
+      },
+      "start_en_sec": 1586.65,
+      "start_fa_sec": 1482.47
+    },
+    {
+      "slide_id": 28,
+      "label": "28",
+      "is_backup": false,
+      "title_en": "DeltaIoT Tier 1: Convergence (RQ1)",
+      "title_fa": "نتایج DeltaIoT سطح اول: خروج از بهینه محلی (RQ1)",
+      "en": {
+        "slide_id": 28,
+        "lang": "en",
+        "file": "en/slide_28_en.mp3",
+        "voice": "en-US-BrianNeural",
+        "duration_sec": 75.84,
+        "bytes": 455421,
+        "words": 126,
+        "cached": true
+      },
+      "fa": {
+        "slide_id": 28,
+        "lang": "fa",
+        "file": "fa/slide_28_fa.mp3",
+        "voice": "fa-IR-FaridNeural",
+        "duration_sec": 65.9,
+        "bytes": 395805,
+        "words": 119,
+        "cached": true
+      },
+      "start_en_sec": 1668.31,
+      "start_fa_sec": 1544.93
+    },
+    {
+      "slide_id": 29,
+      "label": "29",
+      "is_backup": false,
+      "title_en": "DeltaIoT TT/TTS Goals & Sensitivity to rho (RQ2, RQ4)",
+      "title_fa": "نتایج DeltaIoT: اهداف TTS و TT و حساسیت به رو",
+      "en": {
+        "slide_id": 29,
+        "lang": "en",
+        "file": "en/slide_29_en.mp3",
+        "voice": "en-US-BrianNeural",
+        "duration_sec": 87.77,
+        "bytes": 526989,
+        "words": 152,
+        "cached": true
+      },
+      "fa": {
+        "slide_id": 29,
+        "lang": "fa",
+        "file": "fa/slide_29_fa.mp3",
+        "voice": "fa-IR-FaridNeural",
+        "duration_sec": 61.46,
+        "bytes": 369165,
+        "words": 127,
+        "cached": true
+      },
+      "start_en_sec": 1745.15,
+      "start_fa_sec": 1611.83
+    },
+    {
+      "slide_id": 30,
+      "label": "30",
+      "is_backup": false,
+      "title_en": "DARTSim: Physical Flight Safety & Reality Gap (RQ6)",
+      "title_fa": "نتایج DARTSim: ایمنی پرواز و مهار شکاف واقعیت (RQ6)",
+      "en": {
+        "slide_id": 30,
+        "lang": "en",
+        "file": "en/slide_30_en.mp3",
+        "voice": "en-US-BrianNeural",
+        "duration_sec": 67.61,
+        "bytes": 406029,
+        "words": 146,
+        "cached": true
+      },
+      "fa": {
+        "slide_id": 30,
+        "lang": "fa",
+        "file": "fa/slide_30_fa.mp3",
+        "voice": "fa-IR-FaridNeural",
+        "duration_sec": 60.33,
+        "bytes": 362397,
+        "words": 123,
+        "cached": true
+      },
+      "start_en_sec": 1833.92,
+      "start_fa_sec": 1674.29
+    },
+    {
+      "slide_id": 31,
+      "label": "31",
+      "is_backup": false,
+      "title_en": "DARTSim Telemetry & Corridor Severity",
+      "title_fa": "تله‌متری بادهای ناگهانی و دالان‌های v1 تا v3",
+      "en": {
+        "slide_id": 31,
+        "lang": "en",
+        "file": "en/slide_31_en.mp3",
+        "voice": "en-US-BrianNeural",
+        "duration_sec": 72.53,
+        "bytes": 435549,
+        "words": 146,
+        "cached": true
+      },
+      "fa": {
+        "slide_id": 31,
+        "lang": "fa",
+        "file": "fa/slide_31_fa.mp3",
+        "voice": "fa-IR-FaridNeural",
+        "duration_sec": 62.04,
+        "bytes": 372621,
+        "words": 133,
+        "cached": true
+      },
+      "start_en_sec": 1902.53,
+      "start_fa_sec": 1735.62
+    },
+    {
+      "slide_id": 32,
+      "label": "32",
+      "is_backup": false,
+      "title_en": "Mission Utility, Dispersion & Q-Value Collapse",
+      "title_fa": "مطلوبیت مأموریت، کاهش پراکندگی و مهار افت Q",
+      "en": {
+        "slide_id": 32,
+        "lang": "en",
+        "file": "en/slide_32_en.mp3",
+        "voice": "en-US-BrianNeural",
+        "duration_sec": 86.64,
+        "bytes": 520221,
+        "words": 149,
+        "cached": true
+      },
+      "fa": {
+        "slide_id": 32,
+        "lang": "fa",
+        "file": "fa/slide_32_fa.mp3",
+        "voice": "fa-IR-FaridNeural",
+        "duration_sec": 77.61,
+        "bytes": 466077,
+        "words": 127,
+        "cached": true
+      },
+      "start_en_sec": 1976.06,
+      "start_fa_sec": 1798.66
+    },
+    {
+      "slide_id": 33,
+      "label": "33",
+      "is_backup": false,
+      "title_en": "Real-Time Latency, Memory & Deadline Compliance (RQ5)",
+      "title_fa": "تأخیر بلادرنگ، حافظه و رعایت مهلت پروازی (RQ5)",
+      "en": {
+        "slide_id": 33,
+        "lang": "en",
+        "file": "en/slide_33_en.mp3",
+        "voice": "en-US-BrianNeural",
+        "duration_sec": 82.68,
+        "bytes": 496461,
+        "words": 151,
+        "cached": true
+      },
+      "fa": {
+        "slide_id": 33,
+        "lang": "fa",
+        "file": "fa/slide_33_fa.mp3",
+        "voice": "fa-IR-FaridNeural",
+        "duration_sec": 66.29,
+        "bytes": 398109,
+        "words": 115,
+        "cached": true
+      },
+      "start_en_sec": 2063.7,
+      "start_fa_sec": 1877.27
+    },
+    {
+      "slide_id": 34,
+      "label": "34",
+      "is_backup": false,
+      "title_en": "Ablation Study & TreeSHAP Subspace (m = 1, 2, 3)",
+      "title_fa": "تحلیل حذف اجزا و حساسیت بُعد زیرفضای TreeSHAP",
+      "en": {
+        "slide_id": 34,
+        "lang": "en",
+        "file": "en/slide_34_en.mp3",
+        "voice": "en-US-BrianNeural",
+        "duration_sec": 84.67,
+        "bytes": 508413,
+        "words": 157,
+        "cached": true
+      },
+      "fa": {
+        "slide_id": 34,
+        "lang": "fa",
+        "file": "fa/slide_34_fa.mp3",
+        "voice": "fa-IR-FaridNeural",
+        "duration_sec": 62.59,
+        "bytes": 375933,
+        "words": 129,
+        "cached": true
+      },
+      "start_en_sec": 2147.38,
+      "start_fa_sec": 1944.56
+    },
+    {
+      "slide_id": 35,
+      "label": "35",
+      "is_backup": false,
+      "title_en": "Cross-Exemplar Transfer to DeltaIoTv2 (RQ2, RQ3)",
+      "title_fa": "انتقال معماری RS-DRL+ به DeltaIoTv2 (۴۰۹۶ گزینه)",
+      "en": {
+        "slide_id": 35,
+        "lang": "en",
+        "file": "en/slide_35_en.mp3",
+        "voice": "en-US-BrianNeural",
+        "duration_sec": 96.62,
+        "bytes": 580125,
+        "words": 152,
+        "cached": true
+      },
+      "fa": {
+        "slide_id": 35,
+        "lang": "fa",
+        "file": "fa/slide_35_fa.mp3",
+        "voice": "fa-IR-FaridNeural",
+        "duration_sec": 73.97,
+        "bytes": 444189,
+        "words": 130,
+        "cached": true
+      },
+      "start_en_sec": 2233.05,
+      "start_fa_sec": 2008.15
+    },
+    {
+      "slide_id": 36,
+      "label": "36",
+      "is_backup": false,
+      "title_en": "Non-Parametric Statistical Validation",
+      "title_fa": "آزمون‌های فرضیه آماری ناپارامتری",
+      "en": {
+        "slide_id": 36,
+        "lang": "en",
+        "file": "en/slide_36_en.mp3",
+        "voice": "en-US-BrianNeural",
+        "duration_sec": 92.57,
+        "bytes": 555789,
+        "words": 180,
+        "cached": true
+      },
+      "fa": {
+        "slide_id": 36,
+        "lang": "fa",
+        "file": "fa/slide_36_fa.mp3",
+        "voice": "fa-IR-FaridNeural",
+        "duration_sec": 75.19,
+        "bytes": 451533,
+        "words": 132,
+        "cached": true
+      },
+      "start_en_sec": 2330.67,
+      "start_fa_sec": 2083.12
+    },
+    {
+      "slide_id": 37,
+      "label": "37",
+      "is_backup": false,
+      "title_en": "Act V Divider — Discussion & Conclusions",
+      "title_fa": "بخش پنجم — بحث، نتیجه‌گیری و پیشنهادها",
+      "en": {
+        "slide_id": 37,
+        "lang": "en",
+        "file": "en/slide_37_en.mp3",
+        "voice": "en-US-BrianNeural",
+        "duration_sec": 11.13,
+        "bytes": 67197,
+        "words": 27,
+        "cached": true
+      },
+      "fa": {
+        "slide_id": 37,
+        "lang": "fa",
+        "file": "fa/slide_37_fa.mp3",
+        "voice": "fa-IR-FaridNeural",
+        "duration_sec": 10.75,
+        "bytes": 64893,
+        "words": 23,
+        "cached": true
+      },
+      "start_en_sec": 2424.24,
+      "start_fa_sec": 2159.31
+    },
+    {
+      "slide_id": 38,
+      "label": "38",
+      "is_backup": false,
+      "title_en": "Synthesis Matrix: RQ1-RQ6 & Core Innovations",
+      "title_fa": "ماتریس تلفیق یافته‌ها و پاسخ به RQ1 تا RQ6",
+      "en": {
+        "slide_id": 38,
+        "lang": "en",
+        "file": "en/slide_38_en.mp3",
+        "voice": "en-US-BrianNeural",
+        "duration_sec": 88.77,
+        "bytes": 533037,
+        "words": 154,
+        "cached": true
+      },
+      "fa": {
+        "slide_id": 38,
+        "lang": "fa",
+        "file": "fa/slide_38_fa.mp3",
+        "voice": "fa-IR-FaridNeural",
+        "duration_sec": 77.9,
+        "bytes": 467805,
+        "words": 139,
+        "cached": true
+      },
+      "start_en_sec": 2436.37,
+      "start_fa_sec": 2171.06
+    },
+    {
+      "slide_id": 39,
+      "label": "39",
+      "is_backup": false,
+      "title_en": "Threats to Validity & Future Directions",
+      "title_fa": "تهدیدات اعتبار و سه مسیر پژوهشی آتی",
+      "en": {
+        "slide_id": 39,
+        "lang": "en",
+        "file": "en/slide_39_en.mp3",
+        "voice": "en-US-BrianNeural",
+        "duration_sec": 69.33,
+        "bytes": 416397,
+        "words": 148,
+        "cached": true
+      },
+      "fa": {
+        "slide_id": 39,
+        "lang": "fa",
+        "file": "fa/slide_39_fa.mp3",
+        "voice": "fa-IR-FaridNeural",
+        "duration_sec": 60.55,
+        "bytes": 363693,
+        "words": 126,
+        "cached": true
+      },
+      "start_en_sec": 2526.14,
+      "start_fa_sec": 2249.96
+    },
+    {
+      "slide_id": 40,
+      "label": "40",
+      "is_backup": false,
+      "title_en": "Publications, Conclusions & Q&A",
+      "title_fa": "انتشارات، جمع‌بندی نهایی و سپاسگزاری",
+      "en": {
+        "slide_id": 40,
+        "lang": "en",
+        "file": "en/slide_40_en.mp3",
+        "voice": "en-US-BrianNeural",
+        "duration_sec": 68.71,
+        "bytes": 412653,
+        "words": 145,
+        "cached": true
+      },
+      "fa": {
+        "slide_id": 40,
+        "lang": "fa",
+        "file": "fa/slide_40_fa.mp3",
+        "voice": "fa-IR-FaridNeural",
+        "duration_sec": 56.33,
+        "bytes": 338349,
+        "words": 118,
+        "cached": true
+      },
+      "start_en_sec": 2596.47,
+      "start_fa_sec": 2311.51
+    },
+    {
+      "slide_id": 41,
+      "label": "B1",
+      "is_backup": true,
+      "title_en": "Backup B1 — Complete Hyperparameter Catalog",
+      "title_fa": "پیوست B1 — فهرست کامل فراپارامترها",
+      "en": {
+        "slide_id": 41,
+        "lang": "en",
+        "file": "en/slide_41_en.mp3",
+        "voice": "en-US-BrianNeural",
+        "duration_sec": 53.21,
+        "bytes": 319629,
+        "words": 100,
+        "cached": true
+      },
+      "fa": {
+        "slide_id": 41,
+        "lang": "fa",
+        "file": "fa/slide_41_fa.mp3",
+        "voice": "fa-IR-FaridNeural",
+        "duration_sec": 43.82,
+        "bytes": 263325,
+        "words": 82,
+        "cached": true
+      },
+      "start_en_sec": null,
+      "start_fa_sec": null
+    },
+    {
+      "slide_id": 42,
+      "label": "B2",
+      "is_backup": true,
+      "title_en": "Backup B2 — DeltaIoTv1 & v1.1 Full Minimization Tables",
+      "title_fa": "پیوست B2 — جداول کامل DeltaIoTv1 و v1.1",
+      "en": {
+        "slide_id": 42,
+        "lang": "en",
+        "file": "en/slide_42_en.mp3",
+        "voice": "en-US-BrianNeural",
+        "duration_sec": 54.86,
+        "bytes": 329565,
+        "words": 75,
+        "cached": true
+      },
+      "fa": {
+        "slide_id": 42,
+        "lang": "fa",
+        "file": "fa/slide_42_fa.mp3",
+        "voice": "fa-IR-FaridNeural",
+        "duration_sec": 43.32,
+        "bytes": 260301,
+        "words": 71,
+        "cached": true
+      },
+      "start_en_sec": null,
+      "start_fa_sec": null
+    },
+    {
+      "slide_id": 43,
+      "label": "B3",
+      "is_backup": true,
+      "title_en": "Backup B3 — Proof Sketch for Propositions 1 & 2",
+      "title_fa": "پیوست B3 — خلاصه اثبات گزاره‌های ۱ و ۲",
+      "en": {
+        "slide_id": 43,
+        "lang": "en",
+        "file": "en/slide_43_en.mp3",
+        "voice": "en-US-BrianNeural",
+        "duration_sec": 52.1,
+        "bytes": 313005,
+        "words": 122,
+        "cached": true
+      },
+      "fa": {
+        "slide_id": 43,
+        "lang": "fa",
+        "file": "fa/slide_43_fa.mp3",
+        "voice": "fa-IR-FaridNeural",
+        "duration_sec": 39.89,
+        "bytes": 239709,
+        "words": 93,
+        "cached": true
+      },
+      "start_en_sec": null,
+      "start_fa_sec": null
+    },
+    {
+      "slide_id": 44,
+      "label": "B4",
+      "is_backup": true,
+      "title_en": "Backup B4 — Uncompiled Python vs. Compiled & Break-Even",
+      "title_fa": "پیوست B4 — نسخه پایتون بدون کامپایل و نقطه سربه‌سر",
+      "en": {
+        "slide_id": 44,
+        "lang": "en",
+        "file": "en/slide_44_en.mp3",
+        "voice": "en-US-BrianNeural",
+        "duration_sec": 46.56,
+        "bytes": 279741,
+        "words": 80,
+        "cached": true
+      },
+      "fa": {
+        "slide_id": 44,
+        "lang": "fa",
+        "file": "fa/slide_44_fa.mp3",
+        "voice": "fa-IR-FaridNeural",
+        "duration_sec": 40.32,
+        "bytes": 242301,
+        "words": 74,
+        "cached": true
+      },
+      "start_en_sec": null,
+      "start_fa_sec": null
+    },
+    {
+      "slide_id": 45,
+      "label": "B5",
+      "is_backup": true,
+      "title_en": "Backup B5 — Complete Pairwise Statistical Matrix",
+      "title_fa": "پیوست B5 — ماتریس کامل آزمون‌های زوجی",
+      "en": {
+        "slide_id": 45,
+        "lang": "en",
+        "file": "en/slide_45_en.mp3",
+        "voice": "en-US-BrianNeural",
+        "duration_sec": 35.47,
+        "bytes": 213213,
+        "words": 65,
+        "cached": true
+      },
+      "fa": {
+        "slide_id": 45,
+        "lang": "fa",
+        "file": "fa/slide_45_fa.mp3",
+        "voice": "fa-IR-FaridNeural",
+        "duration_sec": 30.6,
+        "bytes": 183981,
+        "words": 59,
+        "cached": true
+      },
+      "start_en_sec": null,
+      "start_fa_sec": null
+    },
+    {
+      "slide_id": 46,
+      "label": "B6",
+      "is_backup": true,
+      "title_en": "Backup B6 — DARTSim Scenario Maps & Reproduction Package",
+      "title_fa": "پیوست B6 — نقشه‌های DARTSim و پکیج Docker",
+      "en": {
+        "slide_id": 46,
+        "lang": "en",
+        "file": "en/slide_46_en.mp3",
+        "voice": "en-US-BrianNeural",
+        "duration_sec": 32.83,
+        "bytes": 197373,
+        "words": 68,
+        "cached": true
+      },
+      "fa": {
+        "slide_id": 46,
+        "lang": "fa",
+        "file": "fa/slide_46_fa.mp3",
+        "voice": "fa-IR-FaridNeural",
+        "duration_sec": 28.58,
+        "bytes": 171885,
+        "words": 65,
+        "cached": true
+      },
+      "start_en_sec": null,
+      "start_fa_sec": null
+    }
+  ]
+}

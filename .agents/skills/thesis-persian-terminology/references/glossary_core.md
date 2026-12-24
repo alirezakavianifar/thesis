@@ -12,7 +12,7 @@
 | **MAPE-K Monitor Unit** | **`واحد پایش`** | ❌ `حلقه[\s\u200c]+پایش` | MAPE-K is the control loop; Monitor is an architectural unit (واحد پایش) inside it |
 | **MAPE-K Plan Unit** | **`واحد برنامه‌ریزی`** | ❌ `\bبرنامه[\s\u200c]*ریز\b` | Use واحد برنامه‌ریزی for the MAPE-K Plan architectural unit rather than bare برنامه‌ریز |
 | **List (Catalog / Inventory)** | **`فهرست`** | ❌ `\bلیست\b` | Replace English loanword لیست with standard Persian فهرست |
-| **Problem (Orthography)** | **`مسئله`** | ❌ `\bمساله\b` | Enforce hamza orthography مسئله over مساله |
+| **Problem (Orthography)** | **`مسأله`** | ❌ `مس[ئا]له` | Enforce hamza orthography مسأله over مسئله and مساله |
 | **Parallelization (ZWNJ)** | **`موازی‌سازی`** | ❌ `موازی\s+سازی` | Use ZWNJ in موازی‌سازی |
 | **Online Decision Path** | **`مسیر تصمیم‌گیری برخط`** | ❌ `مسیر[\s\u200c]+مستقیم[\s\u200c]+تصمیم[\s\u200c]*گیری|مسیر[\s\u200c]+تصمیم[\s\u200c]*گیری[\s\u200c]+مستقیم` | Standardize wordy مسیر مستقیم تصمیم‌گیری / مسیر تصمیم‌گیری مستقیم to مسیر تصمیم‌گیری برخط |
 | **Long-Term Steady-State Performance** | **`عملکرد پایدار در بلندمدت`** | ❌ `پایداری[\s\u200c]+بلند[\s\u200c]*مدت` | Avoid ambiguous پایداری بلندمدت in soft-QoS contexts; use عملکرد پایدار در بلندمدت |
@@ -42,3 +42,4 @@
 | **Real-Time Runtime Tautology** | **`بلادرنگ`** | ❌ `بلادرنگ\s+در\s+زمان[\s\u200c]*اجرا` | Avoid tautological pairing of بلادرنگ (real-time) with در زمان اجرا (at runtime) |
 | **Redundant Testbed Wrapper** | **`\lr{DeltaIoT/DARTSim}`** | ❌ `(?:بستر|محیط)\s+\\lr\{(?:DeltaIoT|DeltaIoTv1|DeltaIoTv1\.1|DeltaIoTv2|DARTSim)\}` | Remove redundant wrapper word بستر/محیط immediately before named testbeds |
 | **Redundant نسخه/شبکه before DeltaIoTv*** | **`\lr{DeltaIoTv1} / \lr{DeltaIoTv1.1} / \lr{DeltaIoTv2}`** | ❌ `(?:نسخه|شبکه(?:\s+حسگر(?:\s+بی‌سیم)?)?)\s+\\lr\{DeltaIoTv(?:1\.1|1|2)\}` | Avoid redundant نسخه or شبکه directly before versioned DeltaIoTv* testbed names (keep Ch. 2 release descriptors like نسخه بزرگ‌مقیاس) |
+| **Experimental Setup** | **`تنظیمات آزمایش`** | ❌ `پیکربندی[\s\u200c]+آزمایشگاهی` | Avoid literal calque پیکربندی آزمایشگاهی for software/simulation-based evaluation setup; use تنظیمات آزمایش to distinguish from system/control پیکربندی |
