@@ -60,10 +60,11 @@
 \contentsline {myequations}{\numberline {\ref *{eq:proof_delta_star_lower}}نامساوی کران پایین حاشیه فیزیکی اقدام انتخاب‌شده}{90}{equation.4.30}%
 \contentsline {myequations}{\numberline {\ref *{eq:proof_delta_a0_upper}}کران بالای حاشیه فیزیکی اقدام اولیه در انحراف شدید}{91}{equation.4.31}%
 \contentsline {myequations}{\numberline {\ref *{eq:asymptotic_performance_metric}}معیار عملکرد مجانبی در ارزیابی یادگیری}{101}{equation.5.1}%
-\contentsline {myequations}{\numberline {\ref *{eq:total_performance_metric}}معیار عملکرد کل تجمعی در ارزیابی یادگیری}{102}{equation.5.2}%
-\contentsline {myequations}{\numberline {\ref *{eq:chernoff_eval_bound}}نامساوی تعداد شبیه‌سازی‌های لازم در ارزیابی \lr {UPPAAL-SMC}}{108}{equation.5.3}%
-\contentsline {myequations}{\numberline {\ref *{eq:cohen_d}}شاخص اندازه اثر کوهن برای مقایسه میانگین‌ها}{129}{equation.5.4}%
-\contentsline {myequations}{\numberline {\ref *{eq:wilcoxon_stat}}آماره آزمون زوجی رتبه‌دار ویلکاکسون}{130}{equation.5.5}%
-\contentsline {myequations}{\numberline {\ref *{eq:vargha_delaney_a12}}شاخص اندازه اثر ناپارامتری وارگا-دلانی}{130}{equation.5.6}%
-\contentsline {myequations}{\numberline {\ref *{eq:mcnemar_test}}آماره کای‌دو و احتمال دقیق آزمون زوجی مک‌نمار}{130}{equation.5.7}%
+\contentsline {myequations}{\numberline {\ref *{eq:time_to_threshold_metric}}معیار زمان تا آستانه در ارزیابی یادگیری}{102}{equation.5.2}%
+\contentsline {myequations}{\numberline {\ref *{eq:total_performance_metric}}معیار عملکرد کل تجمعی در ارزیابی یادگیری}{102}{equation.5.3}%
+\contentsline {myequations}{\numberline {\ref *{eq:chernoff_eval_bound}}نامساوی تعداد شبیه‌سازی‌های لازم در ارزیابی \lr {UPPAAL-SMC}}{108}{equation.5.4}%
+\contentsline {myequations}{\numberline {\ref *{eq:cohen_d}}شاخص اندازه اثر کوهن برای مقایسه میانگین‌ها}{130}{equation.5.5}%
+\contentsline {myequations}{\numberline {\ref *{eq:wilcoxon_stat}}آماره آزمون زوجی رتبه‌دار ویلکاکسون}{130}{equation.5.6}%
+\contentsline {myequations}{\numberline {\ref *{eq:vargha_delaney_a12}}شاخص اندازه اثر ناپارامتری وارگا-دلانی}{130}{equation.5.7}%
+\contentsline {myequations}{\numberline {\ref *{eq:mcnemar_test}}آماره کای‌دو و احتمال دقیق آزمون زوجی مک‌نمار}{130}{equation.5.8}%
 \contentsline {myequations}{\numberline {\ref *{eq:app_state_vector_12d}}بردار وضعیت ۱۲ بعدی شبکه حسگر چهارگره‌ای}{151}{equation.آ.1}%
