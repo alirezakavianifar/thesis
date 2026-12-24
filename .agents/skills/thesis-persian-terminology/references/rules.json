@@ -687,7 +687,7 @@
     },
     {
       "pattern": "ارضای[\\s\\u200c]+(?:یا|مهلت|کیفیت|اهداف|کران|نیازمندی|حقیقی)",
-      "replacement": "رعایت / تأمین / تحقق / مقدار واقعی شاخص",
+      "replacement": "رعایت / تأمین / تحقق / مقدار واقعی معیار",
       "desc": "ارضای is mismatched on deadlines, QoS, bounds, or real-valued metrics"
     },
     {
@@ -1287,8 +1287,8 @@
     },
     {
       "pattern": "فضاهای[\\s\\u200c]+حالت[\\s\\u200c]+و[\\s\\u200c]+عمل[\\s\\u200c]+بزرگ",
-      "replacement": "فضاهای حالت و اقدام با ابعاد بالا",
-      "desc": "Avoid parsing ambiguity (عمل بزرگ) and standardize on اقدام"
+      "replacement": "فضاهای حالت و عمل با ابعاد بالا",
+      "desc": "Avoid parsing ambiguity (عمل بزرگ); use با ابعاد بالا with عمل per AGENTS.md"
     },
     {
       "pattern": "تله[\\s\\u200c]+(?:عمیق[\\s\\u200c]+)?بهینه[\\s\\u200c]*های[\\s\\u200c]+محلی",
@@ -3614,6 +3614,46 @@
       "pattern": "پژوهش\\s+حاضر",
       "replacement": "رساله حاضر",
       "desc": "Use رساله حاضر for self-references to this dissertation; keep پژوهش for پرسش‌های پژوهش, پیشینه پژوهش, شکاف پژوهشی, and external/future research"
+    },
+    {
+      "pattern": "شاخص(?:\\s+کیفی|\\s+قید|\\s+مطلوبیت\\s+عملکرد|\\s+عملکردی|\\s+نرمال[\\u200c ]*شده\\s+عملکرد\\s+کل|\\s+مقدار\\s+\\\\$|\\s+موفقیت\\s+پرواز|\\s+\\\\\\text\\{norm\\}\\$|\\s+\\\\textbf\\{(?:مصرف\\s+انرژی|اتلاف\\s+بسته‌ها|تأخیر\\s+ارسال)\\}|[\\u200c ]*های\\s+(?:کیفی|سه‌گانه\\s+کیفیت\\s+خدمات))",
+      "replacement": "معیار / معیارهای",
+      "desc": "Use معیار for QoS, performance, utility, and evaluation metrics; retain شاخص for stress/XAI/effect-size/math/prominent contexts"
+    },
+    {
+      "pattern": "محیط[\\s\\u200c]+های[\\s\\u200c]+(?:خودوفق|بلادرنگ)",
+      "replacement": "سیستم‌های خودوفق / بلادرنگ",
+      "desc": "Reserve محیط for environments, not software systems"
+    },
+    {
+      "pattern": "محیط[\\s\\u200c]+های[\\s\\u200c]+بهینه[\\s\\u200c]+سازی[\\s\\u200c]+چندهدفه",
+      "replacement": "مسائل بهینه‌سازی چندهدفه",
+      "desc": "Use مسائل instead of محیط‌های for optimization problems"
+    },
+    {
+      "pattern": "محیط[\\s\\u200c]+بازپخش[\\s\\u200c]+غیربرخط",
+      "replacement": "واسط بازپخش غیربرخط",
+      "desc": "OfflineDARTSimEnv is an adapter (واسط), not an environment"
+    },
+    {
+      "pattern": "فضاهای[\\s\\u200c]+آستانه[\\s\\u200c]+محور",
+      "replacement": "محیط‌های آستانه‌محور",
+      "desc": "Match محیط‌های آستانه‌محور / هدف‌محور in RL terminology"
+    },
+    {
+      "pattern": "فضای[\\s\\u200c]+تصمیم(?![آ-ی\\u200c])",
+      "replacement": "فضای وفقی / فضای عمل",
+      "desc": "Bare فضای تصمیم is a variant of banned فضای تصمیم‌گیری"
+    },
+    {
+      "pattern": "تمامی[\\s\\u200c]+فضا(?![آ-ی\\u200c])",
+      "replacement": "کل فضای عمل",
+      "desc": "Ungrammatical تمامی فضا; specify کل فضای عمل"
+    },
+    {
+      "pattern": "فضا(?:ی|های)[\\s\\u200c]+حالت[\\s\\u200c]+و[\\s\\u200c]+اقدام",
+      "replacement": "فضا(های) حالت و عمل",
+      "desc": "Use فضای عمل (not فضای اقدام) per AGENTS.md"
     }
   ],
   "raw_line_rules": [
@@ -4246,6 +4286,16 @@
       "pattern": "پرسش‌های\\s+احتمالاتی\\s+زمان[\\s\\u200c]*مقید",
       "replacement": "فرمول‌های \\lr{MITL}",
       "desc": "Replace heavy calque پرسش‌های احتمالاتی زمان‌مقید with exact فرمول‌های MITL"
+    },
+    {
+      "pattern": "محیط[\\s\\u200c]+فیزیکی-سایبری\\s+\\\\lr\\{DARTSim\\}",
+      "replacement": "شبیه‌ساز فیزیکی-سایبری \\lr{DARTSim}",
+      "desc": "DARTSim is a simulator/testbed, not an operational environment"
+    },
+    {
+      "pattern": "در\\s+فضای\\s+\\\\lr\\{DeltaIoT",
+      "replacement": "در \\lr{DeltaIoT...}",
+      "desc": "DeltaIoT is a testbed, not a mathematical space"
     }
   ]
 }
