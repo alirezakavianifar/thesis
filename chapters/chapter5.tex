@@ -267,7 +267,7 @@
 \section{ارزیابی روش \lr{RS-DRL} در \lr{DeltaIoT}}
 \label{sec:deltaiot_foundational_eval}
 
-در این بخش، نتایج حاصل از پیاده‌سازی روش \lr{RS-DRL} بر روی شبکه حسگر بی‌سیم \lr{DeltaIoT} با تمرکز بر بررسی خروج از بهینه‌های محلی، پایداری سیاست در برابر تداخل و عدم قطعیت‌های محیطی، و میزان مقیاس‌پذیری روش پیشنهادی ارائه و تحلیل می‌شود.
+در این بخش، نتایج پیاده‌سازی روش \lr{RS-DRL} بر روی شبکه حسگر بی‌سیم \lr{DeltaIoT} با تمرکز بر بررسی خروج از بهینه‌های محلی، پایداری سیاست در برابر تداخل و عدم قطعیت‌های محیطی، و میزان مقیاس‌پذیری روش پیشنهادی ارائه و تحلیل می‌شود.
 
 \subsection{منحنی‌های یادگیری و روند همگرایی: خروج از بهینه‌های محلی (\lr{RQ1})}
 
@@ -275,12 +275,12 @@
 
 علت اصلی این همگرایی موفق و پایدار در روش \lr{RS-DRL} به شکل‌دهی تصادفی پاداش بازمی‌گردد. تخصیص پاداش خوش‌بینانه با احتمال $\rho = 0.30$ به گذارهای ناموفق بافر بازپخش، گرادیان سیاست را در نواحی مسطح فضاهای پاداش تنک فعال نگه می‌دارد و با ایجاد کاوش هدایت‌شده، از توقف عامل در بهینه‌های محلی نامطلوب جلوگیری می‌کند.
 
-شکل \ref{fig:learning_curve_v1} منحنی یادگیری الگوریتم‌ها و تفاوت همگرایی روش \lr{RS-DRL} در برابر روش‌های پایه را در \lr{DeltaIoTv1} نشان می‌دهد.
+شکل \ref{fig:learning_curve_v1} منحنی همگرایی الگوریتم‌های مختلف یادگیری و برتری روش \lr{RS-DRL} در برابر روش‌های پایه را در \lr{DeltaIoTv1} نشان می‌دهد.
 
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=0.90\textwidth]{figures/multiobjective_deltaiotv1.png}
-    \caption{منحنی‌های یادگیری الگوریتم‌ها در \lr{DeltaIoTv1} (پاداش در برابر گام‌ها)}
+    \caption{روند همگرایی الگوریتم‌های مختلف یادگیری در \lr{DeltaIoTv1} (پاداش در برابر گام‌ها)}
     \label{fig:learning_curve_v1}
 \end{figure}
 
@@ -289,51 +289,36 @@
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=0.90\textwidth]{figures/multiobjective_deltaiotv1.1.png}
-    \caption{منحنی‌های یادگیری الگوریتم‌ها در \lr{DeltaIoTv1.1}}
+    \caption{روند همگرایی الگوریتم‌های مختلف یادگیری در \lr{DeltaIoTv1.1}}
     \label{fig:learning_curve_v1_1}
 \end{figure}
 
 \subsection{مقایسه عملکرد به ازای هر هدف و تعمیم‌پذیری (\lr{RQ1} و \lr{RQ2})}
 
-برای بررسی دقیق رفتار روش‌های یادگیری بر روی تک‌تک معیارهای سیستم، عملکرد روش پیشنهادی در مقایسه با انواع \lr{HER} ارزیابی شد. جداول \ref{tab:min_goals_v1} و \ref{tab:min_goals_v1_1} عملکرد مجانبی و زمان تا آستانه را برای اهداف مختلف نشان می‌دهند.
+برای بررسی دقیق رفتار الگوریتم‌ها بر روی تک‌تک معیارهای ارزیابی، عملکرد روش پیشنهادی در برابر روش‌های یادگیری مبتنی بر \lr{HER} مقایسه شد. جدول \ref{tab:min_goals_v1} پاداش مجانبی هر چهار روش را برای اهداف مختلف در \lr{DeltaIoTv1} و \lr{DeltaIoTv1.1} نشان می‌دهد.
 
 \begin{table}[htbp]
 \centering
-\caption{نتایج اهداف کمینه‌سازی در \lr{DeltaIoTv1} (پاداش مجانبی / گام‌ها تا آستانه)}
+\caption{مقایسه پاداش مجانبی ($\uparrow$) در اهداف کمینه‌سازی روی \lr{DeltaIoTv1} و \lr{DeltaIoTv1.1}}
 \label{tab:min_goals_v1}
-\footnotesize
-\setlength{\tabcolsep}{3.5pt}
-\begin{tabular}{|l|cc|cc|cc|cc|}
+\small
+\begin{tabular}{|l|cccc|}
 \hline
-\multirow{2}{*}{\textbf{روش}} & \multicolumn{2}{c|}{\textbf{چندهدفه}} & \multicolumn{2}{c|}{\textbf{مصرف انرژی}} & \multicolumn{2}{c|}{\textbf{تلفات بسته‌ها}} & \multicolumn{2}{c|}{\textbf{تأخیر ارسال}} \\ \cline{2-9} 
- & \textbf{مجانبی ($\uparrow$)} & \textbf{گام ($\downarrow$)} & \textbf{مجانبی ($\uparrow$)} & \textbf{گام ($\downarrow$)} & \textbf{مجانبی ($\uparrow$)} & \textbf{گام ($\downarrow$)} & \textbf{مجانبی ($\uparrow$)} & \textbf{گام ($\downarrow$)} \\ \hline
-\lr{RS-DRL} & $\mathbf{0.9905}$ & $\mathbf{2{,}266}$ & $\mathbf{0.9756}$ & $\mathbf{2{,}310}$ & $\mathbf{0.9850}$ & $\mathbf{2{,}290}$ & $\mathbf{0.9964}$ & $\mathbf{2{,}280}$ \\
-\lr{RS-DRL-HER} & $0.6120$ & --- & $0.5810$ & --- & $0.5230$ & --- & $0.5940$ & --- \\
-\lr{RS-DRL-SoftHER} & $0.4910$ & --- & $0.3920$ & --- & $0.4410$ & --- & $0.4650$ & --- \\
-\lr{DQN} & $0.4630$ & --- & $0.4100$ & --- & $0.3820$ & --- & $0.4210$ & --- \\ \hline
+\textbf{روش} & \textbf{چندهدفه} & \textbf{مصرف انرژی} & \textbf{تلفات بسته‌ها} & \textbf{تأخیر ارسال} \\ \hline
+\multicolumn{5}{|l|}{\textbf{\lr{DeltaIoTv1}}} \\ \hline
+\lr{RS-DRL} & $\mathbf{0.9905}$ & $\mathbf{0.9756}$ & $\mathbf{0.9850}$ & $\mathbf{0.9964}$ \\
+\lr{RS-DRL-HER} & $0.6120$ & $0.5810$ & $0.5230$ & $0.5940$ \\
+\lr{RS-DRL-SoftHER} & $0.4910$ & $0.3920$ & $0.4410$ & $0.4650$ \\
+\lr{DQN} & $0.4630$ & $0.4100$ & $0.3820$ & $0.4210$ \\ \hline
+\multicolumn{5}{|l|}{\textbf{\lr{DeltaIoTv1.1}}} \\ \hline
+\lr{RS-DRL} & $\mathbf{0.8983}$ & $\mathbf{0.9301}$ & $\mathbf{0.9129}$ & $\mathbf{0.9021}$ \\
+\lr{RS-DRL-HER} & $0.5410$ & $0.5120$ & $0.4810$ & $0.5030$ \\
+\lr{RS-DRL-SoftHER} & $0.4520$ & $0.3610$ & $0.4020$ & $0.4110$ \\
+\lr{DQN} & $0.4200$ & $0.3800$ & $0.3510$ & $0.3720$ \\ \hline
 \end{tabular}
-\smallskip
-\parbox{\linewidth}{\scriptsize علامت «---» نشان‌دهنده عدم همگرایی به آستانه هدف ($0.9$) در طول افق آموزش است.}
 \end{table}
 
-\begin{table}[htbp]
-\centering
-\caption{نتایج اهداف کمینه‌سازی در \lr{DeltaIoTv1.1} (پاداش مجانبی / گام‌ها تا آستانه)}
-\label{tab:min_goals_v1_1}
-\footnotesize
-\setlength{\tabcolsep}{3.5pt}
-\begin{tabular}{|l|cc|cc|cc|cc|}
-\hline
-\multirow{2}{*}{\textbf{روش}} & \multicolumn{2}{c|}{\textbf{چندهدفه}} & \multicolumn{2}{c|}{\textbf{مصرف انرژی}} & \multicolumn{2}{c|}{\textbf{تلفات بسته‌ها}} & \multicolumn{2}{c|}{\textbf{تأخیر ارسال}} \\ \cline{2-9} 
- & \textbf{مجانبی ($\uparrow$)} & \textbf{گام ($\downarrow$)} & \textbf{مجانبی ($\uparrow$)} & \textbf{گام ($\downarrow$)} & \textbf{مجانبی ($\uparrow$)} & \textbf{گام ($\downarrow$)} & \textbf{مجانبی ($\uparrow$)} & \textbf{گام ($\downarrow$)} \\ \hline
-\lr{RS-DRL} & $\mathbf{0.8983}$ & $\mathbf{19{,}296}$ & $\mathbf{0.9301}$ & $\mathbf{19{,}450}$ & $\mathbf{0.9129}$ & $\mathbf{19{,}380}$ & $\mathbf{0.9021}$ & $\mathbf{19{,}410}$ \\
-\lr{RS-DRL-HER} & $0.5410$ & --- & $0.5120$ & --- & $0.4810$ & --- & $0.5030$ & --- \\
-\lr{RS-DRL-SoftHER} & $0.4520$ & --- & $0.3610$ & --- & $0.4020$ & --- & $0.4110$ & --- \\
-\lr{DQN} & $0.4200$ & --- & $0.3800$ & --- & $0.3510$ & --- & $0.3720$ & --- \\ \hline
-\end{tabular}
-\smallskip
-\parbox{\linewidth}{\scriptsize علامت «---» نشان‌دهنده عدم همگرایی به آستانه هدف ($0.9$) در طول افق آموزش است.}
-\end{table}
+در ارزیابی سرعت همگرایی (تعداد گام‌ها تا نخستین عبور از آستانه هدف $0.9$)، روش \lr{RS-DRL} تنها روشی بود که به این آستانه دست یافت؛ این روش در \lr{DeltaIoTv1} پس از $2{,}266$ گام (چندهدفه)، $2{,}310$ گام (مصرف انرژی)، $2{,}290$ گام (تلفات بسته‌ها) و $2{,}280$ گام (تأخیر ارسال) از آستانه عبور کرد و در \lr{DeltaIoTv1.1} نیز به ترتیب پس از $19{,}296$، $19{,}450$، $19{,}380$ و $19{,}410$ گام به آن رسید. در مقابل، هیچ‌یک از سه روش مورد مقایسه (\lr{RS-DRL-HER}، \lr{RS-DRL-SoftHER} و \lr{DQN}) در هیچ‌کدام از چهار هدف و دو نسخه \lr{DeltaIoT} در طول افق آموزش به آستانه $0.9$ نرسیدند.
 
 شکل \ref{fig:qos_profiles_deltaiotv1} روند همگرایی میانگین پاداش تک‌هدفه\LTRfootnote{Mean Reward} را برای معیارهای سه‌گانه کیفیت خدمات شامل بیشینه‌سازی مطلوبیت اتلاف بسته، تأخیر انتقال پیام و مصرف انرژی در طول گام‌های یادگیری در \lr{DeltaIoTv1} (متناظر با جدول \ref{tab:min_goals_v1}) نشان می‌دهد.
 
@@ -349,7 +334,7 @@
 \label{fig:qos_profiles_deltaiotv1}
 \end{figure}
 
-\paragraph{تحلیل عملکرد در اهداف چهارگانه:} نتایج جداول \ref{tab:min_goals_v1} و \ref{tab:min_goals_v1_1} برتری روش پیشنهادی را در هر چهار هدف نشان می‌دهد. در \textbf{بهینه‌سازی چندهدفه}\LTRfootnote{Multi-objective}، روش \lr{RS-DRL} به پاداش میانگین $0.9905$ در \lr{v1} و $0.8983$ در \lr{v1.1} دست یافت، در حالی که روش‌های مبتنی بر \lr{HER} به دلیل وابستگی به نقطه هدف مشخص در بازه $0.49$ تا $0.61$ متوقف شدند. در معیار \textbf{مصرف انرژی} نیز روش \lr{RS-DRL} میانگین $0.9756$ در \lr{v1} و $0.9301$ در \lr{v1.1} را ثبت کرد که از سایر روش‌ها — در بازه $0.39$ تا $0.58$ — به‌مراتب بالاتر است. در معیار \textbf{اتلاف بسته‌ها}، پاداش میانگین به $0.9850$ در \lr{DeltaIoTv1} و $0.9129$ در \lr{DeltaIoTv1.1} رسید. در معیار \textbf{تأخیر ارسال} نیز روش پیشنهادی با میانگین پاداش $0.9964$ در \lr{v1} و $0.9021$ در \lr{v1.1} کمترین تأخیر انتقال پیام را در مقایسه با سایر روش‌ها ثبت کرد.
+\paragraph{تحلیل عملکرد در اهداف چهارگانه:} نتایج جدول \ref{tab:min_goals_v1} برتری روش پیشنهادی را در هر چهار هدف نشان می‌دهد. در \textbf{بهینه‌سازی چندهدفه}\LTRfootnote{Multi-objective}، روش \lr{RS-DRL} به پاداش میانگین $0.9905$ در \lr{v1} و $0.8983$ در \lr{v1.1} دست یافت، در حالی که روش‌های مبتنی بر \lr{HER} به دلیل وابستگی به نقطه هدف مشخص در بازه $0.49$ تا $0.61$ متوقف شدند. در معیار \textbf{مصرف انرژی} نیز روش \lr{RS-DRL} میانگین $0.9756$ در \lr{v1} و $0.9301$ در \lr{v1.1} را ثبت کرد که از سایر روش‌ها — در بازه $0.39$ تا $0.58$ — به‌مراتب بالاتر است. در معیار \textbf{اتلاف بسته‌ها}، پاداش میانگین به $0.9850$ در \lr{DeltaIoTv1} و $0.9129$ در \lr{DeltaIoTv1.1} رسید. در معیار \textbf{تأخیر ارسال} نیز روش پیشنهادی با میانگین پاداش $0.9964$ در \lr{v1} و $0.9021$ در \lr{v1.1} کمترین تأخیر انتقال پیام را در مقایسه با سایر روش‌ها ثبت کرد.
 
 \subsection{مقایسه کیفیت خدمات در اهداف آستانه‌ای \lr{TT} و \lr{TTS} (\lr{RQ4})}
 
@@ -859,7 +844,7 @@ $\mathbf{m = 3}^*$ & \lr{ECM} + آرایش + سرعت هوایی & $4.6 \pm 0.5$
 برای بررسی و ارزیابی استقلال از دامنه و قابلیت استفاده مجدد الگوهای \sgos و \caepv، مطابق قراردادهای معماری جدول \ref{tab:pattern_contracts_vs_instantiations} فصل~\ref{ch:chapter4}، الگوهای مذکور بر روی \lr{DeltaIoTv1} ($216$ گزینه) و \lr{DeltaIoTv2} ($4{,}096$ گزینه وفقی) اعمال شدند. 
 
 \subsection{نتایج اعمال \texorpdfstring{\rsdrlplus}{RS-DRL+} بر \lr{DeltaIoT}}
-شکل‌های \ref{fig:deltaiot_convergence_plus} و \ref{fig:deltaiot_pareto_frontier_plus} همگرایی و موازنه‌های پارتو حاصل از اعمال بین‌دامنه‌ای معماری پیشنهادی را نشان می‌دهند.
+شکل‌های \ref{fig:deltaiot_convergence_plus} و \ref{fig:deltaiot_pareto_frontier_plus} همگرایی و موازنه‌های پارتو را در اعمال بین‌دامنه‌ای معماری پیشنهادی نشان می‌دهند.
 
 \begin{figure}[htbp]
 \centering
