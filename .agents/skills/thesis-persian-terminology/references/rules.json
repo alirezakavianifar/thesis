@@ -3609,6 +3609,11 @@
       "pattern": "پیکربندی[\\s\\u200c]+آزمایشگاهی",
       "replacement": "تنظیمات آزمایش",
       "desc": "Avoid literal calque پیکربندی آزمایشگاهی for software/simulation-based evaluation setup; use تنظیمات آزمایش to distinguish from system/control پیکربندی"
+    },
+    {
+      "pattern": "پژوهش\\s+حاضر",
+      "replacement": "رساله حاضر",
+      "desc": "Use رساله حاضر for self-references to this dissertation; keep پژوهش for پرسش‌های پژوهش, پیشینه پژوهش, شکاف پژوهشی, and external/future research"
     }
   ],
   "raw_line_rules": [

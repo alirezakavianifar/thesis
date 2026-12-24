@@ -147,7 +147,7 @@ Each chapter has an immutable scientific scope (details in [chapter_boundaries.m
 
 ## 6. LaTeX, XePersian & BiDi Typography Guidelines
 
-1. **BiDi Math Mode**: Typeset decimals, fractions, thousands commas, decibels, and units in math mode: `$70.5\%$`, `$137/200$`, `$2{,}000$`, `$0.485\,\text{ms}$`, `$-40\,\text{dB}$`.
+1. **BiDi Math Mode**: Typeset decimals, fractions, thousands commas, decibels, units, and **all hyperparameter and experimental result numbers** (counts, percentages, percentiles, seeds, space sizes, deadlines) in math mode so they render as English digits under XePersian: `$70.5\%$`, `$137/200$`, `$2{,}000$`, `$4{,}096$`, `$0.485\,\text{ms}$`, `$-40\,\text{dB}$`, `صدک $95$`. Keep dates (`بهمن ۱۴۰۵`), historical years, and structural ordinals (`فصل ۴`, `مرحله ۱`, `گزاره ۲`) in Persian.
 2. **Heading Safety**: Wrap math/Latin macros in `\texorpdfstring{$...$}{...}` inside headings.
 3. **Cross-References**: Keep bare (`شکل \ref{fig:...}`, `جدول \ref{tab:...}`, `بخش \ref{sec:...}`)—never wrap in `\lr{...}`. Always cite equation/relation/inequality numbers explicitly via `\ref{eq:...}` (never positional phrases such as `رابطه زیر`, `رابطه بالا`, `معادلات فوق`, `نامساوی زیر`, or `به صورت زیر` before equations).
 4. **Footnotes**: Use `\LTRfootnote{...}` on **first mention globally**; never inside headings, captions, or tables.

@@ -112,7 +112,7 @@
 \providecommand{\AutoPersianDigits}{}
 \makeatother
 
-\usepackage{xepersian}
+\usepackage[mathdigits=default]{xepersian}
 \settextfont[Path=font/,Extension=.ttf,Scale=1,
     BoldFont=XB NiloofarBd,
     ItalicFont=XB NiloofarIt,
@@ -276,8 +276,8 @@
 \makeatother
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%
-% چنانچه می‌خواهید اعداد در فرمول‌ها، انگلیسی باشد، خط زیر را غیرفعال کنید
-\setdigitfont[Path=font/,Extension=.ttf,Scale=1,
+% تنها برای اعداد فارسی در متن؛ اعداد داخل فرمول‌ها ($...$) با mathdigits=default انگلیسی می‌مانند
+\settextdigitfont[Path=font/,Extension=.ttf,Scale=1,
     BoldFont=XB NiloofarBd,
     ItalicFont=XB NiloofarIt,
     BoldItalicFont=XB NiloofarBdIt

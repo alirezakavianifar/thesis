@@ -73,3 +73,4 @@
 | **Redundant Empirical Instantiation** | **`نمونه‌سازی‌ها`** | ❌ `نمونه‌سازی[\s\u200c]*های[\s\u200c]+تجربی` | Architectural instantiations are not empirical; drop redundant تجربی |
 | **Redundant Empirical Evidence & Results** | **`شواهد و نتایج`** | ❌ `شواهد[\s\u200c]+تجربی[\s\u200c]+و[\s\u200c]+نتایج` | Avoid heavy redundant تجربی alongside نتایج |
 | **Active Assessment Verb (می‌سنجد)** | **`ارزیابی / محاسبه / اندازه‌گیری / بررسی می‌کند`** | ❌ `می[\s\u200c]*سنجد(?![آ-ی\u200c])` | Replace catch-all active verb می‌سنجد with exact, echo-free CS/SE verbs |
+| **Self-Reference (رساله حاضر vs پژوهش حاضر)** | **`رساله حاضر`** | ❌ `پژوهش\s+حاضر` | Use رساله حاضر for self-references to this dissertation; keep پژوهش for پرسش‌های پژوهش, پیشینه پژوهش, شکاف پژوهشی, and external/future research |

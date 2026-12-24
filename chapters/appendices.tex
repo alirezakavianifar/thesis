@@ -228,7 +228,7 @@ s_t = \big\langle &E = [0.3,\, 0.3,\, 0.25,\, 0.25], \\
 \section{الگوریتم سنتز غیربرخط سیاست با هدایت مشخصه‌ها (\texorpdfstring{\sgos}{SG-OS})}
 \label{sec:app_algo_sgos}
 
-الگوریتم \ref{alg:app_sgos_full} فرآیند آموزش سیاست بر روی سوابق عملیاتی با عدم توازن بیش از ۹۰٪ داده‌های شکست \cite{negri2026efficient} را مستند می‌سازد.
+الگوریتم \ref{alg:app_sgos_full} فرآیند آموزش سیاست بر روی سوابق عملیاتی با عدم توازن بیش از $90\%$ داده‌های شکست \cite{negri2026efficient} را مستند می‌سازد.
 
 \begin{algorithm}[htbp]
 \caption{الگوریتم سنتز غیربرخط سیاست با هدایت مشخصه‌ها (\sgos)}
@@ -320,8 +320,8 @@ s_t = \big\langle &E = [0.3,\, 0.3,\, 0.25,\, 0.25], \\
 \begin{tabular}{|p{4.5cm}|p{3.9cm}|p{5.6cm}|}
 \hline
 \textbf{فراپارامتر} & \textbf{مقدار تنظیم‌شده} & \textbf{توضیح فنی و کارکرد} \\ \hline
-\lr{Network Architecture (DARTSim)} & \lr{MLP $7 \times 64 \times 64 \times 60$ (ReLU)} & مدل اصلی \lr{DARTSim} روی بردار ۷ بعدی و ۶۰ پیکربندی (و $17 \times 128 \times 128 \times 8$ در پیش‌آزمایش غیربرخط ۸گانه) \\ \hline
-\lr{Network Architecture (DeltaIoT)} & \lr{MLP $2 \times 128$ (ReLU)} & تقریب‌گر ارزش در فضاهای ۲۱۶ تا ۴۰۹۶ گزینه شبکه حسگر بی‌سیم \\ \hline
+\lr{Network Architecture (DARTSim)} & \lr{MLP $7 \times 64 \times 64 \times 60$ (ReLU)} & مدل اصلی \lr{DARTSim} روی بردار $7$ بعدی و $60$ پیکربندی (و $17 \times 128 \times 128 \times 8$ در پیش‌آزمایش غیربرخط $8$گانه) \\ \hline
+\lr{Network Architecture (DeltaIoT)} & \lr{MLP $2 \times 128$ (ReLU)} & تقریب‌گر ارزش در فضاهای $216$ تا $4{,}096$ گزینه شبکه حسگر بی‌سیم \\ \hline
 \lr{Adam Learning Rate} ($\eta$) & $10^{-3}$ & گام به‌روزرسانی بهینه‌ساز \lr{Adam} ($\beta_1=0.9, \beta_2=0.999$) در آزمایش‌های اصلی (جدول \ref{tab:hyperparameter_catalog_thesis}) \\ \hline
 \lr{Discount Factor} ($\gamma$) & $0.99$ & وزن‌دهی به پاداش‌های تجمعی آتی در افق مارکوف ($d=1$ در \lr{DARTSim}) \\ \hline
 \lr{Batch Size} ($B$) & $64$ ($256$ در آزمون هم‌روندی) & تعداد نمونه‌های واکشی‌شده در هر به‌روزرسانی گرادیان \\ \hline
@@ -351,7 +351,7 @@ s_t = \big\langle &E = [0.3,\, 0.3,\, 0.25,\, 0.25], \\
 \lr{RQ1} — مقدار $Q$: \\ \lr{MU-RS-DRL vs. Baseline DQN} & ویلکاکسون / $t$ روی همگرایی \mbox{($N=5$)} & $Q: +0.64$ در برابر $-5.8$ & $0.0397$ & $d = 3.75$ (استثنایی) & معنادار در مهار افت مقادیر $Q$ \\ \hline
 \lr{RQ2} — مطلوبیت \lr{DARTSim}: \\ \lr{MU-RS-DRL vs. RS-DRL / XDA-II} & ویلکاکسون زوجی \mbox{($N=200$)} & $\Delta d_{\text{norm}} = +0.0385$ / $+0.0595$ & $2.37 \times 10^{-10}$ / $4.12 \times 10^{-10}$ & $\hat{A}_{12} = 0.690$ / $0.795$ & رد فرض صفر \mbox{($p \ll \alpha_{\text{adj}}$)} \\ \hline
 \lr{RQ3} / \lr{RQ5} — تأخیر تصمیم‌گیری و مهار آن زیر \lr{$3.5\,\text{ms}$} & ویلکاکسون / نسبت سرعت \mbox{($N=200$)} & $0.49\,\text{ms}$ در برابر $3.68\,\text{ms}$ (\lr{XDA-II} کامپایل‌شده) & \lr{$< 10^{-15}$} & $7.5\times$ کامپایل‌شده ($1{,}049\times$ پایتون) & رعایت قطعی مهلت \lr{$<50\,\text{ms}$} \\ \hline
-\lr{RQ4} — انتقال به \lr{DeltaIoTv2} ۴۰۹۶تایی: \\ \lr{RS-DRL\textsuperscript{+} vs. RS-DRL} & آزمون مقایسه‌ای پیوسته \mbox{($N=30$)} & اتلاف بسته: $8.07\%$ در برابر $10.49\%$ & $3.90 \times 10^{-18}$ & $d = 1.96$ (بزرگ) & رد فرض صفر \mbox{($p \ll \alpha_{\text{adj}}$)} \\ \hline
+\lr{RQ4} — انتقال به \lr{DeltaIoTv2} $4{,}096$تایی: \\ \lr{RS-DRL\textsuperscript{+} vs. RS-DRL} & آزمون مقایسه‌ای پیوسته \mbox{($N=30$)} & اتلاف بسته: $8.07\%$ در برابر $10.49\%$ & $3.90 \times 10^{-18}$ & $d = 1.96$ (بزرگ) & رد فرض صفر \mbox{($p \ll \alpha_{\text{adj}}$)} \\ \hline
 \lr{RQ6} — نرخ انطباق در مدل جانشین ($v_3$): \\ \lr{MU-RS-DRL vs. FITEST / Random} & مک‌نمار زوجی \mbox{($N=200$)} & $b=137, c=0$ / $b=138, c=0$ & $1.21 \times 10^{-31}$ / $7.29 \times 10^{-32}$ & $\hat{A}_{12} = 0.843$ / $0.845$ & برتری قطعی نرخ انطباق \mbox{($p \ll \alpha_{\text{adj}}$)} \\ \hline
 \lr{RQ6} — بقای فیزیکی در برابر فیلتر ایمنی ($v_3$): \\ \lr{RS-DRL\textsuperscript{+} vs. Shielded} & مک‌نمار دقیق \mbox{($N=200$)} & $b=49, c=38$ \mbox{($\text{OR}=1.29$)} & $0.284$ & $d = 0.24$ (تناسب) & برابری آماری ایمنی با کاهش $4.7\times$ تأخیر کامپایل‌شده \\ \hline
 \end{tabular}%
@@ -371,7 +371,7 @@ s_t = \big\langle &E = [0.3,\, 0.3,\, 0.25,\, 0.25], \\
 \section{ساختار مخزن نرم‌افزاری و ماژول‌ها}
 \label{sec:app_repo_structure}
 
-مخزن گیت پژوهش شامل ساختار سازمان‌یافته زیر است:
+مخزن گیت رساله شامل ساختار سازمان‌یافته زیر است:
 
 \paragraph{ماژول هسته الگوریتمی:}
 پیاده‌سازی پایتون برای روش‌های \lr{RS-DRL}، \mursdrl، \cmrsdrl و سازوکار پالایش محلی هرزمانی (\pgalr) با کتابخانه‌های \lr{PyTorch} و \lr{Stable-Baselines3} \cite{stable-baselines3}.
@@ -444,7 +444,7 @@ python run_dartsim_eval.py --scenarios 200 --flights-per-scenario 1 \
                                      NSGA-III FITEST
 \end{verbatim}
 \end{LTR}
-این دستور پروازهای حلقه‌بسته در شبیه‌ساز \lr{DARTSim}\footnote{شامل ۱۲ روش وفقی در ۲۰۰ سناریو (۱ پرواز به ازای هر جفت روش-سناریو).} را شبیه‌سازی کرده و خروجی‌های بقا، تأخیر میلی‌ثانیه‌ای و مصرف حافظه را در فایل \lr{\texttt{results/}}\allowbreak\lr{\texttt{dartsim\_metrics.csv}} ثبت می‌نماید.
+این دستور پروازهای حلقه‌بسته در شبیه‌ساز \lr{DARTSim}\footnote{شامل $12$ روش وفقی در $200$ سناریو ($1$ پرواز به ازای هر جفت روش-سناریو).} را شبیه‌سازی کرده و خروجی‌های بقا، تأخیر میلی‌ثانیه‌ای و مصرف حافظه را در فایل \lr{\texttt{results/}}\allowbreak\lr{\texttt{dartsim\_metrics.csv}} ثبت می‌نماید.
 
 \subsection*{تولید نمودارها و ماتریس آزمون‌های آماری ویلکاکسون}
 \begin{LTR}
