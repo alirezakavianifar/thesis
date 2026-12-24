@@ -3654,6 +3654,36 @@
       "pattern": "فضا(?:ی|های)[\\s\\u200c]+حالت[\\s\\u200c]+و[\\s\\u200c]+اقدام",
       "replacement": "فضا(های) حالت و عمل",
       "desc": "Use فضای عمل (not فضای اقدام) per AGENTS.md"
+    },
+    {
+      "pattern": "در\\s+قالب",
+      "replacement": "در / به / با / به صورت / به عنوان / تحت (حذف «قالب» زائد؛ حفظ «به قالب» برای فرمت فایل مانند TorchScript)",
+      "desc": "Remove filler English calque 'in the form of' (در قالب); preserve literal CS format usage 'به قالب'."
+    },
+    {
+      "pattern": "سطح[\\\\s\\\\u200c]+خطای[\\\\s\\\\u200c]+معناداری[\\\\s\\\\u200c]+آماری",
+      "replacement": "سطح معناداری آماری",
+      "desc": "Eliminate pleonastic سطح خطای معناداری آماری; align with α significance level definition"
+    },
+    {
+      "pattern": "همبستگی[\\\\s\\\\u200c]+معناداری",
+      "replacement": "همراه هستند (یا همبستگی آماری با ضریب همبستگی و مقدار p)",
+      "desc": "Avoid unsupported qualitative همبستگی معناداری without correlation test"
+    },
+    {
+      "pattern": "(?:بخش\\u200c?های?\\s+(?:بعدی|بعد|قبلی|قبل|پیشین|پایانی)|(?:فصل\\u200c?های|فصول)\\s+(?:بعدی|قبلی|پیشین))",
+      "replacement": "بخش~\\ref{...} / فصل~\\ref{...}",
+      "desc": "Use explicit dynamic LaTeX \\ref{...} cross-references instead of vague positional section/chapter references."
+    },
+    {
+      "pattern": "سنجش\\s+(?:مقیاس[\\s\\u200c]*پذیری|کارایی|پایداری|سهم|حفظ\\s+سازگاری)",
+      "replacement": "ارزیابی",
+      "desc": "Prefer CS/SE-standard ارزیابی over سنجش for scalability, efficiency, stability, ablation contribution, and constraint preservation"
+    },
+    {
+      "pattern": "معیارهای\\s+سنجش\\s+عملکرد",
+      "replacement": "معیارهای ارزیابی عملکرد",
+      "desc": "Use standard CS/SE collocation معیارهای ارزیابی عملکرد"
     }
   ],
   "raw_line_rules": [
@@ -4296,6 +4326,21 @@
       "pattern": "در\\s+فضای\\s+\\\\lr\\{DeltaIoT",
       "replacement": "در \\lr{DeltaIoT...}",
       "desc": "DeltaIoT is a testbed, not a mathematical space"
+    },
+    {
+      "pattern": "شبکه[\\u200c\\s]*های\\s+حسگر\\s+(?:توزیع[\\u200c\\s]*شده|بی[\\u200c\\s]*سیم)\\s+\\\\lr\\{DeltaIoT\\}",
+      "replacement": "شبکه حسگر بی‌سیم \\\\lr{DeltaIoT}",
+      "desc": "DeltaIoT is a singular testbed; avoid plural شبکه‌های before \\\\lr{DeltaIoT}"
+    },
+    {
+      "pattern": "(?:سیستم\\s+کنترلی|مدل)\\s+\\\\lr\\{DeltaIoT\\}",
+      "replacement": "در \\\\lr{DeltaIoT}",
+      "desc": "Avoid ambiguous مدل/سیستم کنترلی directly before \\\\lr{DeltaIoT}; use در \\\\lr{DeltaIoT}"
+    },
+    {
+      "pattern": "\\\\lr\\{DeltaIoTv2\\}\\s+\\$4\\{,\\}096\\$تایی",
+      "replacement": "\\\\lr{DeltaIoTv2} ($4{,}096$ گزینه)",
+      "desc": "Avoid informal تایی suffix directly after DeltaIoTv2"
     }
   ]
 }

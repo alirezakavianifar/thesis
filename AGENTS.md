@@ -130,6 +130,7 @@ Core non-negotiable invariants (full list enforced by `audit_terms.py`):
 - Use `متعارض` (*conflicting*, allowing Pareto trade-offs) uniformly instead of `متضاد` (*contradictory*) for competing goals/requirements/constraints, and drop overstated `کامل` in `استقلال کامل از دانش دامنه` (`استقلال از دانش دامنه`)
 - Write hyperparameter names in their original English form wrapped in `\lr{...}` (e.g., `\lr{Learning Rate}`, `\lr{Discount Factor}`, `\lr{Batch Size}`, `\lr{Replay Buffer Capacity}`, `\lr{Target Sync Interval}`) in hyperparameter tables and calibration sections (`tab:hyperparameter_catalog_thesis`, `tab:pattern_hyperparameters`, `tab:app_full_hyperparams`, `\ref{subsec:param_calibration}`), rather than translating them to Persian
 - Enforce strict 3-way separation: **`بستر`** strictly for experimental testbeds (`\lr{DeltaIoT}`, `\lr{DARTSim}`), **`محیط`** strictly for physical/operational/RL/container environments (never `محیط‌های خودوفق/بلادرنگ`, `محیط‌های بهینه‌سازی چندهدفه`, `محیط بازپخش غیربرخط`, or `محیط فیزیکی-سایبری \lr{DARTSim}`), and **`فضا`** strictly for mathematical/state/action/adaptation/3D flight spaces (never `در فضای \lr{DeltaIoTv1}`, `فضاهای آستانه‌محور`, bare `فضای تصمیم`, `تمامی فضا`, or `فضاهای حالت و اقدام`)
+- Prefer CS/SE-standard **`ارزیابی`** over `سنجش` for scalability, efficiency, stability, ablation contribution, constraint preservation, and `معیارهای ارزیابی عملکرد` (merging duplicate `ارزیابی` in the same clause), and use **`اندازه‌گیری`** for scalar intensity or latency metrics (`اندازه‌گیری شدت تلاطم`, `تأخیر ... اندازه‌گیری شد`)
 
 ---
 
@@ -150,7 +151,7 @@ Each chapter has an immutable scientific scope (details in [chapter_boundaries.m
 
 1. **BiDi Math Mode**: Typeset decimals, fractions, thousands commas, decibels, units, and **all hyperparameter and experimental result numbers** (counts, percentages, percentiles, seeds, space sizes, deadlines) in math mode so they render as English digits under XePersian: `$70.5\%$`, `$137/200$`, `$2{,}000$`, `$4{,}096$`, `$0.485\,\text{ms}$`, `$-40\,\text{dB}$`, `صدک $95$`. Keep dates (`بهمن ۱۴۰۵`), historical years, and structural ordinals (`فصل ۴`, `مرحله ۱`, `گزاره ۲`) in Persian.
 2. **Heading Safety**: Wrap math/Latin macros in `\texorpdfstring{$...$}{...}` inside headings.
-3. **Cross-References**: Keep bare (`شکل \ref{fig:...}`, `جدول \ref{tab:...}`, `بخش \ref{sec:...}`)—never wrap in `\lr{...}`. Always cite equation/relation/inequality numbers explicitly via `\ref{eq:...}` (never positional phrases such as `رابطه زیر`, `رابطه بالا`, `معادلات فوق`, `نامساوی زیر`, or `به صورت زیر` before equations).
+3. **Cross-References**: Keep bare (`شکل~\ref{fig:...}`, `جدول~\ref{tab:...}`, `بخش~\ref{sec:...}`, `فصل~\ref{...}`)—never wrap in `\lr{...}`. Always cite equation/relation/inequality, section, and chapter numbers explicitly via `\ref{...}` (never positional phrases such as `رابطه زیر`, `رابطه بالا`, `معادلات فوق`, `نامساوی زیر`, `به صورت زیر` before equations, or `بخش بعدی/قبلی/پیشین/پایانی` and `فصل‌های بعدی/پیشین`).
 4. **Footnotes**: Use `\LTRfootnote{...}` on **first mention globally**; never inside headings, captions, or tables.
 5. **Mandatory Build Pipeline (`compile_thesis.ps1`)**: Never invoke `xelatex`/`bibtex` manually. Always use:
    ```powershell
