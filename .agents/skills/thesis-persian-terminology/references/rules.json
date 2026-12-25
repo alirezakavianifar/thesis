@@ -3684,6 +3684,51 @@
       "pattern": "معیارهای\\s+سنجش\\s+عملکرد",
       "replacement": "معیارهای ارزیابی عملکرد",
       "desc": "Use standard CS/SE collocation معیارهای ارزیابی عملکرد"
+    },
+    {
+      "pattern": "ساختار[\\s\\u200c]+دوسطحی",
+      "replacement": "معماری دوسطحی",
+      "desc": "Use canonical معماری دوسطحی for RS-DRL+, never ساختار دوسطحی"
+    },
+    {
+      "pattern": "ساختار[\\s\\u200c]+سازوکار",
+      "replacement": "سازوکار",
+      "desc": "Remove stacked ساختار before سازوکار"
+    },
+    {
+      "pattern": "ساختار[\\s\\u200c]+ارزیابی",
+      "replacement": "طراحی ارزیابی",
+      "desc": "Avoid calque ساختار ارزیابی; use طراحی ارزیابی"
+    },
+    {
+      "pattern": "ساختار[\\s\\u200c]+(?:همروندی[\\s\\u200c]+)?بدون[\\s\\u200c]+قفل",
+      "replacement": "سازوکار همروندی بدون قفل",
+      "desc": "Standardize lock-free concurrency mechanism phrasing"
+    },
+    {
+      "pattern": "ساختارهای[\\s\\u200c]+مشخصه",
+      "replacement": "مشخصه‌های",
+      "desc": "Drop redundant ساختارهای before مشخصه‌های صوری"
+    },
+    {
+      "pattern": "ساختار[\\s\\u200c]+تصمیم[\\u200c\\s]*گیری[\\s\\u200c]+سلسله",
+      "replacement": "سازوکار تصمیم‌گیری سلسله‌مراتبی",
+      "desc": "PG-ALR is a decision-making mechanism (سازوکار), not ساختار"
+    },
+    {
+      "pattern": "در حالی\\u200cکه",
+      "replacement": "در حالی که / ؛ اما",
+      "desc": "Standardize without ZWNJ; prefer simpler ؛ اما for adversative contrast"
+    },
+    {
+      "pattern": "عکس این (?:وضعیت|حالت|نتیجه)",
+      "replacement": "حالت/وضعیت/نتیجه برعکس",
+      "desc": "Avoid ambiguity with photograph/image in Persian CS/SE prose"
+    },
+    {
+      "pattern": "حافظه[\\s\\u200c]+رم",
+      "replacement": "حافظه اصلی / حافظه پویا",
+      "desc": "حافظه رم redundant colloquial hybrid; use حافظه اصلی for physical RAM and حافظه پویا for dynamic heap allocation"
     }
   ],
   "raw_line_rules": [
@@ -4341,6 +4386,11 @@
       "pattern": "\\\\lr\\{DeltaIoTv2\\}\\s+\\$4\\{,\\}096\\$تایی",
       "replacement": "\\\\lr{DeltaIoTv2} ($4{,}096$ گزینه)",
       "desc": "Avoid informal تایی suffix directly after DeltaIoTv2"
+    },
+    {
+      "pattern": "\\\\footnote\\{\\s*در حالی که",
+      "replacement": "\\\\footnote{<جمله مستقل>",
+      "desc": "Avoid unanchored sentence fragment opening a footnote"
     }
   ]
 }

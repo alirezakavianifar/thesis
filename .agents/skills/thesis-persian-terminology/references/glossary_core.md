@@ -47,3 +47,4 @@
 | **Singular DeltaIoT Wrapper** | **`شبکه حسگر بی‌سیم \\lr{DeltaIoT}`** | ❌ `شبکه[\u200c\s]*های\s+حسگر\s+(?:توزیع[\u200c\s]*شده|بی[\u200c\s]*سیم)\s+\\lr\{DeltaIoT\}` | DeltaIoT is a singular testbed; avoid plural شبکه‌های before \\lr{DeltaIoT} |
 | **DeltaIoT Sentence Placement** | **`در \\lr{DeltaIoT}`** | ❌ `(?:سیستم\s+کنترلی|مدل)\s+\\lr\{DeltaIoT\}` | Avoid ambiguous مدل/سیستم کنترلی directly before \\lr{DeltaIoT}; use در \\lr{DeltaIoT} |
 | **DeltaIoTv2 Option Count Format** | **`\\lr{DeltaIoTv2} ($4{,}096$ گزینه)`** | ❌ `\\lr\{DeltaIoTv2\}\s+\$4\{,\}096\$تایی` | Avoid informal تایی suffix directly after DeltaIoTv2 |
+| **Two-Tier Architecture (RS-DRL+)** | **`معماری دوسطحی`** | ❌ `ساختار[\s\u200c]+دوسطحی` | Use canonical معماری دوسطحی for RS-DRL+, never ساختار دوسطحی |
