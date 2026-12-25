@@ -133,6 +133,7 @@ Core non-negotiable invariants (full list enforced by `audit_terms.py`):
 - Prefer CS/SE-standard **`ارزیابی`** over `سنجش` for scalability, efficiency, stability, ablation contribution, constraint preservation, and `معیارهای ارزیابی عملکرد` (merging duplicate `ارزیابی` in the same clause), and use **`اندازه‌گیری`** for scalar intensity or latency metrics (`اندازه‌گیری شدت تلاطم`, `تأخیر ... اندازه‌گیری شد`)
 - Use **`حالت برعکس / وضعیت برعکس`** for logical or outcome reversals (never bare `عکس`, which reads as *photograph/image* in Persian); standardize **`در حالی که`** (without ZWNJ; never `در حالی‌که`) strictly for true simultaneous/parallel contrast, prefer simpler **`؛ اما`** for adversative contrast, and never open a `\footnote{...}` with `در حالی که`
 - **`حافظه اصلی`** (for physical system RAM, e.g., `$64$ گیگابایت حافظه اصلی \lr{DDR4}`) and **`حافظه پویا`** (for *Dynamic Heap Allocation*, e.g., `1.7 KB` / `7.12 MB`); never redundant colloquial `حافظه رم`
+- **`خروجی حسگر(ها) / داده‌های حسگر`** (never archaic `قرائت حسگر(ها)`); **`تغییرات محیطی / تغییرات خروجی حسگر`** (never `تغییرپذیری` outside software product lines); **`سلول پیشِ‌رو`** (never misleading `سلول حسگر` for spatial/path lookahead grid cells); **`پیوندهای بی‌سیم / پیوند $e$`** (omit redundant `ارتباطی`); disambiguate bare `بدون هدایت` as **`بدون هدایت مشخصه‌های صوری`** when referring to missing formal-spec guidance
 
 ---
 

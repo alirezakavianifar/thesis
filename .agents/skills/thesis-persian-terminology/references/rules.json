@@ -1297,8 +1297,8 @@
     },
     {
       "pattern": "یادگیری[\\s\\u200c]+تقویتی[\\s\\u200c]+عمیق[\\s\\u200c]+سنتی",
-      "replacement": "یادگیری تقویتی عمیق متعارف (بدون هدایت)",
-      "desc": "یادگیری تقویتی عمیق سنتی is an oxymoron; use متعارف (بدون هدایت)"
+      "replacement": "یادگیری تقویتی عمیق پایه (بدون هدایت)",
+      "desc": "یادگیری تقویتی عمیق سنتی is an oxymoron; use پایه (بدون هدایت)"
     },
     {
       "pattern": "پاداش[\\s\\u200c]*های[\\s\\u200c]+ملایم[\\s\\u200c]*تر",
@@ -3729,6 +3729,26 @@
       "pattern": "حافظه[\\s\\u200c]+رم",
       "replacement": "حافظه اصلی / حافظه پویا",
       "desc": "حافظه رم redundant colloquial hybrid; use حافظه اصلی for physical RAM and حافظه پویا for dynamic heap allocation"
+    },
+    {
+      "pattern": "قرائت(?:[\\u200c\\s]*های)?(?=\\s|$|[،؛.\\)])",
+      "replacement": "خروجی حسگر(ها) / داده‌های حسگر",
+      "desc": "Avoid archaic literary loanword قرائت for sensor readings; use خروجی حسگر(ها) or داده‌های حسگر"
+    },
+    {
+      "pattern": "تغییرپذیری\\s+(?:محیطی|قرائت|خروجی)",
+      "replacement": "تغییرات محیطی / تغییرات خروجی حسگر",
+      "desc": "Avoid SPL calque تغییرپذیری for stochastic environment/sensor noise; use تغییرات"
+    },
+    {
+      "pattern": "سلول\\s+حسگر",
+      "replacement": "سلول پیشِ‌رو",
+      "desc": "Avoid misleading سلول حسگر for spatial/path lookahead grid cells in DARTSim; use سلول پیشِ‌رو"
+    },
+    {
+      "pattern": "پیوند(?:های)?\\s+ارتباطی\\s+بی[\\s\\u200c]*سیم",
+      "replacement": "پیوند(های) بی‌سیم",
+      "desc": "Remove redundant ارتباطی between پیوند and بی‌سیم"
     }
   ],
   "raw_line_rules": [
