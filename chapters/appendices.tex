@@ -149,7 +149,7 @@
 \section{مثال‌های عددی چرخه انطباق}
 \label{sec:appendix_running_example}
 
-برای توضیح گام‌به‌گام مراحل پایش، تحلیل، برنامه‌ریزی و اجرا در سیستم‌های خودوفق، این بخش دو سناریوی عددی نمونه را در شبکه حسگر بی‌سیم \lr{DeltaIoT} \cite{iftikhar2017deltaiot} با اندازه و پیچیدگی متفاوت تشریح می‌کند.
+برای توضیح گام‌به‌گام مراحل پایش، تحلیل، برنامه‌ریزی و اجرا در سیستم‌های خودوفق، این بخش دو سناریوی عددی نمونه را در بستر شبکه حسگر بی‌سیم \lr{DeltaIoT} \cite{iftikhar2017deltaiot} با اندازه و پیچیدگی متفاوت تشریح می‌کند.
 
 \subsection{سناریوی اول: شبکه حسگر دوگره‌ای با یک قید کیفیت خدمات}
 \label{subsec:app_scenario_2node}
@@ -309,7 +309,7 @@ s_t = \big\langle &E = [0.3,\, 0.3,\, 0.25,\, 0.25], \\
 \section{فهرست کامل فراپارامترهای یادگیری و شبیه‌سازی}
 \label{sec:app_hyperparameters}
 
-جدول \ref{tab:app_full_hyperparams} فهرست کامل مقادیر فراپارامترهای مورد استفاده در آموزش شبکه عصبی و شبیه‌سازی \lr{DeltaIoT} و \lr{DARTSim} را نشان می‌دهد (هماهنگ با جدول \ref{tab:hyperparameter_catalog_thesis} در فصل \ref{chap:evaluation}).
+جدول \ref{tab:app_full_hyperparams} فهرست کامل مقادیر فراپارامترهای مورد استفاده در آموزش شبکه عصبی و شبیه‌سازی بستر \lr{DeltaIoT} و \lr{DARTSim} را نشان می‌دهد (هماهنگ با جدول \ref{tab:hyperparameter_catalog_thesis} در فصل \ref{chap:evaluation}).
 
 \begin{table}[htbp]
 \centering
@@ -376,8 +376,8 @@ s_t = \big\langle &E = [0.3,\, 0.3,\, 0.25,\, 0.25], \\
 \paragraph{ماژول هسته الگوریتمی:}
 پیاده‌سازی پایتون برای روش‌های \lr{RS-DRL}، \mursdrl، \cmrsdrl و سازوکار پالایش محلی هرزمانی (\pgalr) با کتابخانه‌های \lr{PyTorch} و \lr{Stable-Baselines3} \cite{stable-baselines3}.
 
-\paragraph{ماژول اتصال به شبیه‌ساز \lr{DeltaIoT}:}
-کدهای جاوا و سوکت‌های شبکه جهت ارتباط میان واحد یادگیری پایتون و شبیه‌ساز \lr{DeltaIoT} با قابلیت بازآفرینی تداخل رادیویی و بار ترافیکی پیام‌ها.
+\paragraph{ماژول اتصال به بستر شبیه‌ساز \lr{DeltaIoT}:}
+کدهای جاوا و سوکت‌های شبکه جهت ارتباط میان واحد یادگیری پایتون و بستر شبیه‌ساز \lr{DeltaIoT} با قابلیت بازآفرینی تداخل رادیویی و بار ترافیکی پیام‌ها.
 
 \paragraph{ماژول شبیه‌ساز \lr{DARTSim}:}
 افزونه‌های \lr{C++}، آداپتور غیربرخط \lr{OfflineDARTSimEnv} و توابع محاسبه مقادیر شاپلی درختی (\lr{TreeSHAP}) در شبیه‌سازی دینامیک پرواز.
@@ -424,14 +424,14 @@ s_t = \big\langle &E = [0.3,\, 0.3,\, 0.25,\, 0.25], \\
 
 پس از ورود به محیط کانتینر، اجرای سناریوهای ارزیابی با دستورات خط فرمان زیر امکان‌پذیر است:
 
-\subsection*{بازتولید نتایج \lr{DeltaIoT} (\lr{RQ1} تا \lr{RQ4})}
+\subsection*{بازتولید نتایج بستر \lr{DeltaIoT} (\lr{RQ1} تا \lr{RQ4})}
 \begin{LTR}
 \small
 \begin{verbatim}
 python run_deltaiot_benchmarks.py --instances v1 v1.1 v2 --seeds 30
 \end{verbatim}
 \end{LTR}
-این دستور شبیه‌سازی همگرایی و کاهش فضای وفقی را روی هر سه مقیاس \lr{DeltaIoT} اجرا کرده و سوابق نتایج را در مسیر \lr{\texttt{results/deltaiot/}} ذخیره می‌نماید.
+این دستور شبیه‌سازی همگرایی و کاهش فضای وفقی را روی هر سه مقیاس بستر \lr{DeltaIoT} اجرا کرده و سوابق نتایج را در مسیر \lr{\texttt{results/deltaiot/}} ذخیره می‌نماید.
 
 \subsection*{بازتولید \texorpdfstring{$2{,}000$}{2,000} پرواز حلقه‌بسته \lr{DARTSim} (\lr{RQ1}، \lr{RQ5} و \lr{RQ6})}
 \begin{LTR}

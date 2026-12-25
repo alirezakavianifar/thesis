@@ -7,15 +7,15 @@
 \contentsline {myequations}{\numberline {\ref *{eq:toy_bellman_s1}}معادله بلمن در حالت پرترافیک مثال دوحالته}{25}{equation.2.7}%
 \contentsline {myequations}{\numberline {\ref *{eq:q_learning_update}}رابطه به‌روزرسانی تابع ارزش در یادگیری $Q$}{26}{equation.2.8}%
 \contentsline {myequations}{\numberline {\ref *{eq:dqn_loss_base}}تابع زیان شبکه $Q$ عمیق (\lr {DQN})}{27}{equation.2.9}%
-\contentsline {myequations}{\numberline {\ref *{eq:deltaiot_snr}}رابطه نسبت سیگنال به نویز در کانال بی‌سیم \lr {DeltaIoT}}{28}{equation.2.10}%
+\contentsline {myequations}{\numberline {\ref *{eq:deltaiot_snr}}رابطه نسبت سیگنال به نویز در کانال بی‌سیم بستر \lr {DeltaIoT}}{28}{equation.2.10}%
 \contentsline {myequations}{\numberline {\ref *{eq:deltaiot_pdr}}رابطه نرخ تحویل بسته بر حسب نسبت سیگنال به نویز}{29}{equation.2.11}%
-\contentsline {myequations}{\numberline {\ref *{eq:deltaiot_E_total}}مجموع مصرف انرژی کل شبکه \lr {DeltaIoT}}{30}{equation.2.12}%
+\contentsline {myequations}{\numberline {\ref *{eq:deltaiot_E_total}}مجموع مصرف انرژی کل بستر شبکه \lr {DeltaIoT}}{30}{equation.2.12}%
 \contentsline {myequations}{\numberline {\ref *{eq:deltaiot_E_node}}مصرف انرژی گره حسگر در حالات ارسال، دریافت و گوش‌دادن}{30}{equation.2.13}%
-\contentsline {myequations}{\numberline {\ref *{eq:P_total}}نرخ کل اتلاف بسته در شبکه \lr {DeltaIoT}}{30}{equation.2.14}%
+\contentsline {myequations}{\numberline {\ref *{eq:P_total}}نرخ کل اتلاف بسته در بستر شبکه \lr {DeltaIoT}}{30}{equation.2.14}%
 \contentsline {myequations}{\numberline {\ref *{eq:P_loss_path}}احتمال اتلاف بسته در طول یک مسیر چندگامی}{30}{equation.2.15}%
 \contentsline {myequations}{\numberline {\ref *{eq:L_total}}میانگین تأخیر ارسال بسته‌های تحویل‌شده}{31}{equation.2.16}%
-\contentsline {myequations}{\numberline {\ref *{eq:deltaiot_state_space}}تعریف فضای حالت سیستم در \lr {DeltaIoT}}{31}{equation.2.17}%
-\contentsline {myequations}{\numberline {\ref *{eq:deltaiot_action_space}}تعریف فضای عمل گسسته در \lr {DeltaIoT}}{32}{equation.2.18}%
+\contentsline {myequations}{\numberline {\ref *{eq:deltaiot_state_space}}تعریف فضای حالت سیستم در بستر \lr {DeltaIoT}}{31}{equation.2.17}%
+\contentsline {myequations}{\numberline {\ref *{eq:deltaiot_action_space}}تعریف فضای عمل گسسته در بستر \lr {DeltaIoT}}{32}{equation.2.18}%
 \contentsline {myequations}{\numberline {\ref *{eq:deltaiot_reward_pareto}}تابع پاداش چندهدفه مبتنی بر پارتو}{32}{equation.2.19}%
 \contentsline {myequations}{\numberline {\ref *{eq:deltaiot_reward_energy}}تابع پاداش کمینه‌سازی انرژی مصرفی}{32}{equation.2.20}%
 \contentsline {myequations}{\numberline {\ref *{eq:deltaiot_reward_tt}}تابع پاداش اهداف آستانه‌ای مطلق (\lr {TT})}{33}{equation.2.21}%

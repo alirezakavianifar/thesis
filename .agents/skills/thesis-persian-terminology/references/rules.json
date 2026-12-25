@@ -4348,9 +4348,9 @@
       "desc": "Prevent XePersian BiDi unit swapping (e.g. 20 تا ms 50) between RTL تا and math-mode units"
     },
     {
-      "pattern": "(?:بستر|محیط)\\s+\\\\lr\\{(?:DeltaIoT|DeltaIoTv1|DeltaIoTv1\\.1|DeltaIoTv2|DARTSim)\\}",
-      "replacement": "\\lr{DeltaIoT/DARTSim}",
-      "desc": "Remove redundant wrapper word بستر/محیط immediately before named testbeds"
+      "pattern": "(?:بستر|محیط)\\s+\\\\lr\\{DARTSim\\}|محیط\\s+\\\\lr\\{(?:DeltaIoT|DeltaIoTv1|DeltaIoTv1\\.1|DeltaIoTv2)\\}",
+      "replacement": "\\lr{DARTSim} / بستر \\lr{DeltaIoT*}",
+      "desc": "Use بستر (not محیط) before \\lr{DeltaIoT} and versioned DeltaIoTv* testbeds; omit redundant wrapper word before \\lr{DARTSim}"
     },
     {
       "pattern": "سقف\\s+بودجه\\s+زمانی\\s+محدود|بازه\\s+بودجه\\s+زمانی\\s+باقیمانده|افق\\s+کل\\s+بودجه\\s+آموزش|درصد\\s+بودجه\\s+زمانی\\s+چرخه",
