@@ -125,37 +125,19 @@
 \zmakeperpage{footnote}
 
 % ===================================================================
-% پانویس‌های یکپارچه و فشرده در \footins واحد (ترتیب قطعی ۱ تا N)
-% جلوگیری از جابه‌جایی پانویس‌های فارسی به بالای پانویس‌های انگلیسی
-% اصلاح تراز خط پانویس، حذف دوگانگی «.،»، فاصله‌گذاری متقارن و حفظ یکپارچگی جعبه‌های LTR
+% پانویس‌های ترکیبی با ترتیب قطعی ۱ تا N در \footins واحد
+% - پانویس‌های فارسی (\footnote / \RTLfootnote): تک‌سطری، راست‌چین، بدون کاما
+% - پانویس‌های انگلیسی متوالی (\LTRfootnote): ادغام در یک خط چپ‌چین با جداکننده «, »
 % ===================================================================
-\ExplSyntaxOn
-\bool_new:N \g_thesis_fndot_bool
-\cs_new_protected:Npn \thesisCheckFnDot #1
-  {
-    \regex_match:nnTF { \. \s* \Z } {#1}
-      { \bool_gset_true:N \g_thesis_fndot_bool }
-      { \bool_gset_false:N \g_thesis_fndot_bool }
-  }
-\cs_new:Npn \thesisIfFnDotTF #1 #2
-  { \bool_if:NTF \g_thesis_fndot_bool {#1} {#2} }
-\ExplSyntaxOff
-
 \makeatletter
 \newbox\@thesis@fntmp
-\newbox\@thesis@fnline
+\newbox\@thesis@fnltr
 \newbox\@thesis@fnout
-\newcount\@thesis@fnmeta
-\newcount\@thesis@fndot
-\newcount\@thesis@fnltr
+\newcount\@thesis@fnkind
 
-% درج هر پانویس فارسی یا انگلیسی به‌صورت یک جعبه افقی در \footins واحد
 % #1 = 0 برای فارسی (RTL)، 1 برای انگلیسی (LTR)
-% کدگذاری متادیتا در penalty>=10000:
-%   10000 = RTL بدون نقطه پایانی | 10001 = RTL با نقطه پایانی
-%   10002 = LTR بدون نقطه پایانی | 10003 = LTR با نقطه پایانی
+% متادیتا با penalty: 10000 = RTL | 10001 = LTR
 \long\def\@thesis@insertfn#1#2{%
-  \thesisCheckFnDot{#2}%
   \insert\footins{%
     \reset@font
     \footnotesize
@@ -163,82 +145,101 @@
     \splittopskip\footnotesep
     \splitmaxdepth\dp\strutbox
     \floatingpenalty\@MM
-    \protected@edef\@currentlabel{\csname p@footnote\endcsname\@thefnmark}%
     \ifnum#1=\z@
-      \hbox{\color@begingroup\beginR\bidi@@RTLfootnotetext@font\setpersianfont
-        \@RTLtrue
-        \textsuperscript{\@thefnmark}\kern0.15em\ignorespaces#2\unskip\endR\color@endgroup}%
-      \thesisIfFnDotTF{\penalty10001}{\penalty10000}%
+      \vbox{%
+        \hsize\columnwidth
+        \@parboxrestore
+        \protected@edef\@currentlabel{\csname p@footnote\endcsname\@thefnmark}%
+        \parindent\z@
+        \hyphenpenalty\@M
+        \exhyphenpenalty\@M
+        \emergencystretch 1.5em\relax
+        \setRTL
+        \setpersianfont
+        \bidi@@RTLfootnotetext@font
+        \noindent\strut\textsuperscript{\@thefnmark}\kern0.2em\ignorespaces#2\unskip\strut\par
+      }%
+      \penalty10000\relax
     \else
-      \hbox{\color@begingroup\beginL\bidi@@LTRfootnotetext@font\resetlatinfont
+      \hbox{%
+        \resetlatinfont
+        \bidi@@LTRfootnotetext@font
         \@RTLfalse
-        \textsuperscript{\@thefnmark}\kern0.12em\ignorespaces#2\unskip\endL\color@endgroup}%
-      \thesisIfFnDotTF{\penalty10003}{\penalty10002}%
+        \protected@edef\@currentlabel{\csname p@footnote\endcsname\@thefnmark}%
+        \textsuperscript{\@thefnmark}\kern0.15em\ignorespaces#2\unskip
+      }%
+      \penalty10001\relax
     \fi
   }%
 }
 
-% استخراج LIFO از \footins و بازچینی FIFO (ترتیب دقیق ۱، ۲، ۳، ...)
-% جعبه‌های LTR (اگر کوتاه‌تر از 0.90\columnwidth) اتمی (\box0) حفظ می‌شوند تا پرانتزها و عبارات انگلیسی
-% برعکس نشوند؛ تمامی پانویس‌های فارسی برای شکست طبیعی خط باز می‌شوند (\unhbox0).
-\def\@thesis@collectfn{%
-  \unskip
-  \@thesis@fnmeta=\lastpenalty
-  \ifnum\@thesis@fnmeta>9999
-    \unpenalty
-    \advance\@thesis@fnmeta by -10000
-    \ifnum\@thesis@fnmeta>1
-      \@thesis@fnltr=1
-      \advance\@thesis@fnmeta by -2
+% درج دسته متوالی پانویس‌های LTR جمع‌آوری‌شده در ابتدای \@thesis@fnout
+\def\@thesis@flushltr{%
+  \ifvoid\@thesis@fnltr\else
+    \setbox2=\vbox{%
+      \hsize\columnwidth
+      \@parboxrestore
+      \reset@font
+      \footnotesize
+      \setLTR
+      \resetlatinfont
+      \bidi@@LTRfootnotetext@font
+      \parindent\z@
+      \raggedright
+      \hyphenpenalty\@M
+      \exhyphenpenalty\@M
+      \noindent\strut\unhbox\@thesis@fnltr\strut\par
+    }%
+    \ifvoid\@thesis@fnout
+      \global\setbox\@thesis@fnout\vbox{\box2}%
     \else
-      \@thesis@fnltr=0
+      \global\setbox\@thesis@fnout\vbox{\box2\vskip 2pt\relax\unvbox\@thesis@fnout}%
     \fi
-    \@thesis@fndot=\@thesis@fnmeta
+    \global\setbox\@thesis@fnltr\box\voidb@x
+  \fi
+}
+
+% بازچینی FIFO با حفظ ترتیب دقیق ۱ تا N و ادغام تنها پانویس‌های LTR متوالی
+\def\@thesis@splitfn{%
+  \unskip
+  \@thesis@fnkind=\lastpenalty
+  \ifnum\@thesis@fnkind>9999
+    \unpenalty
   \else
-    \@thesis@fnltr=0
-    \@thesis@fndot=0
+    \@thesis@fnkind=10000
   \fi
   \setbox0=\lastbox
-  \ifvoid0\else
-    \ifvoid\@thesis@fnline
-      \ifnum\@thesis@fnltr=\@ne
-        \ifdim\wd0<0.90\columnwidth
-          \global\setbox\@thesis@fnline\hbox{\box0}%
+  \ifvoid0
+    \@thesis@flushltr
+  \else
+    \ifnum\@thesis@fnkind=10001\relax
+      \ifvoid\@thesis@fnltr
+        \ifdim\wd0<0.85\columnwidth
+          \global\setbox\@thesis@fnltr\hbox{\box0}%
         \else
-          \global\setbox\@thesis@fnline\hbox{\unhbox0}%
+          \global\setbox\@thesis@fnltr\hbox{\unhbox0}%
         \fi
       \else
-        \global\setbox\@thesis@fnline\hbox{\unhbox0}%
+        \ifdim\wd0<0.85\columnwidth
+          \global\setbox\@thesis@fnltr\hbox{\box0{\resetlatinfont\bidi@@LTRfootnotetext@font\char44}\hskip 0.45em\relax\unhbox\@thesis@fnltr}%
+        \else
+          \global\setbox\@thesis@fnltr\hbox{\unhbox0{\resetlatinfont\bidi@@LTRfootnotetext@font\char44}\hskip 0.45em\relax\unhbox\@thesis@fnltr}%
+        \fi
       \fi
     \else
-      \ifnum\@thesis@fnltr=\@ne
-        \ifdim\wd0<0.90\columnwidth
-          \ifnum\@thesis@fndot=\@ne
-            \global\setbox\@thesis@fnline\hbox{\box0\hskip 1.15em plus 0.4em minus 0.2em\relax\unhbox\@thesis@fnline}%
-          \else
-            \global\setbox\@thesis@fnline\hbox{\box0\kern 0.35em\nobreak،\hskip 0.7em plus 0.3em minus 0.15em\relax\unhbox\@thesis@fnline}%
-          \fi
-        \else
-          \ifnum\@thesis@fndot=\@ne
-            \global\setbox\@thesis@fnline\hbox{\unhbox0\hskip 1.15em plus 0.4em minus 0.2em\relax\unhbox\@thesis@fnline}%
-          \else
-            \global\setbox\@thesis@fnline\hbox{\unhbox0\kern 0.35em\nobreak،\hskip 0.7em plus 0.3em minus 0.15em\relax\unhbox\@thesis@fnline}%
-          \fi
-        \fi
+      \@thesis@flushltr
+      \ifvoid\@thesis@fnout
+        \global\setbox\@thesis@fnout\vbox{\box0}%
       \else
-        \ifnum\@thesis@fndot=\@ne
-          \global\setbox\@thesis@fnline\hbox{\unhbox0\hskip 1.2em plus 0.4em minus 0.2em\relax\unhbox\@thesis@fnline}%
-        \else
-          \global\setbox\@thesis@fnline\hbox{\unhbox0\kern 0.08em\nobreak،\hskip 0.8em plus 0.35em minus 0.15em\relax\unhbox\@thesis@fnline}%
-        \fi
+        \global\setbox\@thesis@fnout\vbox{\box0\vskip 2pt\relax\unvbox\@thesis@fnout}%
       \fi
     \fi
-    \expandafter\@thesis@collectfn
+    \expandafter\@thesis@splitfn
   \fi
 }
 
 \AtBeginDocument{%
-  % تراز راست خط جداکننده پانویس برای هم‌خوانی با بلوک راست‌به‌چپ فارسی
+  % تراز راست خط جداکننده پانویس برای هم‌خوانی با متن اصلی راست‌به‌چپ فارسی
   \rightfootnoterule
   % اعمال پس از تنظیمات bidi/xepersian/hyperref
   \long\def\@footnotetext#1{\@thesis@insertfn{\if@RTL@footnote 0\else 1\fi}{#1}}%
@@ -247,26 +248,11 @@
   \let\@thesis@orig@makecol\@makecol
   \def\@makecol{%
     \ifvoid\footins\else
-      \global\setbox\@thesis@fnline\box\voidb@x
+      \global\setbox\@thesis@fnout\box\voidb@x
+      \global\setbox\@thesis@fnltr\box\voidb@x
       \setbox\@thesis@fntmp\vbox{%
-        \reset@font
-        \footnotesize
-        \setpersianfont
         \unvbox\footins
-        \@thesis@collectfn
-      }%
-      \global\setbox\@thesis@fnout\vbox{%
-        \hsize\columnwidth
-        \@parboxrestore
-        \reset@font
-        \footnotesize
-        \@RTLtrue
-        \lineskiplimit=1pt
-        \lineskip=2pt
-        \noindent
-        \strut
-        \unhbox\@thesis@fnline
-        \strut\par
+        \@thesis@splitfn
       }%
       \global\setbox\footins\box\@thesis@fnout
     \fi

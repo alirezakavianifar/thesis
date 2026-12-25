@@ -31,6 +31,7 @@ This skill manages bibliographic references and citations across `thesis_full_to
 - **Foreign Author Names**: Place `\LTRfootnote{First Last [et al.]}` on first global mention.
 - **Tool URLs**: Use `\footnote{<Short Persian label>: \lr{\url{...}}}` on first global mention.
 - **Strict Prohibition**: Never place `\LTRfootnote` inside `\section`, `\subsection`, `\subsubsection`, `\paragraph`, `\caption`, or `tabular`.
+- **Rendered Layout Contract**: Strict `1..N` order in `commands.tex` — Persian footnotes one per line (`\setRTL`), consecutive `\LTRfootnote`s merged on one left-aligned line separated by ASCII `, ` (`\char44` under `\resetlatinfont`). See `thesis-latex-typesetting` §5 for implementation invariants.
 
 ### 4. Table Citation Provenance (Strict Data-Source Rule)
 - Place inline `\cite{...}` inside **results tables** strictly on cells/columns whose **numerical values are actually taken from published articles** (e.g., literature `v1*` reference baselines or reported `NSGA-III >100 s` timings).

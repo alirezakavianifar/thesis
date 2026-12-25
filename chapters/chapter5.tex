@@ -455,7 +455,7 @@ N_{\text{sim}} \ge \frac{\ln(2/\alpha)}{2\delta^2} = \frac{\ln(2/0.05)}{2(0.02)^
 
 \begin{table}[htbp]
 \centering
-\caption{تحلیل مقیاس‌پذیری و مقایسه عملکرد در مقیاس‌های مختلف بستر \lr{DeltaIoT}}
+\caption{تحلیل مقیاس‌پذیری و مقایسه عملکرد در سه نسخه بستر \lr{DeltaIoT}}
 \label{tab:scalability}
 \footnotesize
 \setlength{\tabcolsep}{4pt}
@@ -906,7 +906,7 @@ $\mathbf{m = 3}^*$ & \lr{ECM} + آرایش + سرعت هوایی & $4.6 \pm 0.5$
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.88\linewidth]{figures/fig_deltaiot_scalability_latency.pdf}
-\caption[تحلیل مقیاس‌پذیری تأخیر تصمیم‌گیری در دو مقیاس بستر \lr{DeltaIoT}]{مقیاس‌پذیری تأخیر در بستر \lr{DeltaIoTv1} ($216$) و \lr{DeltaIoTv2} ($4{,}096$ گزینه): حفظ تأخیر $0.12\text{--}0.22\,\text{ms}$ و تأیید اصل شمول معماری (اندازه‌گیری‌های این رساله).}
+\caption[تحلیل مقیاس‌پذیری تأخیر تصمیم‌گیری در دو نسخه بستر \lr{DeltaIoT}]{مقیاس‌پذیری تأخیر در بستر \lr{DeltaIoTv1} ($216$) و \lr{DeltaIoTv2} ($4{,}096$ گزینه): حفظ تأخیر $0.12\text{--}0.22\,\text{ms}$ و تأیید اصل شمول معماری (اندازه‌گیری‌های این رساله).}
 \label{fig:deltaiot_scalability_latency}
 \end{figure}
 
@@ -1018,7 +1018,7 @@ W = \min\left(\sum_{i: z_i > 0} R_i, \sum_{i: z_i < 0} R_i\right)
 \lr{DeltaIoTv1} & اتلاف بسته (\lr{TT}) & \lr{RS-DRL vs. DLASER+} & $< 0.001$ & $2.84$ & بهبود معنادار آماری \\ \hline
 \lr{DeltaIoTv1} & تأخیر ارتباطی (\lr{TT}) & \lr{RS-DRL vs. DLASER+} & $< 0.001$ & $3.12$ & کاهش معنادار تأخیر \\ \hline
 \lr{DeltaIoTv1} & مطلوبیت چندهدفه (پارتو) & \lr{RS-DRL vs. Soft HER} & $< 0.001$ & $2.45$ & ارتقای معنادار مطلوبیت \\ \hline
-\lr{DeltaIoTv2} & اتلاف بسته (مقیاس $4{,}096$) & \lr{\rsdrlplus vs. RS-DRL} & $3.90 \times 10^{-18}$ & $1.96$ & بهبود معنادار در مقیاس بالا \\ \hline
+\lr{DeltaIoTv2} & اتلاف بسته (مقیاس $4{,}096$) & \lr{\rsdrlplus vs. RS-DRL} & $3.90 \times 10^{-18}$ & $1.96$ & بهبود معنادار در مقیاس بزرگ \\ \hline
 \lr{DARTSim} & مطلوبیت مأموریت ($d_{\text{norm}}$) & \lr{\rsdrlplus vs. RS-DRL} & $< 10^{-5}$ & $1.82$ & ارتقای معنادار مطلوبیت \\ \hline
 \lr{DARTSim} & مقدار $Q$ غیربرخط ($N=5$) & \lr{\mursdrl vs. Baseline DQN} & $0.0397$ & $3.75$ & بهبود معنادار در مهار افت مقادیر $Q$ \\ \hline
 \lr{DARTSim} & موفقیت پرواز ($N=200$) & \lr{\rsdrlplus vs. Shielded RS-DRL} & $0.284$ & $0.24^*$ & برابری آماری با کاهش $4.7\times$ تأخیر \\ \hline

@@ -4411,6 +4411,11 @@
       "pattern": "\\\\footnote\\{\\s*در حالی که",
       "replacement": "\\\\footnote{<جمله مستقل>",
       "desc": "Avoid unanchored sentence fragment opening a footnote"
+    },
+    {
+      "pattern": "مقیاس(?:[\\u200c\\s]*های\\s+مختلف)?\\s+بستر",
+      "replacement": "نسخه بستر",
+      "desc": "Use نسخه بستر (e.g. سه نسخه بستر \\lr{DeltaIoT}) instead of awkward مقیاس بستر / مقیاس‌های مختلف بستر"
     }
   ]
 }

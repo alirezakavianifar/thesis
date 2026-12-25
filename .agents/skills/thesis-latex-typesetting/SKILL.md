@@ -41,6 +41,11 @@ Wrap math expressions, custom algorithm macros (`\rsdrlplus`, `\sgos`, etc.), or
 ### 5. Footnote Conventions
 - Move non-acronym English equivalents, acronym expansions, author names, and tool URLs to `\LTRfootnote{...}` or `\footnote{...}` on **first mention globally across the entire dissertation** (not per chapter).
 - Never repeat identical footnotes across chapters or pages, and never place `\LTRfootnote` inside `\section`, `\caption`, `\paragraph`, or `tabular`.
+- **Hybrid Unified Layout Engine (`commands.tex`, `\footins`)**:
+  - **Strict `1..N` reading order**: Keep per-page numbering (`zref-perpage`) strictly sequential matching body callouts; **never** sort into two global RTL/LTR buckets that force all Persian footnotes above English footnotes.
+  - **Persian footnotes (`\footnote`, `\RTLfootnote`)**: One footnote per line, right-aligned (`\setRTL`), no injected commas, with `\hyphenpenalty\@M\exhyphenpenalty\@M` and `\emergencystretch 1.5em` to prevent mid-word English hyphenation.
+  - **Consecutive English footnotes (`\LTRfootnote`)**: Merge *only consecutive* `\LTRfootnote`s onto one left-aligned LTR line (`\setLTR\raggedright`) separated by a genuine ASCII comma via `{\resetlatinfont\bidi@@LTRfootnotetext@font\char44}\hskip 0.45em\relax` (raw `,` outside `\resetlatinfont` renders as Persian `،`). No trailing comma; box items `< 0.85\columnwidth` atomically.
+  - **Do not revert** to full inline paragraph packing (Persian + English in one paragraph) or detached Persian `،` separators.
 
 ### 6. Figure Resolution & Size Optimization Standards
 To prevent multi-megabyte PDF bloat while maintaining pristine publication quality:
