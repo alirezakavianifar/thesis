@@ -56,7 +56,7 @@ This document codifies the mandatory input sources, core deliverables, and stric
 
 ---
 
-### Chapter 3: تاریخچه پژوهش در سیستم‌های خودمختار (Critical Synthesis & Literature Gap Analysis)
+### Chapter 3: تاریخچه پژوهش در سیستم‌های خودوفق (Critical Synthesis & Literature Gap Analysis)
 - **Mandatory Inclusions**:
   1. 5 foundational review dimensions: adaptation space reduction, advanced RL (exploration, shaping, HER), HER failure analysis in threshold spaces, runtime formal verification (ActivFORMS, SMC, PMC), safety shields and anytime verification.
   2. Per-approach summary tables (key features, strengths, and weaknesses extracted from critiques) at the end of each reviewed approach.
