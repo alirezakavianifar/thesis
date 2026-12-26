@@ -56,14 +56,16 @@ This document codifies the mandatory input sources, core deliverables, and stric
 
 ---
 
-### Chapter 3: پیشینه پژوهش و کارهای مرتبط (Critical Synthesis & Literature Gap Analysis)
+### Chapter 3: تاریخچه پژوهش در سیستم‌های خودمختار (Critical Synthesis & Literature Gap Analysis)
 - **Mandatory Inclusions**:
   1. 5 foundational review dimensions: adaptation space reduction, advanced RL (exploration, shaping, HER), HER failure analysis in threshold spaces, runtime formal verification (ActivFORMS, SMC, PMC), safety shields and anytime verification.
-  2. Detailed analysis of state explosion, verification latency bottlenecks (>100ms vs. hard deadlines), reality gap collapse of static shields, failure data imbalance in operational logs.
-  3. Comparative Literature Synthesis Matrix (Table 3.1).
-  4. Formal Tripartite Research Gap formulation.
+  2. Per-approach summary tables (key features, strengths, and weaknesses extracted from critiques) at the end of each reviewed approach.
+  3. Detailed analysis of state explosion, verification latency bottlenecks (>100ms vs. hard deadlines), reality gap collapse of static shields, failure data imbalance in operational logs.
+  4. Comparative Literature Synthesis Matrix (Table 3.1) and literature-only taxonomy tree (`fig_ch3_literature_taxonomy.pdf`).
+  5. Formal Tripartite Research Gap formulation.
 - **Strict Negative Boundaries**:
   - ❌ NO passive textbook summaries.
+  - ❌ NO mentions or previews of proposed thesis methods/architectures (`RS-DRL`, `RS-DRL+`, `SG-OS`, `CA-EPV`, `MU-RS-DRL`, `CM-RS-DRL`, `PG-ALR`, `r_smc`, or Chapter 4–5 forward references).
   - ❌ NO proposed algorithm mechanics or neural loss formulas.
   - ❌ NO thesis empirical benchmark data.
 

@@ -1327,8 +1327,8 @@
     },
     {
       "pattern": "ماتریس[\\s\\u200c]+ارزیابی[\\s\\u200c]+و[\\s\\u200c]+تلفیق[\\s\\u200c]+پیشینه[\\s\\u200c]+پژوهش",
-      "replacement": "جدول مقایسه‌ای و ارزیابی جامع پیشینه پژوهش",
-      "desc": "Dense 3-noun stack; use جدول مقایسه‌ای و ارزیابی جامع پیشینه پژوهش"
+      "replacement": "جدول مقایسه‌ای و ارزیابی جامع تاریخچه پژوهش",
+      "desc": "Dense 3-noun stack; use جدول مقایسه‌ای و ارزیابی جامع تاریخچه پژوهش"
     },
     {
       "pattern": "تقابل[\\s\\u200c]+مقیاس[\\s\\u200c]*پذیری[\\s\\u200c]+و[\\s\\u200c]+ت[اأ]خیر",
@@ -1352,7 +1352,7 @@
     },
     {
       "pattern": "مسیر[\\s\\u200c]+تحلیل[\\s\\u200c]+پیشینه",
-      "replacement": "در گام نخست / بررسی پیشینه",
+      "replacement": "در گام نخست / بررسی تاریخچه پژوهش",
       "desc": "Avoid mixed metaphor مسیر تحلیل پیشینه; collides with system control paths"
     },
     {
@@ -3613,7 +3613,7 @@
     {
       "pattern": "پژوهش\\s+حاضر",
       "replacement": "رساله حاضر",
-      "desc": "Use رساله حاضر for self-references to this dissertation; keep پژوهش for پرسش‌های پژوهش, پیشینه پژوهش, شکاف پژوهشی, and external/future research"
+      "desc": "Use رساله حاضر for self-references to this dissertation; keep پژوهش for پرسش‌های پژوهش, تاریخچه پژوهش, شکاف پژوهشی, and external/future research"
     },
     {
       "pattern": "شاخص(?:\\s+کیفی|\\s+قید|\\s+مطلوبیت\\s+عملکرد|\\s+عملکردی|\\s+نرمال[\\u200c ]*شده\\s+عملکرد\\s+کل|\\s+مقدار\\s+\\\\$|\\s+موفقیت\\s+پرواز|\\s+\\\\\\text\\{norm\\}\\$|\\s+\\\\textbf\\{(?:مصرف\\s+انرژی|اتلاف\\s+بسته‌ها|تأخیر\\s+ارسال)\\}|[\\u200c ]*های\\s+(?:کیفی|سه‌گانه\\s+کیفیت\\s+خدمات))",
@@ -3764,6 +3764,16 @@
       "pattern": "بازنمایی\\s+اثر\\s+موانع\\s+فیزیکی",
       "replacement": "مدل‌سازی اثر موانع فیزیکی",
       "desc": "Reserve بازنمایی for vector encodings; use مدل‌سازی for physical channel obstacle modeling"
+    },
+    {
+      "pattern": "شکاف(?:[\\s\\u200c]*های)?[\\s\\u200c]+تاریخچه",
+      "replacement": "شکاف‌های پژوهشی",
+      "desc": "Use شکاف‌های پژوهشی (not شکاف‌های تاریخچه)"
+    },
+    {
+      "pattern": "پیشینه",
+      "replacement": "تاریخچه",
+      "desc": "Reviewer directive (chapter3 1405-10-05 NOTED): replace پیشینه with تاریخچه everywhere (تاریخچه پژوهش)"
     }
   ],
   "raw_line_rules": [
