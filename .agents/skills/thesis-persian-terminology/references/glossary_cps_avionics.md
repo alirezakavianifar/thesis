@@ -26,3 +26,4 @@
 | **Runtime Safety Certificate (گواهی ایمنی در زمان اجرا)** | **`گواهی ایمنی`** | ❌ `گواهی[\s\u200c]*های\s+ایمنی` | Prefer singular generic گواهی ایمنی در زمان اجرا over stiff plural گواهی‌های ایمنی |
 | **Anytime Control Barrier Functions (توابع مانع کنترلی هرزمانی)** | **`توابع مانع کنترلی هرزمانی`** | ❌ `توابع\s+مانع\s+کنترلی\s+هم[\s\u200c]*زمانی` | Anytime Control Barrier Functions (CBF) is هرزمانی, never هم‌زمانی |
 | **Real-Time Deadline Satisfaction** | **`در بازه ... قرار می‌گیرد / مهلت ... را برآورده می‌کند`** | ❌ `می[\s\u200c]*گنجد` | Avoid literary/spatial می‌گنجد for real-time deadline satisfaction; use CS/SE standard phrasing |
+| **Log-Normal Shadowing & Obstacle Modeling** | **`سایه‌افکنی`** | ❌ `سایه\s+افکنی` | Enforce ZWNJ in سایه‌افکنی (Log-Normal Shadowing) |

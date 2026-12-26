@@ -9,19 +9,19 @@
 \contentsline {myequations}{\numberline {\ref *{eq:dqn_loss_base}}تابع زیان شبکه $Q$ عمیق (\lr {DQN})}{28}{equation.2.9}%
 \contentsline {myequations}{\numberline {\ref *{eq:deltaiot_snr}}رابطه نسبت سیگنال به نویز در کانال بی‌سیم بستر \lr {DeltaIoT}}{30}{equation.2.10}%
 \contentsline {myequations}{\numberline {\ref *{eq:deltaiot_pdr}}رابطه نرخ تحویل بسته بر حسب نسبت سیگنال به نویز}{30}{equation.2.11}%
-\contentsline {myequations}{\numberline {\ref *{eq:deltaiot_E_total}}مجموع مصرف انرژی کل بستر شبکه \lr {DeltaIoT}}{31}{equation.2.12}%
+\contentsline {myequations}{\numberline {\ref *{eq:deltaiot_E_total}}مجموع مصرف انرژی کل بستر \lr {DeltaIoT}}{31}{equation.2.12}%
 \contentsline {myequations}{\numberline {\ref *{eq:deltaiot_E_node}}مصرف انرژی گره حسگر در حالات ارسال، دریافت و گوش‌دادن}{31}{equation.2.13}%
-\contentsline {myequations}{\numberline {\ref *{eq:P_total}}نرخ کل اتلاف بسته در بستر شبکه \lr {DeltaIoT}}{31}{equation.2.14}%
+\contentsline {myequations}{\numberline {\ref *{eq:P_total}}نرخ کل اتلاف بسته در بستر \lr {DeltaIoT}}{31}{equation.2.14}%
 \contentsline {myequations}{\numberline {\ref *{eq:P_loss_path}}احتمال اتلاف بسته در طول یک مسیر چندگامی}{31}{equation.2.15}%
 \contentsline {myequations}{\numberline {\ref *{eq:L_total}}میانگین تأخیر ارسال بسته‌های تحویل‌شده}{32}{equation.2.16}%
 \contentsline {myequations}{\numberline {\ref *{eq:deltaiot_state_space}}تعریف فضای حالت سیستم در بستر \lr {DeltaIoT}}{33}{equation.2.17}%
 \contentsline {myequations}{\numberline {\ref *{eq:deltaiot_action_space}}تعریف فضای عمل گسسته در بستر \lr {DeltaIoT}}{33}{equation.2.18}%
 \contentsline {myequations}{\numberline {\ref *{eq:deltaiot_reward_pareto}}تابع پاداش چندهدفه مبتنی بر پارتو}{33}{equation.2.19}%
-\contentsline {myequations}{\numberline {\ref *{eq:deltaiot_reward_energy}}تابع پاداش کمینه‌سازی انرژی مصرفی}{33}{equation.2.20}%
+\contentsline {myequations}{\numberline {\ref *{eq:deltaiot_reward_energy}}تابع پاداش کمینه‌سازی انرژی مصرفی}{34}{equation.2.20}%
 \contentsline {myequations}{\numberline {\ref *{eq:deltaiot_reward_tt}}تابع پاداش اهداف آستانه‌ای مطلق (\lr {TT})}{34}{equation.2.21}%
 \contentsline {myequations}{\numberline {\ref *{eq:deltaiot_reward_tts}}تابع پاداش ترکیبی دوآستانه‌ای و نقطه تنظیم (\lr {TTS})}{34}{equation.2.22}%
 \contentsline {myequations}{\numberline {\ref *{eq:optimal_policy_obj}}تابع هدف یافتن سیاست بهینه انطباق}{34}{equation.2.23}%
-\contentsline {myequations}{\numberline {\ref *{eq:cartesian_action_space}}ساختار حاصلضرب دکارتی فضای عمل شبکه}{34}{equation.2.24}%
+\contentsline {myequations}{\numberline {\ref *{eq:cartesian_action_space}}ساختار حاصلضرب دکارتی فضای عمل شبکه}{35}{equation.2.24}%
 \contentsline {myequations}{\numberline {\ref *{eq:opt_min_energy}}تابع هدف کمینه‌سازی مصرف انرژی شبکه}{35}{equation.2.25}%
 \contentsline {myequations}{\numberline {\ref *{eq:opt_constraint_pl}}قید کیفی آستانه نرخ اتلاف بسته}{35}{equation.2.27}%
 \contentsline {myequations}{\numberline {\ref *{eq:opt_constraint_lat}}قید کیفی آستانه تأخیر ارسال بسته}{35}{equation.2.27}%

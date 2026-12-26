@@ -3749,6 +3749,21 @@
       "pattern": "پیوند(?:های)?\\s+ارتباطی\\s+بی[\\s\\u200c]*سیم",
       "replacement": "پیوند(های) بی‌سیم",
       "desc": "Remove redundant ارتباطی between پیوند and بی‌سیم"
+    },
+    {
+      "pattern": "سایه\\s+افکنی",
+      "replacement": "سایه‌افکنی",
+      "desc": "Enforce ZWNJ in سایه‌افکنی (Log-Normal Shadowing)"
+    },
+    {
+      "pattern": "لگاریتمی\\s+-\\s+نرمال",
+      "replacement": "لگاریتمی-نرمال",
+      "desc": "Enforce tight hyphen in لگاریتمی-نرمال without surrounding spaces"
+    },
+    {
+      "pattern": "بازنمایی\\s+اثر\\s+موانع\\s+فیزیکی",
+      "replacement": "مدل‌سازی اثر موانع فیزیکی",
+      "desc": "Reserve بازنمایی for vector encodings; use مدل‌سازی for physical channel obstacle modeling"
     }
   ],
   "raw_line_rules": [
