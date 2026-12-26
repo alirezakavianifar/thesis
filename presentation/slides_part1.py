@@ -14,8 +14,8 @@ from deck_helpers import (
     GOLD_BORDER, GOLD_LIGHT, GOLD_SOFT, INK, MARGIN_X, MUTED, MUTED_LIGHT,
     SAGE, SAGE_DEEP, SLIDE_H, SLIDE_W, WHITE,
     add_bullets, add_card, add_equation, add_fade_transition,
-    add_image_contain, add_pill, add_rect, add_rtl_table,
-    add_takeaway_strip, add_textbox, apply_content_chrome, fa_num, set_notes,
+    add_image_contain, add_ooxml_fade_sequence, add_pill, add_rect, add_rtl_table,
+    add_takeaway_strip, add_textbox, add_video_contain, apply_content_chrome, fa_num, set_notes,
     set_slide_bg,
 )
 
@@ -23,6 +23,7 @@ ROOT = Path(__file__).resolve().parent.parent
 FIGS = ROOT / "figures"
 IMGS = ROOT / "Images"
 EQS = Path(__file__).resolve().parent / "assets" / "equations"
+ANIMS = Path(__file__).resolve().parent / "assets" / "animations"
 
 CORE_TOTAL = 40
 TOTAL_SLIDES = 46
@@ -91,7 +92,9 @@ def build_section_divider(prs, slide_idx: int, act_num: str, chapter_label: str,
     return slide
 
 
-def build_part1(prs) -> None:
+def build_part1(prs, anim_mode: str = "static", autoplay: bool = False) -> None:
+    use_anim = anim_mode != "static"
+    use_extended = anim_mode == "extended"
     # =======================================================================
     # SLIDE 1 — HERO COVER SLIDE
     # =======================================================================
@@ -664,8 +667,15 @@ def build_part1(prs) -> None:
     s = prs.slides.add_slide(prs.slide_layouts[6])
     apply_content_chrome(s, "بستر دوم: ناوگان پهپادی `DARTSim` (فیزیکی-سایبری بلادرنگ)", "فصل دوم  |  سیستم مورد مطالعه دوم", 10, CORE_TOTAL, TOTAL_SLIDES)
 
-    add_image_contain(s, FIGS / "fig_dartsim_mission_scenario.png", MARGIN_X, Inches(1.30), Inches(8.05), Inches(4.68),
-                      frame=True, frame_bg=WHITE, border_color=BORDER, pad=0.08)
+    if use_anim:
+        add_video_contain(
+            s, ANIMS / "anim_s10_dartsim_mission.mp4", ANIMS / "anim_s10_dartsim_mission_poster.png",
+            MARGIN_X, Inches(1.30), Inches(8.05), Inches(4.68),
+            frame=True, frame_bg=WHITE, border_color=BORDER, pad=0.08, auto_play=autoplay,
+        )
+    else:
+        add_image_contain(s, FIGS / "fig_dartsim_mission_scenario.png", MARGIN_X, Inches(1.30), Inches(8.05), Inches(4.68),
+                          frame=True, frame_bg=WHITE, border_color=BORDER, pad=0.08)
     add_textbox(s, MARGIN_X, Inches(6.00), Inches(8.05), Inches(0.28),
                 "سناریوی مأموریت شناسایی `DARTSim` (`CMU-SEI`): تهدیدهای راداری، پدافند، بادهای ناگهانی و نگاشت ۱۲ الزام (`R₀–R₁₁`)",
                 size_pt=9.6, color=MUTED, align=PP_ALIGN.CENTER)
@@ -844,7 +854,9 @@ def build_part1(prs) -> None:
     ]
     bw, bgap = Inches(3.92), Inches(0.235)
     bx0 = SLIDE_W - MARGIN_X - bw
+    s16_groups = []
     for i, (bt, bd, fc, ac) in enumerate(b_data):
+        g_start = len(s.shapes)
         x = bx0 - i * (bw + bgap)
         add_rect(s, x, Inches(6.38), bw, Inches(0.56), fill_color=fc, line_color=BORDER,
                  line_pt=0.65, rounded=True, radius=0.08)
@@ -852,6 +864,9 @@ def build_part1(prs) -> None:
         add_textbox(s, x + Inches(0.08), Inches(6.40), bw - Inches(0.22), Inches(0.52),
                     f"{bt}\n{bd}", size_pt=9.6, color=FOREST, align=PP_ALIGN.RIGHT,
                     anchor=MSO_ANCHOR.MIDDLE, line_spacing=1.15, bold_color=ac)
+        s16_groups.append(list(s.shapes)[g_start:])
+    if use_anim:
+        add_ooxml_fade_sequence(s, s16_groups)
 
     set_notes(s, "۱.۸ دقیقه | مجموع: ۱۸:۰۸", [
         "این معماری کلان تمام نوآوری‌های رساله را در یک تصویر یکپارچه نشان می‌دهد.",
@@ -865,8 +880,15 @@ def build_part1(prs) -> None:
     s = prs.slides.add_slide(prs.slide_layouts[6])
     apply_content_chrome(s, "سطح اول: تفکیک زمانی و واحد برنامه‌ریزی بدون قفل (`RS-DRL`)", "فصل چهارم  |  معماری اجرایی سطح اول", 17, CORE_TOTAL, TOTAL_SLIDES)
 
-    add_image_contain(s, FIGS / "planner-internal.png", MARGIN_X, Inches(1.30), Inches(7.55), Inches(4.84),
-                      frame=True, frame_bg=WHITE, border_color=BORDER, pad=0.08)
+    if use_anim:
+        add_video_contain(
+            s, ANIMS / "anim_s17_lockfree_planner.mp4", ANIMS / "anim_s17_lockfree_planner_poster.png",
+            MARGIN_X, Inches(1.30), Inches(7.55), Inches(4.84),
+            frame=True, frame_bg=WHITE, border_color=BORDER, pad=0.08, auto_play=autoplay,
+        )
+    else:
+        add_image_contain(s, FIGS / "planner-internal.png", MARGIN_X, Inches(1.30), Inches(7.55), Inches(4.84),
+                          frame=True, frame_bg=WHITE, border_color=BORDER, pad=0.08)
 
     add_card(s, Inches(8.34), Inches(1.30), Inches(4.44), Inches(4.84),
              fill_color=WHITE, border_color=BORDER, accent_color=BLUE, accent_side="top")
@@ -901,8 +923,15 @@ def build_part1(prs) -> None:
     apply_content_chrome(s, "هسته سطح اول: شکل‌دهی تصادفی پاداش (`RS-DRL`)", "فصل چهارم  |  نوآوری اول", 18, CORE_TOTAL, TOTAL_SLIDES)
 
     # Top wide figure: reward-shaping.png (ratio 3.74 — fits full width elegantly!)
-    add_image_contain(s, FIGS / "reward-shaping.png", MARGIN_X, Inches(1.26), CONTENT_W, Inches(2.58),
-                      frame=True, frame_bg=WHITE, border_color=BORDER, pad=0.08)
+    if use_extended:
+        add_video_contain(
+            s, ANIMS / "anim_s18_bernoulli_shaping.mp4", ANIMS / "anim_s18_bernoulli_shaping_poster.png",
+            MARGIN_X, Inches(1.26), CONTENT_W, Inches(2.58),
+            frame=True, frame_bg=WHITE, border_color=BORDER, pad=0.08, auto_play=autoplay,
+        )
+    else:
+        add_image_contain(s, FIGS / "reward-shaping.png", MARGIN_X, Inches(1.26), CONTENT_W, Inches(2.58),
+                          frame=True, frame_bg=WHITE, border_color=BORDER, pad=0.08)
 
     # Bottom 3 equation cards
     ey, eh = Inches(4.02), Inches(1.62)
@@ -914,7 +943,9 @@ def build_part1(prs) -> None:
         ("۲. تزریق تصادفی برنولی (احتمال `ρ`)", "eq_bernoulli_shaping.png", "در بافر بازپخش؛ شکست تقارن گرادیان برای `rₜ = 0`", GOLD, GOLD_SOFT),
         ("۳. هدف بلمن شکل‌یافته", "eq_bellman_target.png", "تزریق خوش‌بینی کنترل‌شده به تخمین ارزش عمل", BLUE, BLUE_SOFT),
     ]
+    s18_groups = []
     for i, (et, ef, ed, ac, fc) in enumerate(eq_cards):
+        g_start = len(s.shapes)
         x = ex0 - i * (ew + egap)
         add_card(s, x, ey, ew, eh, fill_color=fc, border_color=BORDER,
                  accent_color=ac, accent_side="top", accent_thickness=0.065)
@@ -923,6 +954,9 @@ def build_part1(prs) -> None:
         add_equation(s, EQS / ef, x + Inches(0.16), ey + Inches(0.48), ew - Inches(0.32), Inches(0.76), max_scale_h_in=0.68)
         add_textbox(s, x + Inches(0.14), ey + Inches(1.24), ew - Inches(0.28), Inches(0.30),
                     ed, size_pt=9.9, color=MUTED, align=PP_ALIGN.CENTER)
+        s18_groups.append(list(s.shapes)[g_start:])
+    if use_anim:
+        add_ooxml_fade_sequence(s, s18_groups)
 
     # Bottom concise intuition strip
     add_rect(s, MARGIN_X, Inches(5.78), CONTENT_W, Inches(0.46), fill_color=WHITE,
@@ -1034,7 +1068,9 @@ def build_part1(prs) -> None:
         ("۴. پاداش خوش‌بینانه پویا", "eq_mu_ropt.png", "بازه `[0.30, 0.70]` متناسب با مطلوبیت اقدام (جایگزین `1.0` ثابت)", FOREST, SAGE, 0.96),
     ]
     cy = Inches(1.28)
+    s21_groups = []
     for title_e, fn, desc_e, ac, fc, h_in in specs:
+        g_start = len(s.shapes)
         h = Inches(h_in)
         add_card(s, eq_x, cy, eq_w, h, fill_color=fc, border_color=BORDER,
                  accent_color=ac, accent_side="right", accent_thickness=0.065)
@@ -1045,6 +1081,9 @@ def build_part1(prs) -> None:
         add_textbox(s, eq_x + Inches(0.14), cy + h - Inches(0.26), eq_w - Inches(0.30), Inches(0.22),
                     desc_e, size_pt=8.9, color=MUTED, align=PP_ALIGN.RIGHT)
         cy += h + Inches(0.14)
+        s21_groups.append(list(s.shapes)[g_start:])
+    if use_anim:
+        add_ooxml_fade_sequence(s, s21_groups)
 
     # Left column: canonical Ch. 4 Fig. 4-8 (fig_failure_selection_mechanism.png) + TD loss badge
     add_image_contain(s, FIGS / "fig_failure_selection_mechanism.png", MARGIN_X, Inches(1.36), Inches(5.72), Inches(3.26),
@@ -1114,8 +1153,15 @@ def build_part1(prs) -> None:
     s = prs.slides.add_slide(prs.slide_layouts[6])
     apply_content_chrome(s, "الگوی دوم (`CA-EPV`): سلسله‌مراتب سه‌مرحله‌ای `PG-ALR`", "فصل چهارم  |  نوآوری ششم (سازوکار اجرا)", 23, CORE_TOTAL, TOTAL_SLIDES)
 
-    add_image_contain(s, FIGS / "fig_decision_hierarchy_flowchart.png", MARGIN_X, Inches(1.26), Inches(6.95), Inches(4.88),
-                      frame=True, frame_bg=WHITE, border_color=BORDER, pad=0.06)
+    if use_anim:
+        add_video_contain(
+            s, ANIMS / "anim_s23_pgalr_elastic.mp4", ANIMS / "anim_s23_pgalr_elastic_poster.png",
+            MARGIN_X, Inches(1.26), Inches(6.95), Inches(4.88),
+            frame=True, frame_bg=WHITE, border_color=BORDER, pad=0.06, auto_play=autoplay,
+        )
+    else:
+        add_image_contain(s, FIGS / "fig_decision_hierarchy_flowchart.png", MARGIN_X, Inches(1.26), Inches(6.95), Inches(4.88),
+                          frame=True, frame_bg=WHITE, border_color=BORDER, pad=0.06)
 
     # Right column: 3 stage cards + Gate formula
     sx = Inches(7.76)
@@ -1171,8 +1217,15 @@ def build_part1(prs) -> None:
     add_equation(s, EQS / "eq_prop1_bound.png", MARGIN_X + Inches(0.24), Inches(1.48), Inches(5.70), Inches(1.02), max_scale_h_in=0.72)
 
     # Main visual: fig_proposition1_bound.png
-    add_image_contain(s, FIGS / "fig_proposition1_bound.png", MARGIN_X, Inches(2.90), CONTENT_W, Inches(3.32),
-                      frame=True, frame_bg=WHITE, border_color=BORDER, pad=0.06)
+    if use_anim:
+        add_video_contain(
+            s, ANIMS / "anim_s24_prop1_l1_pruning.mp4", ANIMS / "anim_s24_prop1_l1_pruning_poster.png",
+            MARGIN_X, Inches(2.90), CONTENT_W, Inches(3.32),
+            frame=True, frame_bg=WHITE, border_color=BORDER, pad=0.06, auto_play=autoplay,
+        )
+    else:
+        add_image_contain(s, FIGS / "fig_proposition1_bound.png", MARGIN_X, Inches(2.90), CONTENT_W, Inches(3.32),
+                          frame=True, frame_bg=WHITE, border_color=BORDER, pad=0.06)
 
     add_takeaway_strip(s, "**تأثیر در عمل (`m = 3`):**  در `DeltaIoTv2` (`d_A = 37`) جستجوی `L∞` برابر **`4.5 × 10¹⁷`** کاندیدا است؛ گزاره ۱ آن را به حداکثر **`7` کاندیدا** (میانگین `4.6` در `DARTSim`) کاهش می‌دهد.",
                        top=Inches(6.36), height=Inches(0.50), fill=SAGE, accent=EMERALD, size_pt=11.4)
@@ -1193,17 +1246,23 @@ def build_part1(prs) -> None:
              fill_color=GOLD_SOFT, border_color=GOLD, accent_color=EMERALD,
              accent_side="right", accent_thickness=0.09, line_pt=1.3)
     add_equation(s, EQS / "eq_prop2_main.png", SLIDE_W - MARGIN_X - Inches(6.05), Inches(1.38), Inches(5.75), Inches(0.60), max_scale_h_in=0.52)
+    g_s25_clauses = len(s.shapes)
     add_textbox(s, SLIDE_W - MARGIN_X - Inches(6.05), Inches(2.02), Inches(5.75), Inches(0.64),
                 "**۱.** اقدام سازگار هرگز به ناسازگار تبدیل نمی‌شود (عدم تضعیف ایمنی).\n**۲.** افت فیزیکی شاخه سازگار در **`−ε_max`** مهار می‌شود؛ در انحراف شدید (`< −2ε_max`) بهبود قطعی است.",
                 size_pt=10.5, color=FOREST, align=PP_ALIGN.RIGHT, line_spacing=1.24, bold_color=EMERALD)
+    s25_clauses_shapes = list(s.shapes)[g_s25_clauses:]
     add_equation(s, EQS / "eq_alr_selection.png", MARGIN_X + Inches(0.20), Inches(1.36), Inches(5.85), Inches(1.28), max_scale_h_in=1.18)
 
     # Geometric Reality-Gap Plot
     add_image_contain(s, FIGS / "fig_proposition2_reality_gap.png", MARGIN_X, Inches(2.90), CONTENT_W, Inches(3.32),
                       frame=True, frame_bg=WHITE, border_color=BORDER, pad=0.06)
 
+    g_s25_take = len(s.shapes)
     add_takeaway_strip(s, "**قاعده انتخاب محافظت‌شده و مشروط به تنش محیطی:**  حتی در شاخه پشتیبان (`N_sat = ∅`)، افت میانگین حاشیه فیزیکی حداکثر `2ε_max` است (**اثبات کامل: اسلاید B3**).",
                        top=Inches(6.36), height=Inches(0.50), fill=SAGE, accent=EMERALD, size_pt=11.4)
+    s25_take_shapes = list(s.shapes)[g_s25_take:]
+    if use_anim:
+        add_ooxml_fade_sequence(s, [s25_clauses_shapes, s25_take_shapes])
     set_notes(s, "۱.۵ دقیقه | مجموع: ۳۱:۴۴", [
         "گزاره ۲ دو دستاورد کلیدی دارد: در فضای مدل جانشین، ایمنی و تابع هدف مشروط به تنش محیطی هرگز کاهش نمی‌یابند.",
         "در فضای فیزیکی واقعی با کران خطای واسنجی ε_max، نمودار فاز-فضای (الف) نشان می‌دهد که افت حاشیه ایمنی فیزیکی در سقف −ε_max مهار می‌شود.",

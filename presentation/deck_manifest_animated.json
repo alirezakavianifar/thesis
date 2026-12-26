@@ -1,0 +1,23 @@
+{
+  "pptx_path": "E:\\projects\\thesis\\presentation\\TMU_PhD_Defense_RS-DRL_Persian_animated.pptx",
+  "animation_mode": "hybrid",
+  "autoplay": false,
+  "total_slides": 46,
+  "core_slides": 40,
+  "backup_slides": 6,
+  "estimated_core_minutes": 52.2,
+  "rtl_paragraphs": 583,
+  "rtl_tables": 21,
+  "embedded_videos": 4,
+  "slides_with_timing": [
+    10,
+    16,
+    17,
+    18,
+    21,
+    23,
+    24,
+    25
+  ],
+  "size_mb": 10.98
+}

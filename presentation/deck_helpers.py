@@ -659,3 +659,276 @@ def add_rtl_table(slide, left, top, width, height,
                                  space_after_pt=0, line_spacing=1.10, rtl=True,
                                  bold_color=FOREST if not is_warn else CRIMSON)
     return shape
+
+
+# ---------------------------------------------------------------------------
+# OOXML Animation & Embedded Video Helpers (PDF-safe with poster frames)
+# ---------------------------------------------------------------------------
+def _next_ctn_id(timing_el) -> int:
+    max_id = 1
+    for node in timing_el.iter(f"{{{P_NS}}}cTn"):
+        try:
+            max_id = max(max_id, int(node.get("id", "0")))
+        except ValueError:
+            pass
+    return max_id + 1
+
+
+def _ensure_timing_root(slide):
+    """Return (timing_el, tm_root_child_lst), preserving existing <p:video> nodes."""
+    sld = slide._element
+    timing = sld.find(f"{{{P_NS}}}timing")
+    if timing is None:
+        timing = etree.Element(f"{{{P_NS}}}timing")
+        # Insert after transition/clrMapOvr/cSld (before extLst)
+        ext_lst = sld.find(f"{{{P_NS}}}extLst")
+        if ext_lst is not None:
+            sld.insert(list(sld).index(ext_lst), timing)
+        else:
+            sld.append(timing)
+        tn_lst = etree.SubElement(timing, f"{{{P_NS}}}tnLst")
+        par = etree.SubElement(tn_lst, f"{{{P_NS}}}par")
+        c_tn = etree.SubElement(
+            par, f"{{{P_NS}}}cTn",
+            id="1", dur="indefinite", restart="never", nodeType="tmRoot",
+        )
+        child_lst = etree.SubElement(c_tn, f"{{{P_NS}}}childTnLst")
+    else:
+        child_lst = timing.find(f".//{{{P_NS}}}cTn[@nodeType='tmRoot']/{{{P_NS}}}childTnLst")
+        if child_lst is None:
+            tn_lst = timing.find(f"{{{P_NS}}}tnLst")
+            if tn_lst is None:
+                tn_lst = etree.SubElement(timing, f"{{{P_NS}}}tnLst")
+            par = etree.SubElement(tn_lst, f"{{{P_NS}}}par")
+            c_tn = etree.SubElement(
+                par, f"{{{P_NS}}}cTn",
+                id=str(_next_ctn_id(timing)), dur="indefinite", restart="never", nodeType="tmRoot",
+            )
+            child_lst = etree.SubElement(c_tn, f"{{{P_NS}}}childTnLst")
+    return timing, child_lst
+
+
+def _ensure_main_seq_child_lst(timing, tm_child_lst):
+    seq_children = tm_child_lst.find(f"./{{{P_NS}}}seq/{{{P_NS}}}cTn[@nodeType='mainSeq']/{{{P_NS}}}childTnLst")
+    if seq_children is not None:
+        return seq_children
+    seq = etree.SubElement(tm_child_lst, f"{{{P_NS}}}seq", concurrent="1", nextAc="seek")
+    seq_ctn = etree.SubElement(
+        seq, f"{{{P_NS}}}cTn",
+        id=str(_next_ctn_id(timing)), dur="indefinite", nodeType="mainSeq",
+    )
+    seq_children = etree.SubElement(seq_ctn, f"{{{P_NS}}}childTnLst")
+    prev_cond = etree.SubElement(seq, f"{{{P_NS}}}prevCondLst")
+    c_prev = etree.SubElement(prev_cond, f"{{{P_NS}}}cond", evt="onPrev", delay="0")
+    etree.SubElement(etree.SubElement(c_prev, f"{{{P_NS}}}tgtEl"), f"{{{P_NS}}}sldTgt")
+    next_cond = etree.SubElement(seq, f"{{{P_NS}}}nextCondLst")
+    c_next = etree.SubElement(next_cond, f"{{{P_NS}}}cond", evt="onNext", delay="0")
+    etree.SubElement(etree.SubElement(c_next, f"{{{P_NS}}}tgtEl"), f"{{{P_NS}}}sldTgt")
+    return seq_children
+
+
+def _ensure_bld_lst(timing):
+    bld_lst = timing.find(f"{{{P_NS}}}bldLst")
+    if bld_lst is None:
+        bld_lst = etree.SubElement(timing, f"{{{P_NS}}}bldLst")
+    return bld_lst
+
+
+def add_ooxml_fade_sequence(
+    slide,
+    shape_groups: Sequence[Sequence],
+    duration_ms: int = 350,
+) -> None:
+    """Add subtle click-to-reveal OOXML Fade entrance animations.
+
+    Each entry in `shape_groups` is revealed together on one mouse click.
+    PDF export renders every shape fully visible regardless of timing nodes.
+    """
+    valid_groups = [[sh for sh in grp if sh is not None] for grp in shape_groups]
+    valid_groups = [grp for grp in valid_groups if grp]
+    if not valid_groups:
+        return
+
+    timing, tm_child_lst = _ensure_timing_root(slide)
+    main_children = _ensure_main_seq_child_lst(timing, tm_child_lst)
+    bld_lst = _ensure_bld_lst(timing)
+    existing_blds = {el.get("spid") for el in bld_lst.findall(f"{{{P_NS}}}bldP")}
+
+    for grp in valid_groups:
+        outer_par = etree.SubElement(main_children, f"{{{P_NS}}}par")
+        outer_ctn = etree.SubElement(outer_par, f"{{{P_NS}}}cTn", id=str(_next_ctn_id(timing)), fill="hold")
+        st_outer = etree.SubElement(outer_ctn, f"{{{P_NS}}}stCondLst")
+        etree.SubElement(st_outer, f"{{{P_NS}}}cond", delay="indefinite")
+        outer_children = etree.SubElement(outer_ctn, f"{{{P_NS}}}childTnLst")
+
+        mid_par = etree.SubElement(outer_children, f"{{{P_NS}}}par")
+        mid_ctn = etree.SubElement(mid_par, f"{{{P_NS}}}cTn", id=str(_next_ctn_id(timing)), fill="hold")
+        st_mid = etree.SubElement(mid_ctn, f"{{{P_NS}}}stCondLst")
+        etree.SubElement(st_mid, f"{{{P_NS}}}cond", delay="0")
+        mid_children = etree.SubElement(mid_ctn, f"{{{P_NS}}}childTnLst")
+
+        for idx, sh in enumerate(grp):
+            spid = str(sh.shape_id)
+            node_type = "clickEffect" if idx == 0 else "withEffect"
+            item_par = etree.SubElement(mid_children, f"{{{P_NS}}}par")
+            item_ctn = etree.SubElement(
+                item_par, f"{{{P_NS}}}cTn",
+                id=str(_next_ctn_id(timing)), presetID="10", presetClass="entr",
+                presetSubtype="0", fill="hold", grpId="0", nodeType=node_type,
+            )
+            st_item = etree.SubElement(item_ctn, f"{{{P_NS}}}stCondLst")
+            etree.SubElement(st_item, f"{{{P_NS}}}cond", delay="0")
+            eff_children = etree.SubElement(item_ctn, f"{{{P_NS}}}childTnLst")
+
+            # Make visible instantaneously at start of entrance
+            p_set = etree.SubElement(eff_children, f"{{{P_NS}}}set")
+            cbhvr = etree.SubElement(p_set, f"{{{P_NS}}}cBhvr")
+            set_ctn = etree.SubElement(cbhvr, f"{{{P_NS}}}cTn", id=str(_next_ctn_id(timing)), dur="1", fill="hold")
+            st_set = etree.SubElement(set_ctn, f"{{{P_NS}}}stCondLst")
+            etree.SubElement(st_set, f"{{{P_NS}}}cond", delay="0")
+            tgt = etree.SubElement(cbhvr, f"{{{P_NS}}}tgtEl")
+            etree.SubElement(tgt, f"{{{P_NS}}}spTgt", spid=spid)
+            attr_lst = etree.SubElement(cbhvr, f"{{{P_NS}}}attrNameLst")
+            etree.SubElement(attr_lst, f"{{{P_NS}}}attrName").text = "style.visibility"
+            to_el = etree.SubElement(p_set, f"{{{P_NS}}}to")
+            etree.SubElement(to_el, f"{{{P_NS}}}strVal", val="visible")
+
+            # Fade in cleanly over duration_ms
+            anim_eff = etree.SubElement(eff_children, f"{{{P_NS}}}animEffect", transition="in", filter="fade")
+            ebhvr = etree.SubElement(anim_eff, f"{{{P_NS}}}cBhvr")
+            etree.SubElement(ebhvr, f"{{{P_NS}}}cTn", id=str(_next_ctn_id(timing)), dur=str(duration_ms))
+            etgt = etree.SubElement(ebhvr, f"{{{P_NS}}}tgtEl")
+            etree.SubElement(etgt, f"{{{P_NS}}}spTgt", spid=spid)
+
+            if spid not in existing_blds:
+                etree.SubElement(bld_lst, f"{{{P_NS}}}bldP", spid=spid, grpId="0", animBg="1")
+                existing_blds.add(spid)
+
+
+def add_video_contain(
+    slide,
+    mp4_path: Path,
+    poster_path: Path,
+    left,
+    top,
+    width,
+    height,
+    frame: bool = True,
+    frame_bg: RGBColor = WHITE,
+    border_color: RGBColor = BORDER,
+    pad: float = 0.06,
+    auto_play: bool = False,
+    loop: bool = False,
+):
+    """Embed H.264 MP4 preserving aspect ratio with a crisp final-frame PNG poster.
+
+    Falls back automatically to add_image_contain(poster_path) if MP4 is missing.
+    """
+    if not mp4_path.exists() or not poster_path.exists():
+        fallback = poster_path if poster_path.exists() else mp4_path
+        return add_image_contain(slide, fallback, left, top, width, height,
+                                 frame=frame, frame_bg=frame_bg, border_color=border_color, pad=pad)
+
+    if frame:
+        add_rect(slide, left, top, width, height, fill_color=frame_bg,
+                 line_color=border_color, line_pt=0.85, rounded=True, radius=0.025)
+    inner_l = left + Inches(pad) if frame else left
+    inner_t = top + Inches(pad) if frame else top
+    inner_w = width - Inches(2 * pad) if frame else width
+    inner_h = height - Inches(2 * pad) if frame else height
+
+    with Image.open(poster_path) as im:
+        iw, ih = im.size
+    box_ratio = inner_w / inner_h
+    img_ratio = iw / ih
+    if img_ratio >= box_ratio:
+        draw_w = inner_w
+        draw_h = int(inner_w / img_ratio)
+    else:
+        draw_h = inner_h
+        draw_w = int(inner_h * img_ratio)
+    x = inner_l + (inner_w - draw_w) // 2
+    y = inner_t + (inner_h - draw_h) // 2
+
+    movie = slide.shapes.add_movie(
+        str(mp4_path), x, y, draw_w, draw_h,
+        poster_frame_image=str(poster_path),
+        mime_type="video/mp4",
+    )
+    spid = str(movie.shape_id)
+
+    # Wire clean media playback in OOXML timing (click-on-video or autoplay)
+    timing, tm_child_lst = _ensure_timing_root(slide)
+    if loop:
+        for cmn in tm_child_lst.findall(f".//{{{P_NS}}}video/{{{P_NS}}}cMediaNode"):
+            tgt = cmn.find(f".//{{{P_NS}}}spTgt")
+            if tgt is not None and tgt.get("spid") == spid:
+                ctn = cmn.find(f"{{{P_NS}}}cTn")
+                if ctn is not None:
+                    ctn.set("repeatCount", "indefinite")
+
+    if auto_play:
+        main_children = _ensure_main_seq_child_lst(timing, tm_child_lst)
+        outer_par = etree.SubElement(main_children, f"{{{P_NS}}}par")
+        outer_ctn = etree.SubElement(outer_par, f"{{{P_NS}}}cTn", id=str(_next_ctn_id(timing)), fill="hold")
+        st_outer = etree.SubElement(outer_ctn, f"{{{P_NS}}}stCondLst")
+        etree.SubElement(st_outer, f"{{{P_NS}}}cond", delay="indefinite")
+        outer_children = etree.SubElement(outer_ctn, f"{{{P_NS}}}childTnLst")
+
+        mid_par = etree.SubElement(outer_children, f"{{{P_NS}}}par")
+        mid_ctn = etree.SubElement(mid_par, f"{{{P_NS}}}cTn", id=str(_next_ctn_id(timing)), fill="hold")
+        st_mid = etree.SubElement(mid_ctn, f"{{{P_NS}}}stCondLst")
+        etree.SubElement(st_mid, f"{{{P_NS}}}cond", delay="0")
+        mid_children = etree.SubElement(mid_ctn, f"{{{P_NS}}}childTnLst")
+
+        cmd_par = etree.SubElement(mid_children, f"{{{P_NS}}}par")
+        cmd_ctn = etree.SubElement(
+            cmd_par, f"{{{P_NS}}}cTn",
+            id=str(_next_ctn_id(timing)), presetID="1", presetClass="mediacall",
+            presetSubtype="0", fill="hold", nodeType="afterEffect",
+        )
+        st_cmd = etree.SubElement(cmd_ctn, f"{{{P_NS}}}stCondLst")
+        etree.SubElement(st_cmd, f"{{{P_NS}}}cond", delay="0")
+        cmd_children = etree.SubElement(cmd_ctn, f"{{{P_NS}}}childTnLst")
+        cmd = etree.SubElement(cmd_children, f"{{{P_NS}}}cmd", type="call", cmd="playFrom(0.0)")
+        cbhvr = etree.SubElement(cmd, f"{{{P_NS}}}cBhvr")
+        etree.SubElement(cbhvr, f"{{{P_NS}}}cTn", id=str(_next_ctn_id(timing)), dur="1", fill="hold")
+        etree.SubElement(etree.SubElement(cbhvr, f"{{{P_NS}}}tgtEl"), f"{{{P_NS}}}spTgt", spid=spid)
+    else:
+        # Interactive click-on-video toggle (PowerPoint native behavior)
+        seq = etree.SubElement(tm_child_lst, f"{{{P_NS}}}seq", concurrent="1", nextAc="seek")
+        seq_ctn = etree.SubElement(
+            seq, f"{{{P_NS}}}cTn",
+            id=str(_next_ctn_id(timing)), restart="whenNotActive", fill="hold",
+            evtFilter="cancelBubble", nodeType="interactiveSeq",
+        )
+        st_seq = etree.SubElement(seq_ctn, f"{{{P_NS}}}stCondLst")
+        c_on = etree.SubElement(st_seq, f"{{{P_NS}}}cond", evt="onClick", delay="0")
+        etree.SubElement(etree.SubElement(c_on, f"{{{P_NS}}}tgtEl"), f"{{{P_NS}}}spTgt", spid=spid)
+        seq_children = etree.SubElement(seq_ctn, f"{{{P_NS}}}childTnLst")
+
+        outer_par = etree.SubElement(seq_children, f"{{{P_NS}}}par")
+        outer_ctn = etree.SubElement(outer_par, f"{{{P_NS}}}cTn", id=str(_next_ctn_id(timing)), fill="hold")
+        st_outer = etree.SubElement(outer_ctn, f"{{{P_NS}}}stCondLst")
+        etree.SubElement(st_outer, f"{{{P_NS}}}cond", delay="0")
+        outer_children = etree.SubElement(outer_ctn, f"{{{P_NS}}}childTnLst")
+
+        cmd_par = etree.SubElement(outer_children, f"{{{P_NS}}}par")
+        cmd_ctn = etree.SubElement(
+            cmd_par, f"{{{P_NS}}}cTn",
+            id=str(_next_ctn_id(timing)), presetID="2", presetClass="mediacall",
+            presetSubtype="0", fill="hold", nodeType="clickEffect",
+        )
+        st_cmd = etree.SubElement(cmd_ctn, f"{{{P_NS}}}stCondLst")
+        etree.SubElement(st_cmd, f"{{{P_NS}}}cond", delay="0")
+        cmd_children = etree.SubElement(cmd_ctn, f"{{{P_NS}}}childTnLst")
+        cmd = etree.SubElement(cmd_children, f"{{{P_NS}}}cmd", type="call", cmd="togglePause")
+        cbhvr = etree.SubElement(cmd, f"{{{P_NS}}}cBhvr")
+        etree.SubElement(cbhvr, f"{{{P_NS}}}cTn", id=str(_next_ctn_id(timing)), dur="1", fill="hold")
+        etree.SubElement(etree.SubElement(cbhvr, f"{{{P_NS}}}tgtEl"), f"{{{P_NS}}}spTgt", spid=spid)
+
+        next_cond = etree.SubElement(seq, f"{{{P_NS}}}nextCondLst")
+        c_next = etree.SubElement(next_cond, f"{{{P_NS}}}cond", evt="onClick", delay="0")
+        etree.SubElement(etree.SubElement(c_next, f"{{{P_NS}}}tgtEl"), f"{{{P_NS}}}spTgt", spid=spid)
+
+    return movie
